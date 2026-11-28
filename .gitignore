@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+tina/__generated__/
+assets-private/
+.DS_Store
+*.log

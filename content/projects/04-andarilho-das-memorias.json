@@ -1,0 +1,54 @@
+{
+  "order": 4,
+  "slug": "andarilho-das-memorias",
+  "category": "characters",
+  "year": "2025",
+  "accent": "#F59E0B",
+  "coverImage": "/images/projects/sertania-anda-color.png",
+  "gallery": [
+    "/images/projects/sertania-anda-color.png",
+    "/images/projects/sertania-andas-high.png"
+  ],
+  "software": [
+    "Blender",
+    "Substance 3D Painter"
+  ],
+  "engine": "Unity / Sketchfab 3D",
+  "artstationUrl": "https://www.artstation.com/artwork/YGV4wb",
+  "pt": {
+    "title": "Andarilho das Memórias",
+    "subtitle": "Escultura High-Poly & Personagem 3D • Protótipo Sertania",
+    "role": "Character Artist 3D (ReBuild Studio)",
+    "summary": "Personagem protagonista do protótipo de Sertania com cabelo estilizado em mechas volumosas, lenço esculpido e proporções expressivas.",
+    "details": "Criado para o protótipo de Sertania com foco em formas limpas, ritmo de cabelo estilizado e leitura rápida em câmera de jogo, finalizado em Blender e Substance 3D Painter com versão interativa no Sketchfab.",
+    "pipeline": [
+      "Escultura estilizada de mechas de cabelo, lenço e vestimenta",
+      "Retopologia limpa e preparação de UV para texturização",
+      "Lookdev e publicação interativa no ArtStation / Sketchfab"
+    ],
+    "specs": [
+      { "label": "Projeto", "value": "Sertania (Protótipo Indie)" },
+      { "label": "Foco", "value": "Stylized Sculpt & Character Modeling" },
+      { "label": "Visualizador", "value": "Sketchfab 3D / ArtStation" },
+      { "label": "Softwares", "value": "Blender + Substance 3D Painter" }
+    ]
+  },
+  "en": {
+    "title": "Andarilho das Memórias",
+    "subtitle": "High-Poly Sculpt & 3D Character • Sertania Prototype",
+    "role": "3D Character Artist (ReBuild Studio)",
+    "summary": "Protagonist character for the Sertania prototype featuring sculpted stylized hair locks, scarf, and expressive silhouette proportions.",
+    "details": "Developed for the Sertania prototype with clean stylized forms, appealing hair rhythm, and strong gameplay readability, completed in Blender and Substance 3D Painter with an interactive Sketchfab viewer.",
+    "pipeline": [
+      "Stylized sculpting of hair locks, scarf, and outfit silhouette",
+      "Clean retopology and UV layout for texturing",
+      "Lookdev and interactive Sketchfab / ArtStation showcase"
+    ],
+    "specs": [
+      { "label": "Project", "value": "Sertania (Indie Prototype)" },
+      { "label": "Focus", "value": "Stylized Sculpt & Character Modeling" },
+      { "label": "Viewer", "value": "Sketchfab 3D / ArtStation" },
+      { "label": "Software", "value": "Blender + Substance 3D Painter" }
+    ]
+  }
+}

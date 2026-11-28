@@ -1,0 +1,54 @@
+{
+  "order": 3,
+  "slug": "sertania-francisca",
+  "category": "characters",
+  "year": "2025",
+  "accent": "#3B82F6",
+  "coverImage": "/images/projects/sertania-fran.png",
+  "gallery": [
+    "/images/projects/sertania-fran.png",
+    "/images/projects/sertania-fran-high.png"
+  ],
+  "software": [
+    "Blender",
+    "Substance 3D Painter"
+  ],
+  "engine": "Unity / Sketchfab 3D",
+  "artstationUrl": "https://www.artstation.com/artwork/OvVXAy",
+  "pt": {
+    "title": "Sertania — Francisca",
+    "subtitle": "Character Design & Modelagem 3D • Protótipo Sertania",
+    "role": "Character Artist 3D (ReBuild Studio)",
+    "summary": "Personagem estilizada de Sertania com capuz, máscara de ave pintada à mão, capa em tecido esculpido e bolsa lateral — do High-Poly ao texturizado.",
+    "details": "Modelagem e texturização completa de Francisca no Blender e Substance 3D Painter, combinando dobras de roupa esculpidas em High-Poly com malha otimizada e pintura de padrões geométricos na máscara e vestes.",
+    "pipeline": [
+      "Escultura High-Poly de capuz, capa, botas e dobras de tecido",
+      "Retopologia low-poly otimizada para deformação em engine",
+      "Pintura estilizada de máscara e detalhes têxteis no Substance 3D Painter"
+    ],
+    "specs": [
+      { "label": "Projeto", "value": "Sertania (Protótipo Indie)" },
+      { "label": "Foco", "value": "Character Design & Modeling" },
+      { "label": "Visualizador", "value": "Sketchfab 3D / ArtStation" },
+      { "label": "Softwares", "value": "Blender + Substance 3D Painter" }
+    ]
+  },
+  "en": {
+    "title": "Sertania — Francisca",
+    "subtitle": "Character Design & 3D Modeling • Sertania Prototype",
+    "role": "3D Character Artist (ReBuild Studio)",
+    "summary": "Stylized Sertania character featuring a sculpted hood, hand-painted bird mask, cloak, and satchel — showcased from High-Poly clay to final texture.",
+    "details": "End-to-end modeling and texturing of Francisca in Blender and Substance 3D Painter, pairing sculpted High-Poly cloth folds with a lightweight game-ready mesh and crisp geometric hand-painted accents.",
+    "pipeline": [
+      "High-Poly sculpting of hood, cloak, boots, and cloth folds",
+      "Optimized low-poly retopology built for engine deformation",
+      "Stylized mask and fabric detailing in Substance 3D Painter"
+    ],
+    "specs": [
+      { "label": "Project", "value": "Sertania (Indie Prototype)" },
+      { "label": "Focus", "value": "Character Design & Modeling" },
+      { "label": "Viewer", "value": "Sketchfab 3D / ArtStation" },
+      { "label": "Software", "value": "Blender + Substance 3D Painter" }
+    ]
+  }
+}

@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Raw palette tokens */
+  --bg-canvas-light: #f5f4f0;
+  --bg-canvas-dark: #0e1016;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #161923;
+  --bg-muted-light: #eceae3;
+  --bg-muted-dark: #1f2331;
+  --bg-header-light: rgba(245, 244, 240, 0.88);
+  --bg-header-dark: rgba(14, 16, 22, 0.86);
+  --bg-pill-light: rgba(255, 255, 255, 0.86);
+  --bg-pill-dark: rgba(22, 25, 35, 0.86);
+
+  --ink-primary-light: #111318;
+  --ink-primary-dark: #f3f4f6;
+  --ink-secondary-light: #4b505c;
+  --ink-secondary-dark: #9ca3af;
+  --ink-body-light: #2b2f38;
+  --ink-body-dark: #d1d5db;
+
+  --btn-primary-bg-light: #111318;
+  --btn-primary-bg-dark: #f3f4f6;
+  --btn-primary-ink-light: #ffffff;
+  --btn-primary-ink-dark: #111318;
+
+  --accent-cobalt-light: #2563eb;
+  --accent-cobalt-dark: #60a5fa;
+  --accent-terracotta-light: #e85d3f;
+  --accent-terracotta-dark: #fb7a5d;
+
+  --border-subtle-light: rgba(17, 19, 24, 0.1);
+  --border-subtle-dark: rgba(255, 255, 255, 0.11);
+  --border-strong-light: rgba(17, 19, 24, 0.22);
+  --border-strong-dark: rgba(255, 255, 255, 0.24);
+  --grid-line-light: rgba(17, 19, 24, 0.045);
+  --grid-line-dark: rgba(255, 255, 255, 0.045);
+
+  --scrollbar-track-light: #eceae3;
+  --scrollbar-track-dark: #161923;
+  --scrollbar-thumb-light: #8c909c;
+  --scrollbar-thumb-dark: #4b5563;
+
+  /* Default (light) + prefers-color-scheme fallback for browsers without light-dark() */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-muted: var(--bg-muted-light);
+  --bg-header: var(--bg-header-light);
+  --bg-pill: var(--bg-pill-light);
+  --ink-primary: var(--ink-primary-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-body: var(--ink-body-light);
+  --btn-primary-bg: var(--btn-primary-bg-light);
+  --btn-primary-ink: var(--btn-primary-ink-light);
+  --accent-cobalt: var(--accent-cobalt-light);
+  --accent-terracotta: var(--accent-terracotta-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --grid-line: var(--grid-line-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-muted: var(--bg-muted-dark);
+    --bg-header: var(--bg-header-dark);
+    --bg-pill: var(--bg-pill-dark);
+    --ink-primary: var(--ink-primary-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-body: var(--ink-body-dark);
+    --btn-primary-bg: var(--btn-primary-bg-dark);
+    --btn-primary-ink: var(--btn-primary-ink-dark);
+    --accent-cobalt: var(--accent-cobalt-dark);
+    --accent-terracotta: var(--accent-terracotta-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --grid-line: var(--grid-line-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+
+  /* Modern light-dark() tokens that automatically track color-scheme overrides */
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-muted: light-dark(var(--bg-muted-light), var(--bg-muted-dark));
+    --bg-header: light-dark(var(--bg-header-light), var(--bg-header-dark));
+    --bg-pill: light-dark(var(--bg-pill-light), var(--bg-pill-dark));
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-body: light-dark(var(--ink-body-light), var(--ink-body-dark));
+    --btn-primary-bg: light-dark(var(--btn-primary-bg-light), var(--btn-primary-bg-dark));
+    --btn-primary-ink: light-dark(var(--btn-primary-ink-light), var(--btn-primary-ink-dark));
+    --accent-cobalt: light-dark(var(--accent-cobalt-light), var(--accent-cobalt-dark));
+    --accent-terracotta: light-dark(var(--accent-terracotta-light), var(--accent-terracotta-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+
+  accent-color: var(--accent-cobalt);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* CSS-driven toggle icon branching (accurate even before JS hydration) */
+.theme-toggle__dark-option {
+  display: inline-flex;
+}
+.theme-toggle__light-option {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__dark-option {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__light-option {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__dark-option {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__light-option {
+  display: inline-flex;
+}
+
+/* Subtle architectural grid background for studio feel */
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Native <dialog> modal with modern top-layer transitions + scroll containment */
+dialog.case-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.5rem;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  width: min(960px, calc(100vw - 2rem));
+  max-height: min(88dvh, 860px);
+  overflow: auto;
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.42);
+
+  /* Closed/exit base state */
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Separate declaration so shorthand never resets it or breaks older browsers */
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.case-dialog {
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+dialog.case-dialog:modal {
+  /* Prevent scroll chaining to underlying page without locking html/body overflow */
+  overscroll-behavior: contain;
+}
+
+/* Open state (respects data-closing fallback for Firefox/Safari exit animation) */
+dialog.case-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(14px) scale(0.97);
+    }
+  }
+}
+
+dialog.case-dialog::backdrop {
+  background-color: rgba(10, 12, 18, 0);
+  backdrop-filter: blur(0px);
+  /* Required for ::backdrop to act as a non-scrollable scroll container */
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.case-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(10, 12, 18, 0.65);
+  backdrop-filter: blur(6px);
+
+  @starting-style {
+    background-color: rgba(10, 12, 18, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.case-dialog,
+  dialog.case-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Smooth float accent only when motion is allowed */
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.scroll-bob {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: gentle-bob 2.2s ease-in-out infinite;
+  }
+}
+
+/* Top-level keyframes (outside @supports so Tailwind v4/LightningCSS never strips them) */
+@keyframes scroll-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(72px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scroll-reveal-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0.25;
+    transform: translateY(-28px) scale(0.96);
+  }
+}
+
+@keyframes page-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Native CSS Scroll-Driven Animations for smooth scroll reveal + exit depth */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .scroll-reveal {
+      will-change: transform, opacity;
+      animation:
+        scroll-reveal-in auto linear backwards,
+        scroll-reveal-out auto linear forwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%, exit 15% exit 100%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress-bar {
+      transform-origin: 0% 50%;
+      animation: page-progress auto linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}

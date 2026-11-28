@@ -1,0 +1,57 @@
+{
+  "order": 2,
+  "slug": "sertania-jagunco",
+  "category": "characters",
+  "year": "2025",
+  "accent": "#E85D3F",
+  "coverImage": "/images/projects/sertania-canju.png",
+  "gallery": [
+    "/images/projects/sertania-canju.png",
+    "/images/projects/sertania-anda-capa.png",
+    "/images/projects/sertania-jacu-high.png"
+  ],
+  "software": [
+    "Blender",
+    "Substance 3D Painter"
+  ],
+  "engine": "Unity / Sketchfab 3D",
+  "artstationUrl": "https://www.artstation.com/artwork/x342RO",
+  "pt": {
+    "title": "Sertania — Jagunço",
+    "subtitle": "Personagem 3D Estilizado • Protótipo do Jogo Sertania",
+    "role": "Character Artist 3D (ReBuild Studio)",
+    "summary": "Personagem criado para o protótipo do jogo Sertania, unindo chapéu de cangaceiro, máscara de crânio, acessórios próprios e pintura estilizada.",
+    "details": "Produção completa do personagem Jagunço no Blender e Substance 3D Painter — da escultura high-poly em clay à versão final game-ready texturizada com props dedicados (espada/peixeira e bússola) e visualização interativa em 3D no Sketchfab/ArtStation.",
+    "pipeline": [
+      "Escultura High-Poly estilizada focada em silhueta marcante",
+      "Retopologia limpa pronta para rigging e animação em tempo real",
+      "UV unwrapping, bake de mapas e pintura estilizada no Substance 3D Painter",
+      "Exportação game-ready com visualização interativa no Sketchfab"
+    ],
+    "specs": [
+      { "label": "Projeto", "value": "Sertania (Protótipo Indie)" },
+      { "label": "Pipeline", "value": "Sculpt High-Poly → Retopo → Substance" },
+      { "label": "Visualizador", "value": "Sketchfab 3D / ArtStation" },
+      { "label": "Tags", "value": "Stylized Character • NoAI" }
+    ]
+  },
+  "en": {
+    "title": "Sertania — Jagunço",
+    "subtitle": "Stylized 3D Character • Sertania Game Prototype",
+    "role": "3D Character Artist (ReBuild Studio)",
+    "summary": "Stylized character created for the Sertania game prototype, combining a cangaceiro hat, skull mask, bespoke props, and hand-painted PBR textures.",
+    "details": "Full character pipeline in Blender and Substance 3D Painter — from high-poly clay sculpting to the final textured game-ready character with props (blade and compass) and an interactive Sketchfab 3D viewer on ArtStation.",
+    "pipeline": [
+      "Stylized High-Poly sculpting emphasizing readable silhouette",
+      "Clean animation-ready retopology with deformation edge loops",
+      "UV unwrapping, map baking, and stylized texturing in Substance 3D Painter",
+      "Game-ready export with live Sketchfab 3D inspection"
+    ],
+    "specs": [
+      { "label": "Project", "value": "Sertania (Indie Prototype)" },
+      { "label": "Pipeline", "value": "High-Poly Sculpt → Retopo → Substance" },
+      { "label": "Viewer", "value": "Sketchfab 3D / ArtStation" },
+      { "label": "Tags", "value": "Stylized Character • NoAI" }
+    ]
+  }
+}

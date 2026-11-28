@@ -1,0 +1,10 @@
+query ProjectConnectionQuery {
+  projectConnection {
+    edges {
+      node {
+        id
+        slug
+      }
+    }
+  }
+}
