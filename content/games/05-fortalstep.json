@@ -1,0 +1,49 @@
+{
+  "order": 5,
+  "slug": "fortalstep",
+  "title": "FortalStep",
+  "year": "2023",
+  "engine": "Unity",
+  "accent": "#10B981",
+  "coverImage": "/images/games/fortalstep.png",
+  "gallery": [
+    "/images/games/fortalstep.png"
+  ],
+  "videoUrl": "",
+  "externalUrl": "https://dieico.itch.io",
+  "status": {
+    "pt": "Protótipo Rítmico",
+    "en": "Rhythm Prototype",
+    "zh": "节奏游戏原型"
+  },
+  "role": {
+    "pt": "Ambientes 3D, Props & Efeitos",
+    "en": "3D Environments, Props & FX",
+    "zh": "3D 场景、道具与视觉特效"
+  },
+  "summary": {
+    "pt": "Jogo de ritmo urbano ambientado nas ruas históricas de Fortaleza. Criação de cenários estilizados com paleta noturna tropical, postes de luz neon, arquibancadas e caixas de som responsivas ao ritmo.",
+    "en": "Urban rhythm game set across historic streets of Fortaleza. Modeled stylized cityscapes with a tropical nocturnal palette, neon lamps, bleachers and audio-reactive speakers.",
+    "zh": "以福塔莱萨历史街区为舞台的城市节奏音乐游戏。打造了热带夜景风格化街景、霓虹街灯与伴随节拍振动的音响资产。"
+  },
+  "deliverables": {
+    "pt": [
+      "Cenários de Cidade Estilizada",
+      "Props Reativos a Ritmo",
+      "Iluminação Noturna Tropical",
+      "Otimização em Tempo Real"
+    ],
+    "en": [
+      "Stylized Cityscape Environments",
+      "Rhythm-Reactive Props",
+      "Tropical Night Lighting",
+      "Real-time Optimization"
+    ],
+    "zh": [
+      "风格化城市街景",
+      "节奏交互道具",
+      "热带夜晚光影",
+      "实时引擎优化"
+    ]
+  }
+}

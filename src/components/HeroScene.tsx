@@ -7,7 +7,7 @@ import {
   Environment,
   Float,
   useAnimations,
-  useFBX,
+  useGLTF,
 } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -27,7 +27,7 @@ interface HeroSceneProps {
   isDarkTheme: boolean;
 }
 
-const MODEL_PATH = "/models/Andarilho_rig_final.fbx";
+const MODEL_PATH = "/models/Mushroom_Monk.glb?v=4";
 
 const SECTION_POSES: Record<
   PortfolioSection,
@@ -70,14 +70,14 @@ const SECTION_POSES: Record<
   },
 };
 
-function AndarilhoModel({
+function CompanionModel({
   shaderMode,
   paused,
   activeSection,
   scrollProgress,
   isDarkTheme,
 }: HeroSceneProps) {
-  const fbx = useFBX(MODEL_PATH);
+  const { scene, animations } = useGLTF(MODEL_PATH);
   const rootRef = useRef<THREE.Group>(null);
   const modelContainerRef = useRef<THREE.Group>(null);
   const globalPointerRef = useRef({ x: 0, y: 0 });
@@ -94,22 +94,22 @@ function AndarilhoModel({
   const { originalMaterials, modelScale, modelOffset } = useMemo(() => {
     const originals = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
 
-    fbx.position.set(0, 0, 0);
-    fbx.rotation.set(0, 0, 0);
-    fbx.scale.set(1, 1, 1);
-    fbx.updateMatrixWorld(true);
+    scene.position.set(0, 0, 0);
+    scene.rotation.set(0, 0, 0);
+    scene.scale.set(1, 1, 1);
+    scene.updateMatrixWorld(true);
 
-    const box = new THREE.Box3().setFromObject(fbx);
+    const box = new THREE.Box3().setFromObject(scene);
     const size = new THREE.Vector3();
     const center = new THREE.Vector3();
     box.getSize(size);
     box.getCenter(center);
 
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    const targetHeight = 2.75;
+    const targetHeight = 2.35;
     const scaleFactor = targetHeight / maxDim;
 
-    fbx.traverse((child) => {
+    scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
         const mesh = child as THREE.Mesh;
         mesh.castShadow = true;
@@ -132,7 +132,7 @@ function AndarilhoModel({
               normalMap: src.normalMap ?? null,
               color: new THREE.Color(0xffffff),
               emissive: new THREE.Color(0x000000),
-              roughness: 0.74,
+              roughness: 0.72,
               metalness: 0.04,
               vertexColors: false,
               transparent: false,
@@ -165,18 +165,15 @@ function AndarilhoModel({
         -center.z * scaleFactor
       ),
     };
-  }, [fbx]);
+  }, [scene]);
 
-  const { actions, names } = useAnimations(fbx.animations, modelContainerRef);
+  const { actions, names } = useAnimations(animations, modelContainerRef);
 
   useEffect(() => {
     if (!names || names.length === 0) return;
 
     const preferredName =
-      names.find(
-        (n) =>
-          n.toLowerCase().includes("idle") && !n.toLowerCase().includes("carry")
-      ) ??
+      names.find((n) => n.toLowerCase().includes("run")) ??
       names.find((n) => n.toLowerCase().includes("idle")) ??
       names[0];
 
@@ -185,6 +182,7 @@ function AndarilhoModel({
 
     action.reset().fadeIn(0.3).play();
     action.setLoop(THREE.LoopRepeat, Infinity);
+    action.timeScale = 0.85;
     action.paused = paused;
 
     return () => {
@@ -293,14 +291,14 @@ function AndarilhoModel({
           position={[modelOffset.x, modelOffset.y, modelOffset.z]}
           scale={modelScale}
         >
-          <primitive object={fbx} />
+          <primitive object={scene} />
         </group>
       </Float>
     </group>
   );
 }
 
-useFBX.preload(MODEL_PATH);
+useGLTF.preload(MODEL_PATH);
 
 export function HeroScene(props: HeroSceneProps) {
   const nocturnal = props.isDarkTheme || props.activeSection === "contact";
@@ -337,7 +335,7 @@ export function HeroScene(props: HeroSceneProps) {
       />
 
       <Suspense fallback={null}>
-        <AndarilhoModel {...props} />
+        <CompanionModel {...props} />
       </Suspense>
 
       <ContactShadows

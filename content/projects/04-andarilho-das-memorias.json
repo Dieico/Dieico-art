@@ -15,10 +15,18 @@
   ],
   "engine": "Unity / Sketchfab 3D",
   "artstationUrl": "https://www.artstation.com/artwork/YGV4wb",
+  "sketchfabUrl": "https://sketchfab.com/3d-models/andarilho-da-memoria-62294d1ac981411db9a72d333f8f6f18",
+  "sketchfabEmbedId": "62294d1ac981411db9a72d333f8f6f18",
+  "techBadges": [
+    "Rigged + Idle",
+    "High → Low Poly",
+    "Sketchfab 3D"
+  ],
   "pt": {
     "title": "Andarilho das Memórias",
     "subtitle": "Escultura High-Poly & Personagem 3D • Protótipo Sertania",
     "role": "Character Artist 3D (ReBuild Studio)",
+    "contribution": "Modelagem + Rig + Idle + Textura",
     "summary": "Personagem protagonista do protótipo de Sertania com cabelo estilizado em mechas volumosas, lenço esculpido e proporções expressivas.",
     "details": "Criado para o protótipo de Sertania com foco em formas limpas, ritmo de cabelo estilizado e leitura rápida em câmera de jogo, finalizado em Blender e Substance 3D Painter com versão interativa no Sketchfab.",
     "pipeline": [
@@ -27,16 +35,29 @@
       "Lookdev e publicação interativa no ArtStation / Sketchfab"
     ],
     "specs": [
-      { "label": "Projeto", "value": "Sertania (Protótipo Indie)" },
-      { "label": "Foco", "value": "Stylized Sculpt & Character Modeling" },
-      { "label": "Visualizador", "value": "Sketchfab 3D / ArtStation" },
-      { "label": "Softwares", "value": "Blender + Substance 3D Painter" }
+      {
+        "label": "Projeto",
+        "value": "Sertania (Protótipo Indie)"
+      },
+      {
+        "label": "Foco",
+        "value": "Stylized Sculpt & Character Modeling"
+      },
+      {
+        "label": "Visualizador",
+        "value": "Sketchfab 3D / ArtStation"
+      },
+      {
+        "label": "Softwares",
+        "value": "Blender + Substance 3D Painter"
+      }
     ]
   },
   "en": {
     "title": "Andarilho das Memórias",
     "subtitle": "High-Poly Sculpt & 3D Character • Sertania Prototype",
     "role": "3D Character Artist (ReBuild Studio)",
+    "contribution": "Modeling, Rig, Idle & Texturing",
     "summary": "Protagonist character for the Sertania prototype featuring sculpted stylized hair locks, scarf, and expressive silhouette proportions.",
     "details": "Developed for the Sertania prototype with clean stylized forms, appealing hair rhythm, and strong gameplay readability, completed in Blender and Substance 3D Painter with an interactive Sketchfab viewer.",
     "pipeline": [
@@ -45,10 +66,54 @@
       "Lookdev and interactive Sketchfab / ArtStation showcase"
     ],
     "specs": [
-      { "label": "Project", "value": "Sertania (Indie Prototype)" },
-      { "label": "Focus", "value": "Stylized Sculpt & Character Modeling" },
-      { "label": "Viewer", "value": "Sketchfab 3D / ArtStation" },
-      { "label": "Software", "value": "Blender + Substance 3D Painter" }
+      {
+        "label": "Project",
+        "value": "Sertania (Indie Prototype)"
+      },
+      {
+        "label": "Focus",
+        "value": "Stylized Sculpt & Character Modeling"
+      },
+      {
+        "label": "Viewer",
+        "value": "Sketchfab 3D / ArtStation"
+      },
+      {
+        "label": "Software",
+        "value": "Blender + Substance 3D Painter"
+      }
+    ]
+  },
+  "zh": {
+    "title": "记忆行者 (Andarilho das Memórias)",
+    "subtitle": "风格化 3D 主角 • 独立游戏《Sertania》原型",
+    "role": "3D 角色美术师（Rebuild! Studio）",
+    "contribution": "雕刻 + 重拓扑 + 绑定 + 贴图 + 待机动画",
+    "summary": "《Sertania》主角角色模型，具备层次感风格化发束、围巾与高辨识度剪影，已完成完整骨骼绑定与 Unity 待机动画。",
+    "details": "使用 Blender 与 Substance 3D Painter 完成端到端角色制作，包括造型雕刻、低模拓扑、UV、PBR 贴图、骨骼绑定及实时待机动画，并支持 Sketchfab 3D 预览。",
+    "pipeline": [
+      "角色造型、发束体块与披肩围巾风格化雕刻",
+      "干净的低模重拓扑、UV 布局与 PBR 贴图烘焙",
+      "骨骼绑定、权重绘制与 Unity 待机动画验证",
+      "发布 Sketchfab 3D 与 ArtStation 作品解析"
+    ],
+    "specs": [
+      {
+        "label": "项目",
+        "value": "Sertania（独立游戏原型）"
+      },
+      {
+        "label": "重点",
+        "value": "角色建模 • 绑定 • 实时待机动画"
+      },
+      {
+        "label": "预览",
+        "value": "Sketchfab 3D / ArtStation"
+      },
+      {
+        "label": "软件",
+        "value": "Blender • Substance 3D Painter • Unity"
+      }
     ]
   }
 }

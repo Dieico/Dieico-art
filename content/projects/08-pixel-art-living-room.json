@@ -1,0 +1,124 @@
+{
+  "order": 8,
+  "slug": "pixel-art-living-room",
+  "category": "environments",
+  "year": "2023",
+  "accent": "#0EA5E9",
+  "coverImage": "/images/projects/pixel-living-room-cover.jpg",
+  "videoUrl": "/videos/pixel-living-room.mp4",
+  "gallery": [
+    "/images/projects/pixel-living-room-cover.jpg",
+    "/images/projects/pixel-living-room-2.jpg",
+    "/images/projects/pixel-living-room-3.jpg",
+    "/images/projects/pixel-living-room-assets.jpg"
+  ],
+  "software": [
+    "Blender",
+    "Aseprite",
+    "Blockbench",
+    "Photoshop"
+  ],
+  "engine": "3D Pixel Art / Ortogonal",
+  "artstationUrl": "https://www.artstation.com/artwork/yD6NP5",
+  "techBadges": [
+    "3D Pixel Art",
+    "Cenário Ortogonal",
+    "Vídeo HD"
+  ],
+  "pt": {
+    "title": "3D Pixel Art — Living Room",
+    "subtitle": "Cenário 3D com Texturas em Pixel Art • Estudo Cultural",
+    "role": "3D Environment & Pixel Art Artist",
+    "contribution": "Modelagem + Pixel Art + Iluminação + Vídeo",
+    "summary": "Cenário 3D estilizado combinando geometria low-poly com texturas em pixel art feitas no Aseprite e Blockbench, evocando elementos culturais e religiosos brasileiros.",
+    "details": "Estudo autoral de ambiente ortogonal em 3D Pixel Art integrando móveis, quadros, altar e props domésticos com texel density uniforme em pixel art e composição cinematográfica no Blender.",
+    "pipeline": [
+      "Blocagem e modelagem low-poly dos móveis e estrutura no Blender e Blockbench",
+      "Criação de texturas pixel art alinhadas à grade de pixels no Aseprite",
+      "Composição ortogonal e iluminação atmosférica no Blender",
+      "Renderização de múltiplos ângulos, sheet de assets e clipe de apresentação"
+    ],
+    "specs": [
+      {
+        "label": "Estilo",
+        "value": "3D Pixel Art • Câmera Ortogonal"
+      },
+      {
+        "label": "Foco",
+        "value": "Ambientação Cultural & Storytelling Visual"
+      },
+      {
+        "label": "Softwares",
+        "value": "Blender • Aseprite • Blockbench • Photoshop"
+      },
+      {
+        "label": "Tags",
+        "value": "Game Art • 3D Pixel Art • NoAI"
+      }
+    ]
+  },
+  "en": {
+    "title": "3D Pixel Art — Living Room",
+    "subtitle": "3D Environment with Pixel Art Textures • Cultural Study",
+    "role": "3D Environment & Pixel Art Artist",
+    "contribution": "Modeling, Pixel Art, Lighting & Video",
+    "summary": "Stylized 3D environment combining low-poly geometry with crisp pixel art textures crafted in Aseprite and Blockbench, evoking Brazilian cultural and religious elements.",
+    "details": "Personal study of an orthogonal 3D Pixel Art room featuring furniture, frames, and domestic props with consistent pixel texel density and atmospheric lighting in Blender.",
+    "pipeline": [
+      "Low-poly blockout and furniture modeling in Blender and Blockbench",
+      "Pixel-aligned texture creation in Aseprite",
+      "Orthogonal composition and atmospheric lighting in Blender",
+      "Multi-angle renders, asset breakdown sheet, and showcase clip"
+    ],
+    "specs": [
+      {
+        "label": "Style",
+        "value": "3D Pixel Art • Orthogonal Camera"
+      },
+      {
+        "label": "Focus",
+        "value": "Cultural Atmosphere & Visual Storytelling"
+      },
+      {
+        "label": "Software",
+        "value": "Blender • Aseprite • Blockbench • Photoshop"
+      },
+      {
+        "label": "Tags",
+        "value": "Game Art • 3D Pixel Art • NoAI"
+      }
+    ]
+  },
+  "zh": {
+    "title": "3D 像素风客厅 (3D Pixel Art — Living Room)",
+    "subtitle": "融合像素贴图的 3D 正交场景 • 文化主题研究",
+    "role": "3D 场景与像素美术师",
+    "contribution": "建模 + 像素贴图 + 灯光 + 视频",
+    "summary": "将低模 3D 几何体与 Aseprite / Blockbench 像素贴图相结合的风格化室内场景，融入巴西本土文化与宗教视觉元素。",
+    "details": "正交视角 3D 像素艺术场景研究，统一像素纹理密度（Texel Density），在 Blender 中打造富有故事感的室内灯光氛围与动态展示视频。",
+    "pipeline": [
+      "使用 Blender 与 Blockbench 搭建低模家具与室内结构",
+      "在 Aseprite 中按像素网格精准绘制风格化像素贴图",
+      "Blender 正交构图与氛围光影布置",
+      "输出多角度渲染图、资产合集表与展示短片"
+    ],
+    "specs": [
+      {
+        "label": "风格",
+        "value": "3D Pixel Art • 正交视角"
+      },
+      {
+        "label": "主题",
+        "value": "文化氛围与环境叙事"
+      },
+      {
+        "label": "软件",
+        "value": "Blender • Aseprite • Blockbench • Photoshop"
+      },
+      {
+        "label": "标签",
+        "value": "Game Art • 3D 像素风 • NoAI"
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "order": 5,
+  "slug": "mushroom-monk",
+  "category": "characters",
+  "year": "2023",
+  "accent": "#C84B31",
+  "coverImage": "/images/projects/mushroom-monk.jpg",
+  "gallery": [
+    "/images/projects/mushroom-monk.jpg",
+    "/images/projects/mushroom-monk-paint.jpg",
+    "/images/projects/mushroom-monk-sculpt.jpg",
+    "/images/projects/mushroom-monk-rig.jpg"
+  ],
+  "software": [
+    "Blender",
+    "Substance 3D Painter",
+    "Photoshop"
+  ],
+  "engine": "Sketchfab 3D (Game-Ready)",
+  "artstationUrl": "https://www.artstation.com/artwork/qeAyAa",
+  "sketchfabUrl": "https://sketchfab.com/3d-models/mushroom-monk-4fea30e1d5bf41ffa3f6930ab8a8d07e",
+  "sketchfabEmbedId": "4fea30e1d5bf41ffa3f6930ab8a8d07e",
+  "techBadges": [
+    "6.074 Tris",
+    "Rig + Animação",
+    "Game-Ready PBR",
+    "Sketchfab 3D"
+  ],
+  "pt": {
+    "title": "Mushroom Monk",
+    "subtitle": "Personagem NPC de Fantasia • Pipeline Completo Game-Ready",
+    "role": "3D Character Artist (Estudo Autoral)",
+    "contribution": "Concept + Sculpt + Retopo + Rig + Textura + Animação",
+    "summary": "Estudo completo de desenvolvimento de personagem estilizado de fantasia, passando por todas as etapas da produção game-ready — do concept e escultura até rig, pintura PBR e animação.",
+    "details": "Personagem NPC criado no Blender e texturizado no Substance 3D Painter com malha otimizada para jogos (6.074 triângulos / 3.078 vértices), rig funcional e animação integrada — disponível para inspeção interativa completa em 3D no Sketchfab.",
+    "pipeline": [
+      "Concept e escultura estilizada focada em formas orgânicas e leitura clara",
+      "Retopologia low-poly otimizada (6.074 triângulos / 3.078 vértices)",
+      "Rigging completo com controle de deformação para animação em tempo real",
+      "UV unwrapping, pintura PBR no Substance 3D Painter e animação integrada"
+    ],
+    "specs": [
+      {
+        "label": "Geometria",
+        "value": "6.074 Tris • 3.078 Vértices"
+      },
+      {
+        "label": "Pipeline",
+        "value": "Concept → Sculpt → Retopo → Rig → UV → Paint → Anim"
+      },
+      {
+        "label": "Animação",
+        "value": "1 ciclo integrado no Sketchfab 3D"
+      },
+      {
+        "label": "Categoria",
+        "value": "NPC Estilizado • Fantasia"
+      }
+    ]
+  },
+  "en": {
+    "title": "Mushroom Monk",
+    "subtitle": "Stylized Fantasy NPC Character • Full Game-Ready Pipeline",
+    "role": "3D Character Artist (Personal Study)",
+    "contribution": "Concept, Sculpt, Retopo, Rig, Texture & Animation",
+    "summary": "End-to-end character development study covering the full game-ready pipeline — from concept and sculpting through low-poly retopology, rigging, PBR texturing, and animation.",
+    "details": "Stylized fantasy NPC built in Blender and textured in Substance 3D Painter with a clean game-ready mesh (6,074 triangles / 3,078 vertices), full rig, and integrated animation — inspectable live in 3D via Sketchfab.",
+    "pipeline": [
+      "Concept design and stylized sculpting focused on organic silhouette",
+      "Clean game-ready low-poly retopology (6,074 triangles / 3,078 vertices)",
+      "Full character rigging ready for real-time deformation",
+      "UV unwrapping, PBR texturing in Substance 3D Painter, and animation"
+    ],
+    "specs": [
+      {
+        "label": "Polycount",
+        "value": "6,074 Tris • 3,078 Vertices"
+      },
+      {
+        "label": "Pipeline",
+        "value": "Concept → Sculpt → Retopo → Rig → UV → Paint → Anim"
+      },
+      {
+        "label": "Animation",
+        "value": "1 animation clip live on Sketchfab 3D"
+      },
+      {
+        "label": "Category",
+        "value": "Stylized NPC • Fantasy"
+      }
+    ]
+  },
+  "zh": {
+    "title": "蘑菇僧侣 (Mushroom Monk)",
+    "subtitle": "奇幻风格化 NPC 角色 • 完整 Game-Ready 流程",
+    "role": "3D 角色美术师（个人研究作品）",
+    "contribution": "概念 + 雕刻 + 重拓扑 + 绑定 + 贴图 + 动画",
+    "summary": "完整的游戏级角色制作流程研究，涵盖概念设计、高模雕刻、低模重拓扑、骨骼绑定、UV、PBR 贴图与循环动画。",
+    "details": "使用 Blender 与 Substance 3D Painter 制作，全模型仅 6,074 三角面 / 3,078 顶点，具备完整骨骼绑定与内置动画，可在 Sketchfab 中实时旋转检视。",
+    "pipeline": [
+      "概念设计与注重有机剪影的风格化雕刻",
+      "高度优化的低模重拓扑（6,074 三角面 / 3,078 顶点）",
+      "完整角色骨骼绑定与变形测试",
+      "UV 拆分、Substance 3D Painter 贴图绘制与动画输出"
+    ],
+    "specs": [
+      {
+        "label": "面数规格",
+        "value": "6,074 三角面 • 3,078 顶点"
+      },
+      {
+        "label": "全流程",
+        "value": "概念 → 雕刻 → 重拓扑 → 绑定 → UV → 贴图 → 动画"
+      },
+      {
+        "label": "动画",
+        "value": "Sketchfab 3D 内置循环动画"
+      },
+      {
+        "label": "类型",
+        "value": "风格化奇幻 NPC"
+      }
+    ]
+  }
+}

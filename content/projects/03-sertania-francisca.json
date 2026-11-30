@@ -15,10 +15,18 @@
   ],
   "engine": "Unity / Sketchfab 3D",
   "artstationUrl": "https://www.artstation.com/artwork/OvVXAy",
+  "sketchfabUrl": "https://sketchfab.com/3d-models/sertania-francisca-f21c409858a24a35ad897bf75b8aefd3",
+  "sketchfabEmbedId": "f21c409858a24a35ad897bf75b8aefd3",
+  "techBadges": [
+    "High → Low Poly",
+    "Hand-Painted PBR",
+    "Sketchfab 3D"
+  ],
   "pt": {
     "title": "Sertania — Francisca",
     "subtitle": "Character Design & Modelagem 3D • Protótipo Sertania",
     "role": "Character Artist 3D (ReBuild Studio)",
+    "contribution": "Modelagem + Retopo + Textura",
     "summary": "Personagem estilizada de Sertania com capuz, máscara de ave pintada à mão, capa em tecido esculpido e bolsa lateral — do High-Poly ao texturizado.",
     "details": "Modelagem e texturização completa de Francisca no Blender e Substance 3D Painter, combinando dobras de roupa esculpidas em High-Poly com malha otimizada e pintura de padrões geométricos na máscara e vestes.",
     "pipeline": [
@@ -27,16 +35,29 @@
       "Pintura estilizada de máscara e detalhes têxteis no Substance 3D Painter"
     ],
     "specs": [
-      { "label": "Projeto", "value": "Sertania (Protótipo Indie)" },
-      { "label": "Foco", "value": "Character Design & Modeling" },
-      { "label": "Visualizador", "value": "Sketchfab 3D / ArtStation" },
-      { "label": "Softwares", "value": "Blender + Substance 3D Painter" }
+      {
+        "label": "Projeto",
+        "value": "Sertania (Protótipo Indie)"
+      },
+      {
+        "label": "Foco",
+        "value": "Character Design & Modeling"
+      },
+      {
+        "label": "Visualizador",
+        "value": "Sketchfab 3D / ArtStation"
+      },
+      {
+        "label": "Softwares",
+        "value": "Blender + Substance 3D Painter"
+      }
     ]
   },
   "en": {
     "title": "Sertania — Francisca",
     "subtitle": "Character Design & 3D Modeling • Sertania Prototype",
     "role": "3D Character Artist (ReBuild Studio)",
+    "contribution": "Modeling, Retopo & Texturing",
     "summary": "Stylized Sertania character featuring a sculpted hood, hand-painted bird mask, cloak, and satchel — showcased from High-Poly clay to final texture.",
     "details": "End-to-end modeling and texturing of Francisca in Blender and Substance 3D Painter, pairing sculpted High-Poly cloth folds with a lightweight game-ready mesh and crisp geometric hand-painted accents.",
     "pipeline": [
@@ -45,10 +66,54 @@
       "Stylized mask and fabric detailing in Substance 3D Painter"
     ],
     "specs": [
-      { "label": "Project", "value": "Sertania (Indie Prototype)" },
-      { "label": "Focus", "value": "Character Design & Modeling" },
-      { "label": "Viewer", "value": "Sketchfab 3D / ArtStation" },
-      { "label": "Software", "value": "Blender + Substance 3D Painter" }
+      {
+        "label": "Project",
+        "value": "Sertania (Indie Prototype)"
+      },
+      {
+        "label": "Focus",
+        "value": "Character Design & Modeling"
+      },
+      {
+        "label": "Viewer",
+        "value": "Sketchfab 3D / ArtStation"
+      },
+      {
+        "label": "Software",
+        "value": "Blender + Substance 3D Painter"
+      }
+    ]
+  },
+  "zh": {
+    "title": "Sertania — 角色 Francisca",
+    "subtitle": "风格化女性 3D 角色 • 独立游戏《Sertania》原型",
+    "role": "3D 角色美术师（Rebuild! Studio）",
+    "contribution": "建模 + 重拓扑 + 贴图",
+    "summary": "为《Sertania》打造的风格化女性角色，具备立体编发、丝巾、风格化布料褶皱与 PBR 贴图，支持 Sketchfab 实时 3D 审视。",
+    "details": "在 Blender 与 Substance 3D Painter 中完成角色造型雕刻、规范低模拓扑与色彩材质设计，兼顾游戏视角清晰度与角色个性。",
+    "pipeline": [
+      "风格化人体比例、发辫与服饰剪影雕刻",
+      "面向动画变形的干净低模重拓扑与 UV 拆分",
+      "Substance 3D Painter 贴图烘焙与风格化材质绘制",
+      "导出游戏级资产并发布 Sketchfab 3D 交互模型"
+    ],
+    "specs": [
+      {
+        "label": "项目",
+        "value": "Sertania（独立游戏原型）"
+      },
+      {
+        "label": "管线",
+        "value": "高模雕刻 → 重拓扑 → PBR 贴图"
+      },
+      {
+        "label": "预览",
+        "value": "Sketchfab 3D / ArtStation"
+      },
+      {
+        "label": "标签",
+        "value": "风格化角色 • NoAI"
+      }
     ]
   }
 }

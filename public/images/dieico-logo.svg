@@ -1,0 +1,8 @@
+<svg width="240" height="64" viewBox="0 0 240 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(8, 12)">
+    <path d="M8 7L16.5 11.8V28.2L8 33V7Z" fill="#111318"/>
+    <path d="M8 7L24.5 7C29.6 7 33 10.6 33 15.8V19.6L16.5 11.8L8 7Z" fill="#2563EB"/>
+    <path d="M8 33L16.5 28.2L33 20.4V24.2C33 29.4 29.6 33 24.5 33H8Z" fill="#E85D3F"/>
+  </g>
+  <text x="58" y="42" fill="#111318" font-family="Space Grotesk, system-ui, sans-serif" font-size="34" font-weight="700" letter-spacing="-1.4">Dieico<tspan fill="#E85D3F">.</tspan></text>
+</svg>

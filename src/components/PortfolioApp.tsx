@@ -1,17 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import Lenis from "lenis";
 import {
   ArrowDown,
   ArrowUpRight,
   Box,
+  ChevronLeft,
+  ChevronRight,
   Download,
+  Gamepad2,
   GraduationCap,
   Layers,
   Mail,
-  MapPin,
+  MessageCircle,
   Moon,
   Pause,
   Play,
@@ -19,6 +23,8 @@ import {
 } from "lucide-react";
 import {
   EXPERIENCES,
+  GAMES,
+  getProtectedEmail,
   PROFILE,
   PROJECTS,
   UI_COPY,
@@ -28,11 +34,8 @@ import {
 } from "@/data/portfolio";
 import type { PortfolioSection, ShaderMode } from "./HeroScene";
 import { ProjectDialog } from "./ProjectDialog";
-import {
-  DEFAULT_VISUAL_CONFIG,
-  VisualStudioPanel,
-  type VisualStudioConfig,
-} from "./VisualStudioPanel";
+import { getStoredLocale, SiteHeader } from "./SiteHeader";
+import { SiteFooter } from "./SiteFooter";
 
 const HeroScene = dynamic(
   () => import("./HeroScene").then((mod) => mod.HeroScene),
@@ -54,7 +57,6 @@ const SECTION_ORDER: PortfolioSection[] = [
   "work",
   "about",
   "experience",
-  "contact",
 ];
 
 function getSystemPrefersDark(): boolean {
@@ -95,12 +97,54 @@ export function PortfolioApp({
   const [activeSection, setActiveSection] = useState<PortfolioSection>("hero");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isDarkTheme, setIsDarkTheme] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(true);
-  const [visualConfig, setVisualConfig] = useState<VisualStudioConfig>(
-    DEFAULT_VISUAL_CONFIG
-  );
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  const scrollToSlide = (index: number) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(index, el.children.length - 1));
+    const target = el.children[clamped] as HTMLElement | undefined;
+    if (target) {
+      el.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+      setActiveSlide(clamped);
+    }
+  };
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el || el.children.length === 0) return;
+    let closest = 0;
+    let minDist = Infinity;
+    for (let i = 0; i < el.children.length; i++) {
+      const child = el.children[i] as HTMLElement;
+      const dist = Math.abs(child.offsetLeft - el.scrollLeft);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = i;
+      }
+    }
+    setActiveSlide(closest);
+  };
+
+  useEffect(() => {
+    setActiveSlide(0);
+    if (carouselRef.current) {
+      carouselRef.current.scrollTo({ left: 0, behavior: "auto" });
+    }
+  }, [activeCategory]);
+
+  const handleOpenMailto = () => {
+    window.location.href = `mailto:${getProtectedEmail()}`;
+  };
 
   const t = UI_COPY[locale];
+
+  useEffect(() => {
+    setLocale(getStoredLocale());
+  }, []);
 
   // Mount only a single WebGL canvas at a time (desktop overlay vs mobile inline)
   useEffect(() => {
@@ -247,6 +291,7 @@ export function PortfolioApp({
       smoothWheel: true,
       wheelMultiplier: 0.95,
     });
+    lenisRef.current = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -258,9 +303,21 @@ export function PortfolioApp({
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
       html.style.scrollBehavior = prevScrollBehavior;
     };
   }, []);
+
+  // Pause background Lenis smooth scroll while a case study <dialog> modal is open
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (selectedProject) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [selectedProject]);
 
   const filteredProjects =
     activeCategory === "all"
@@ -271,6 +328,7 @@ export function PortfolioApp({
     "all",
     "environments",
     "characters",
+    "props",
   ];
 
   const shaderOptions: { id: ShaderMode; label: string }[] = [
@@ -280,160 +338,66 @@ export function PortfolioApp({
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-300">
-      {/* Sticky Minimal Swiss Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-header)] backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <a
-            href="#hero"
-            className="font-display flex items-center gap-2.5 text-lg font-bold tracking-tight"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--btn-primary-bg)] font-mono-tech text-xs font-bold text-[var(--btn-primary-ink)]">
-              DL
-            </span>
-            <span>Diego Linhares</span>
-          </a>
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-300">
+      <SiteHeader
+        locale={locale}
+        onLocaleChange={setLocale}
+        onToggleTheme={handleToggleTheme}
+        activePage="home"
+        activeSection={activeSection}
+        showScrollBar
+      />
 
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-7 text-sm font-medium text-[var(--ink-secondary)] md:flex"
-          >
-            <a
-              href="#work"
-              className={`transition-colors hover:text-[var(--ink-primary)] ${
-                activeSection === "work"
-                  ? "font-semibold text-[var(--ink-primary)]"
-                  : ""
-              }`}
-            >
-              {t.nav.work}
-            </a>
-            <a
-              href="#about"
-              className={`transition-colors hover:text-[var(--ink-primary)] ${
-                activeSection === "about"
-                  ? "font-semibold text-[var(--ink-primary)]"
-                  : ""
-              }`}
-            >
-              {t.nav.about}
-            </a>
-            <a
-              href="#experience"
-              className={`transition-colors hover:text-[var(--ink-primary)] ${
-                activeSection === "experience"
-                  ? "font-semibold text-[var(--ink-primary)]"
-                  : ""
-              }`}
-            >
-              {t.nav.experience}
-            </a>
-            <a
-              href="#contact"
-              className={`transition-colors hover:text-[var(--ink-primary)] ${
-                activeSection === "contact"
-                  ? "font-semibold text-[var(--ink-primary)]"
-                  : ""
-              }`}
-            >
-              {t.nav.contact}
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            {/* Two-state Dark Mode Toggle (CSS-branched icons + accessible text) */}
-            <button
-              type="button"
-              onClick={handleToggleTheme}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
-              title={
-                locale === "pt"
-                  ? "Alternar tema claro/noturno"
-                  : "Toggle light/dark theme"
-              }
-            >
-              <span className="theme-toggle__dark-option items-center justify-center">
-                <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="sr-only">
-                  {locale === "pt"
-                    ? "Mudar para modo noturno"
-                    : "Switch to dark theme"}
-                </span>
-              </span>
-              <span className="theme-toggle__light-option items-center justify-center">
-                <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="sr-only">
-                  {locale === "pt"
-                    ? "Mudar para modo claro"
-                    : "Switch to light theme"}
-                </span>
-              </span>
-            </button>
-
-            {/* PT / EN Toggle */}
-            <div
-              className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5"
-              role="group"
-              aria-label="Language switcher"
-            >
-              <button
-                type="button"
-                onClick={() => setLocale("pt")}
-                className={`rounded-full px-2.5 py-1 font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
-                  locale === "pt"
-                    ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]"
-                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                }`}
-              >
-                PT
-              </button>
-              <button
-                type="button"
-                onClick={() => setLocale("en")}
-                className={`rounded-full px-2.5 py-1 font-mono-tech text-xs font-semibold transition-colors cursor-pointer ${
-                  locale === "en"
-                    ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]"
-                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                }`}
-              >
-                EN
-              </button>
-            </div>
-
-            <a
-              href={locale === "pt" ? PROFILE.cv.pt : PROFILE.cv.en}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden items-center gap-1.5 rounded-full bg-[var(--btn-primary-bg)] px-4 py-2 text-xs font-semibold text-[var(--btn-primary-ink)] transition-colors hover:bg-[#2563EB] hover:text-white sm:inline-flex"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>{t.nav.cv}</span>
-            </a>
-          </div>
-        </div>
-        {/* Smooth scroll-driven progress accent line */}
-        <div
-          aria-hidden="true"
-          className="scroll-progress-bar h-[2px] w-full bg-gradient-to-r from-[#2563EB] via-[#60a5fa] to-[#e85d3f]"
-        />
-      </header>
-
-      {/* FULL EDITORIAL CONTENT + FLOATING 3D COMPANION OVERLAY ON THE RIGHT */}
-      <div
-        className="relative mx-auto"
-        style={{ maxWidth: `${visualConfig.contentMaxWidth}px` }}
-      >
-        {/* MAIN SCROLLING CONTENT */}
-        <main className="w-full lg:pr-56 xl:pr-64">
-          {/* HERO SECTION */}
+      {/* FULL EDITORIAL CONTENT (3D companion comentado temporariamente — cases ocupam 100% da largura horizontal) */}
+      <div className="relative mx-auto max-w-6xl">
+        {/* MAIN SCROLLING CONTENT (adicionar `lg:pr-56 xl:pr-64` se reativar o 3D flutuante na direita) */}
+        <main className="w-full">
+          {/* HERO SECTION — Full-bleed Monk on Island 3D render background */}
           <section
             id="hero"
-            className="relative px-5 py-10 sm:px-10 lg:flex lg:min-h-[calc(100vh-61px)] lg:flex-col lg:justify-center lg:py-14"
+            className="relative px-5 py-12 sm:px-10 lg:flex lg:min-h-[calc(100vh-61px)] lg:flex-col lg:justify-center lg:py-16"
           >
-            <div className="max-w-xl space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] shadow-xs">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                <span>{t.hero.badge}</span>
+            {/* Full-bleed atmospheric 3D render background (Cube Forest live looping video with instant poster) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden"
+            >
+              <video
+                src="/videos/cube-forest.mp4"
+                poster="/images/projects/cube-forest-cover.jpg"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="h-full w-full object-cover object-[76%_46%] opacity-30 sm:opacity-45 lg:opacity-90"
+              />
+              {/* Directional scrim: keeps left typography razor-sharp while letting the Monk & island shine on the right */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, var(--bg-canvas) 0%, var(--bg-canvas) 36%, color-mix(in srgb, var(--bg-canvas) 78%, transparent) 54%, color-mix(in srgb, var(--bg-canvas) 14%, transparent) 78%, transparent 100%)",
+                }}
+              />
+              {/* Soft bottom & top blend into the page canvas */}
+              <div
+                className="absolute inset-x-0 bottom-0 h-28"
+                style={{
+                  background:
+                    "linear-gradient(to top, var(--bg-canvas) 0%, transparent 100%)",
+                }}
+              />
+            </div>
+
+            <div className="relative z-10 max-w-xl space-y-6">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] shadow-xs">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  <span>{t.hero.badge}</span>
+                </div>
+                <p className="font-mono-tech text-[11px] text-[var(--ink-secondary)]">
+                  {t.hero.availabilityMeta}
+                </p>
               </div>
 
               <div className="space-y-3">
@@ -454,62 +418,14 @@ export function PortfolioApp({
                 {t.hero.description}
               </p>
 
-              {/* Mobile-only inline 3D viewport (compact, transparent background) */}
-              {!isDesktop && (
-                <div className="relative h-[210px] w-full overflow-hidden bg-transparent lg:hidden">
-                  <HeroScene
-                    shaderMode={shaderMode}
-                    paused={motionPaused}
-                    activeSection={activeSection}
-                    scrollProgress={scrollProgress}
-                    isDarkTheme={isDarkTheme}
-                  />
-                  <div className="absolute right-2 bottom-2 left-2 z-10 flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setMotionPaused((prev) => !prev)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-pill)] px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[var(--ink-primary)] backdrop-blur-sm"
-                    >
-                      {motionPaused ? (
-                        <>
-                          <Play className="h-3 w-3" />
-                          <span>{t.hero.playMotion}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Pause className="h-3 w-3" />
-                          <span>{t.hero.pauseMotion}</span>
-                        </>
-                      )}
-                    </button>
-                    <div className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-pill)] p-0.5 backdrop-blur-sm">
-                      {shaderOptions.map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setShaderMode(opt.id)}
-                          className={`rounded-full px-2.5 py-1 font-mono-tech text-[11px] font-semibold ${
-                            shaderMode === opt.id
-                              ? "bg-[#2563EB] text-white"
-                              : "text-[var(--ink-secondary)]"
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-
               <div className="flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#work"
+                <Link
+                  href="/cases"
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] px-6 py-3.5 text-sm font-semibold text-[var(--btn-primary-ink)] transition-colors hover:bg-[#2563EB] hover:text-white"
                 >
                   <span>{t.hero.ctaPrimary}</span>
-                  <ArrowDown className="h-4 w-4 scroll-bob" />
-                </a>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
                 <a
                   href={locale === "pt" ? PROFILE.cv.pt : PROFILE.cv.en}
                   target="_blank"
@@ -520,228 +436,150 @@ export function PortfolioApp({
                   <span>{t.hero.ctaSecondary}</span>
                 </a>
               </div>
+            </div>
+          </section>
 
-              {/* Quick Social Strip */}
-              <div className="flex flex-wrap items-center gap-5 pt-2 text-xs font-medium text-[var(--ink-secondary)]">
-                <a
-                  href={PROFILE.links.artstation}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink-primary)]"
-                >
-                  ArtStation <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={PROFILE.links.sketchfab}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink-primary)]"
-                >
-                  Sketchfab <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={PROFILE.links.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink-primary)]"
-                >
-                  LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={PROFILE.links.behance}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-[var(--ink-primary)]"
-                >
-                  Behance <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <span className="inline-flex items-center gap-1 opacity-80">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {PROFILE.location}
-                </span>
+          {/* SOCIAL PROOF / STUDIOS & BRANDS STRIP */}
+          <section
+            aria-label="Studios and brands"
+            className="border-y border-[var(--border-subtle)] px-5 py-6 sm:px-10"
+          >
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-mono-tech shrink-0 text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-secondary)]">
+                {locale === "pt"
+                  ? "Estúdios & Marcas"
+                  : locale === "zh"
+                    ? "合作工作室与品牌"
+                    : "Studios & Brands"}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold tracking-tight text-[var(--ink-primary)] opacity-80 sm:text-sm">
+                <span>Faber-Castell (Roblox)</span>
+                <span className="opacity-30">•</span>
+                <span>Red Twig Game Studio</span>
+                <span className="opacity-30">•</span>
+                <span>Rebuild! Studio</span>
+                <span className="opacity-30">•</span>
+                <span>LDI / FlexSim</span>
+                <span className="opacity-30">•</span>
+                <span>GamePlan.GG</span>
               </div>
             </div>
           </section>
 
-          {/* SELECTED WORKS / PROJECTS GALLERY (Compact height) */}
-          <section id="work" className="px-5 py-10 sm:px-10 sm:py-12">
+          {/* FEATURED HIGHLIGHTS (3 visual anchors linking to /cases and /games) */}
+          <section className="px-5 py-10 sm:px-10 sm:py-14">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[var(--accent-cobalt)]">
-                  {t.work.eyebrow}
+                  {locale === "pt"
+                    ? "Destaques"
+                    : locale === "zh"
+                      ? "精选亮点"
+                      : "Featured Highlights"}
                 </p>
                 <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                  {t.work.title}
+                  {locale === "pt"
+                    ? "Trabalhos em Destaque"
+                    : locale === "zh"
+                      ? "代表作品一览"
+                      : "Selected Showcase"}
                 </h2>
               </div>
 
-              {/* Category Filters */}
-              <div className="flex flex-wrap gap-1.5">
-                {categories.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setActiveCategory(cat)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                      activeCategory === cat
-                        ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]"
-                        : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
-                    }`}
-                  >
-                    {t.work.filters[cat]}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
+                <Link
+                  href="/cases"
+                  className="inline-flex items-center gap-1 text-[var(--accent-cobalt)] transition-opacity hover:opacity-80"
+                >
+                  <span>
+                    {locale === "pt"
+                      ? `Ver todos os ${projects.length} Cases`
+                      : locale === "zh"
+                        ? `查看全部 ${projects.length} 个案例`
+                        : `View all ${projects.length} Cases`}
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="/games"
+                  className="inline-flex items-center gap-1 text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+                >
+                  <span>
+                    {locale === "pt"
+                      ? "Ver Jogos"
+                      : locale === "zh"
+                        ? "查看参与游戏"
+                        : "View Games"}
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col gap-4">
-              {filteredProjects.map((project) => {
-                const content = project[locale];
-
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {projects.slice(0, 2).map((project) => {
+                const content = project[locale] ?? project.en;
                 return (
                   <article
                     key={project.id}
-                    style={{ borderRadius: "var(--studio-card-radius, 16px)" }}
-                    className="scroll-reveal group grid overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.28)] sm:grid-cols-12"
+                    className="group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#141720] transition-all duration-300 hover:border-[var(--border-strong)] hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.35)]"
                   >
-                    {/* Standardized Left Image */}
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="relative block h-44 w-full overflow-hidden bg-[#151821] text-left cursor-pointer sm:col-span-5 sm:h-full sm:min-h-[188px]"
+                      className="relative block aspect-[16/10] w-full overflow-hidden text-left cursor-pointer"
                       aria-label={`${t.work.viewCase}: ${content.title}`}
                     >
-                      {project.coverImage ? (
+                      {project.coverImage && (
                         <img
                           src={project.coverImage}
                           alt={content.title}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                         />
-                      ) : (
-                        <div className="studio-grid-bg flex h-full w-full flex-col items-center justify-center gap-2 bg-[#151821] p-4 text-white/80">
-                          <Layers
-                            className="h-7 w-7"
-                            style={{ color: project.accent }}
-                          />
-                          <span className="font-mono-tech text-[10px] uppercase tracking-widest">
-                            {project.engine} • {t.work.wipBadge}
-                          </span>
-                        </div>
                       )}
-
-                      <span className="font-mono-tech absolute top-2.5 left-2.5 rounded-full bg-black/70 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
-                        {project.year}
-                      </span>
-                    </button>
-
-                    {/* Standardized Right Text Content */}
-                    <div className="flex flex-col justify-between gap-3 p-4 sm:col-span-7 sm:p-5">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className="h-2 w-2 rounded-full"
-                            style={{ backgroundColor: project.accent }}
-                          />
-                          <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
-                            {project.engine}
-                          </span>
-                        </div>
-                        <h3 className="font-display text-lg font-bold tracking-tight text-[var(--ink-primary)] sm:text-xl">
+                      {project.sketchfabEmbedId && (
+                        <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-white backdrop-blur-md ring-1 ring-white/15">
+                          <Box className="h-3 w-3 text-[#60a5fa]" />
+                          <span>3D</span>
+                        </span>
+                      )}
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 pt-12 pb-3.5">
+                        <p className="font-mono-tech text-[10px] uppercase tracking-wider text-white/75">
+                          {project.year} • {project.engine}
+                        </p>
+                        <h3 className="font-display truncate text-base font-bold text-white">
                           {content.title}
                         </h3>
-                        <p className="line-clamp-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-                          {content.summary}
-                        </p>
                       </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <div className="flex flex-wrap gap-1.5">
-                          {project.software.map((sw) => (
-                            <span
-                              key={sw}
-                              className="rounded-full bg-[var(--bg-muted)] px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink-body)]"
-                            >
-                              {sw}
-                            </span>
-                          ))}
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(project)}
-                          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-cobalt)] cursor-pointer"
-                        >
-                          <span>{t.work.viewCase}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
+                    </button>
                   </article>
                 );
               })}
-            </div>
-          </section>
 
-          {/* ABOUT & TECHNICAL PIPELINE */}
-          <section id="about" className="px-5 py-10 sm:px-10 sm:py-14">
-            <div className="scroll-reveal space-y-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
-              <div className="space-y-4">
-                <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                  {t.about.eyebrow}
-                </p>
-                <h2 className="font-display text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
-                  {t.about.title}
-                </h2>
-                <p className="text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-                  {t.about.p1}
-                </p>
-                <p className="text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-                  {t.about.p2}
-                </p>
-
-                {/* Key Metrics */}
-                <div className="grid grid-cols-3 gap-4 border-t border-[var(--border-subtle)] pt-5">
-                  {t.about.stats.map((stat) => (
-                    <div key={stat.label}>
-                      <p className="font-display text-2xl font-bold text-[var(--ink-primary)] sm:text-3xl">
-                        {stat.value}
-                      </p>
-                      <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                        {stat.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Technical Stack Cards */}
-              <div className="space-y-3">
-                <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[var(--ink-secondary)]">
-                  {t.about.skillsTitle}
-                </p>
-                <div className="grid gap-3">
-                  {t.about.skillGroups.map((group) => (
-                    <div
-                      key={group.name}
-                      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-muted)] p-4"
-                    >
-                      <h3 className="font-display text-sm font-bold text-[var(--ink-primary)]">
-                        {group.name}
-                      </h3>
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        {group.items.map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)]"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              {/* 3rd Highlight Card: QG Queer The Game -> /games */}
+              <article className="group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#141720] transition-all duration-300 hover:border-[var(--border-strong)] hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.35)]">
+                <Link
+                  href="/games"
+                  className="relative block aspect-[16/10] w-full overflow-hidden text-left"
+                >
+                  <img
+                    src="/images/games/qg-queer.png"
+                    alt="QG Queer The Game"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                  />
+                  <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md ring-1 ring-white/15">
+                    {locale === "pt" ? "Jogo" : locale === "zh" ? "游戏" : "Game"}
+                  </span>
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-4 pt-12 pb-3.5">
+                    <p className="font-mono-tech text-[10px] uppercase tracking-wider text-white/75">
+                      Rebuild! Studio • itch.io
+                    </p>
+                    <h3 className="font-display truncate text-base font-bold text-white">
+                      QG Queer The Game
+                    </h3>
+                  </div>
+                </Link>
+              </article>
             </div>
           </section>
 
@@ -808,113 +646,46 @@ export function PortfolioApp({
             </div>
           </section>
 
-          {/* CONTACT & FOOTER */}
-          <section id="contact" className="px-5 pt-6 pb-14 sm:px-10">
-            <div className="scroll-reveal rounded-3xl border border-white/10 bg-[#111318] p-7 text-white sm:p-10">
-              <div className="space-y-5">
-                <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[#60a5fa]">
+          {/* COMPACT CLOSING CTA BANNER */}
+          <section className="px-5 pt-4 pb-6 sm:px-10">
+            <div className="flex flex-col items-start justify-between gap-5 rounded-3xl border border-white/10 bg-[#111318] p-7 text-white sm:flex-row sm:items-center sm:p-9">
+              <div className="space-y-1.5">
+                <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-[#60a5fa]">
                   {t.contact.eyebrow}
                 </p>
-                <h2 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+                <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
                   {t.contact.title}
                 </h2>
-                <p className="max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
-                  {t.contact.subtitle}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#e85d3f]"
-                  >
-                    <Mail className="h-4 w-4" />
-                    <span>{PROFILE.email}</span>
-                  </a>
-                  <a
-                    href={PROFILE.cv.pt}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15"
-                  >
-                    <Download className="h-4 w-4" />
-                    <span>{t.contact.cvPt}</span>
-                  </a>
-                  <a
-                    href={PROFILE.cv.en}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15"
-                  >
-                    <Download className="h-4 w-4" />
-                    <span>{t.contact.cvEn}</span>
-                  </a>
-                </div>
               </div>
 
-              <footer className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center">
-                <p>
-                  © 2026 {PROFILE.name}. {t.contact.rights}
-                </p>
-                <div className="flex flex-wrap gap-5">
-                  <a
-                    href={PROFILE.links.artstation}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    ArtStation
-                  </a>
-                  <a
-                    href={PROFILE.links.sketchfab}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    Sketchfab
-                  </a>
-                  <a
-                    href={PROFILE.links.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href={PROFILE.links.behance}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    Behance
-                  </a>
-                  <a
-                    href={PROFILE.links.instagram}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    Instagram
-                  </a>
-                </div>
-              </footer>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleOpenMailto}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#e85d3f] cursor-pointer"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>{t.contact.emailCta}</span>
+                </button>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+                >
+                  <span>{t.nav.contact}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           </section>
+
         </main>
 
-        {/* FLOATING TRANSPARENT 3D CHARACTER OVERLAY (Vertically centered on the right, click-through) */}
+        {/* FLOATING TRANSPARENT 3D CHARACTER OVERLAY — COMENTADO TEMPORARIAMENTE PARA TESTE FULL-WIDTH
         {isDesktop && (
           <aside
             aria-label="Interactive 3D character companion"
-            style={{
-              width: `${visualConfig.modelWidth}px`,
-              height: `${visualConfig.modelHeight}px`,
-              right: `${visualConfig.modelRight}px`,
-              top: `${visualConfig.modelTopPercent}%`,
-            }}
-            className="pointer-events-none fixed z-20 hidden -translate-y-1/2 items-center bg-transparent lg:flex"
+            className="group pointer-events-auto fixed top-1/2 right-2 z-20 hidden h-[360px] w-[320px] -translate-y-1/2 items-center bg-transparent lg:flex xl:right-5 xl:h-[400px] xl:w-[360px]"
           >
-            {/* Persistent Transparent 3D Character Canvas (click-through) */}
             <div className="pointer-events-none h-full flex-1">
               <HeroScene
                 shaderMode={shaderMode}
@@ -925,8 +696,7 @@ export function PortfolioApp({
               />
             </div>
 
-            {/* Minimal Vertical Controls Rail on the Right Edge */}
-            <div className="pointer-events-auto flex flex-col items-center gap-1.5 pr-1">
+            <div className="pointer-events-auto flex translate-x-2 flex-col items-center gap-1.5 pr-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100">
               <div
                 className="flex flex-col items-stretch gap-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-pill)] p-1 shadow-sm backdrop-blur-md"
                 role="group"
@@ -948,7 +718,6 @@ export function PortfolioApp({
                 ))}
               </div>
 
-              {/* WCAG 2.2.2 Pause/Play control for persistent 3D motion */}
               <button
                 type="button"
                 onClick={() => setMotionPaused((prev) => !prev)}
@@ -965,7 +734,10 @@ export function PortfolioApp({
             </div>
           </aside>
         )}
+        */}
       </div>
+
+      <SiteFooter locale={locale} />
 
       {/* Native <dialog> Case Study Modal */}
       <ProjectDialog
@@ -973,9 +745,6 @@ export function PortfolioApp({
         locale={locale}
         onClose={() => setSelectedProject(null)}
       />
-
-      {/* Live Visual Studio Editor (colors, presets, layout & 3D positioning) */}
-      <VisualStudioPanel config={visualConfig} onChange={setVisualConfig} />
     </div>
   );
 }

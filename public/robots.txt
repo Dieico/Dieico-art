@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# Preview mode: Site unindexed from search engines until official public launch.

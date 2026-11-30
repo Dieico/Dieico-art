@@ -1,0 +1,62 @@
+{
+  "branding": {
+    "brandName": "Dieico",
+    "brandDotColor": "#E85D3F",
+    "taglinePt": "Artista 3D • Cenários & Personagens",
+    "taglineEn": "3D Artist • Environments & Characters",
+    "taglineZh": "3D 场景与角色美术师",
+    "customLogoSvg": "/images/dieico-logo.svg"
+  },
+  "navigation": [
+    {
+      "href": "/cases",
+      "labelPt": "Portfólio",
+      "labelEn": "Portfolio",
+      "labelZh": "作品集",
+      "hidden": false,
+      "enabled": true
+    },
+    {
+      "href": "/games",
+      "labelPt": "Jogos",
+      "labelEn": "Games",
+      "labelZh": "游戏",
+      "hidden": false,
+      "enabled": true
+    },
+    {
+      "href": "/about",
+      "labelPt": "Sobre",
+      "labelEn": "About",
+      "labelZh": "关于",
+      "hidden": false,
+      "enabled": true
+    },
+    {
+      "href": "/studio",
+      "labelPt": "Estúdio",
+      "labelEn": "Studio",
+      "labelZh": "工作室",
+      "hidden": false,
+      "enabled": false
+    },
+    {
+      "href": "/contact",
+      "labelPt": "Contato",
+      "labelEn": "Contact",
+      "labelZh": "联系",
+      "hidden": false,
+      "enabled": true
+    }
+  ],
+  "socials": {
+    "artstation": "https://www.artstation.com/dieico",
+    "sketchfab": "https://sketchfab.com/dieico",
+    "linkedin": "https://www.linkedin.com/in/diego-linhares-tabosa/",
+    "github": "https://github.com/Dieico",
+    "instagram": "https://www.instagram.com/dieico.3d/",
+    "itchio": "https://dieico.itch.io",
+    "cvPt": "https://drive.google.com/file/d/1yZ4v2b7bV0Vb4z5M_2J5z8w1L3g0K_7/view?usp=sharing",
+    "cvEn": "https://drive.google.com/file/d/1yZ4v2b7bV0Vb4z5M_2J5z8w1L3g0K_7/view?usp=sharing"
+  }
+}

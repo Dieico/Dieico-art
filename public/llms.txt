@@ -1,0 +1,73 @@
+# Diego Linhares — 3D Generalist | Environment & Character Artist
+
+> Portfolio of Diego Linhares Cruz Tabosa Barroso (Fortaleza, CE, Brazil). 3D Generalist specializing in stylized environments, modular kits, game-ready low-poly characters, rigging, and PBR texturing for Unity, Godot, and Roblox Studio.
+
+## Availability & Contact
+- **Status:** Available for remote work (Brazil & International) — CLT, PJ, or Freelance (Timezone: UTC-3)
+- **Location:** Fortaleza, CE — Brazil
+- **Direct Contact:** Available via the portfolio contact buttons or LinkedIn
+- **ArtStation:** https://www.artstation.com/dieico
+- **Sketchfab (3D Models):** https://sketchfab.com/Dieico
+- **LinkedIn:** https://linkedin.com/in/diegolinhares3d
+- **Behance:** https://behance.net/dieico
+- **Instagram:** https://instagram.com/dieicoart
+- **Resume (PT):** /cv/Diego_Linhares_3D_Artist_PT.pdf
+- **Resume (EN):** /cv/Diego_Linhares_3D_Artist_EN.pdf
+
+## Core Skills & Pipeline
+- **Modeling & Sculpting:** Blender (High-Poly Sculpting, Low-Poly Modeling, Retopology, Modular Kits)
+- **Texturing & Materials:** Substance 3D Painter, Photoshop, Aseprite, Blockbench, UV Unwrapping, PBR Map Baking
+- **Rigging & Animation:** Character Rigging, Weight Painting, Idle & Run Cycles
+- **Engines & Real-Time:** Unity, Godot, Roblox Studio, Sketchfab 3D
+- **Education:** B.S. in Digital Media and Systems (Sistemas e Mídias Digitais) — Federal University of Ceará (UFC)
+
+## Work Experience
+- **Game Artist 3D — ReBuild Studio** (2024 – Present): Character and environment production for indie game prototype *Sertania* (sculpting, retopology, rigging, stylized PBR texturing, Unity integration).
+- **3D Artist (Freelance / Commercial)** (2023 – Present): Stylized environments, modular assets, and props for branded experiences such as *Color Heroes — Faber-Castell* on Roblox.
+
+## Portfolio Projects (10 ArtStation & Sketchfab Works)
+1. **Color Heroes — Faber-Castell (Roblox)** (2025, Environment)
+   - Role: 3D Environment Artist (Commercial — Roblox) | Contribution: Blockout, Modular Modeling & PBR Texturing
+   - Summary: Stylized arena and environmental assets created for the official Faber-Castell *Color Heroes* experience on Roblox.
+   - ArtStation: https://www.artstation.com/artwork/AZlmyo
+2. **Sertania — Jagunço** (2025, Character)
+   - Role: 3D Character Artist (ReBuild Studio) | Contribution: Modeling, Retopo & Texturing
+   - Summary: Stylized game-ready character for the *Sertania* prototype with cangaceiro hat, skull mask, and bespoke props.
+   - ArtStation: https://www.artstation.com/artwork/x342RO
+   - Sketchfab 3D: https://sketchfab.com/3d-models/sertania-jagunco-101463ffd1fe4296a4c089a127718328
+3. **Sertania — Francisca** (2025, Character)
+   - Role: 3D Character Artist (ReBuild Studio) | Contribution: Modeling, Retopo & Texturing
+   - Summary: Stylized female character for *Sertania* with braided hair, scarf, sculpted clothing folds, and PBR textures.
+   - ArtStation: https://www.artstation.com/artwork/OvVXAy
+   - Sketchfab 3D: https://sketchfab.com/3d-models/sertania-francisca-f21c409858a24a35ad897bf75b8aefd3
+4. **Andarilho das Memórias** (2025, Character)
+   - Role: 3D Character Artist (ReBuild Studio) | Contribution: Sculpt, Retopo, Rig, Texture & Idle
+   - Summary: Protagonist character for *Sertania*, rigged and animated for Unity with stylized hair and modular accessories.
+   - ArtStation: https://www.artstation.com/artwork/YGV4wb
+   - Sketchfab 3D: https://sketchfab.com/3d-models/andarilho-da-memoria-62294d1ac981411db9a72d333f8f6f18
+5. **Mushroom Monk** (2023, Character)
+   - Role: 3D Character Artist (Personal Study) | Contribution: Concept, Sculpt, Retopo, Rig, Texture & Animation
+   - Specs: 6,074 Triangles / 3,078 Vertices, rigged and animated game-ready fantasy NPC.
+   - ArtStation: https://www.artstation.com/artwork/qeAyAa
+   - Sketchfab 3D: https://sketchfab.com/3d-models/mushroom-monk-4fea30e1d5bf41ffa3f6930ab8a8d07e
+6. **Saswirl Fanart** (2024, Character & Animation)
+   - Role: 3D Character & Animation Artist | Contribution: Modeling, Texturing, Rigging, Animation & Editing
+   - Specs: 6,380 Triangles, rigged and animated run cycle (Blender, Substance 3D Painter, DaVinci Resolve).
+   - ArtStation: https://www.artstation.com/artwork/vbJvAA
+7. **Medieval Assets** (2023, Props)
+   - Role: 3D Prop & Environment Artist | Contribution: Modeling, UV & PBR Texturing
+   - Summary: Low-poly medieval props (well, bell tower, wooden crates, bucket) for an animation trailer.
+   - ArtStation: https://www.artstation.com/artwork/OGX4ne
+8. **3D Pixel Art — Living Room** (2023, Environment)
+   - Role: 3D Environment & Pixel Art Artist | Contribution: Modeling, Pixel Art, Lighting & Video
+   - Summary: Orthogonal 3D pixel art interior study blending Blender, Aseprite, Blockbench, and Photoshop.
+   - ArtStation: https://www.artstation.com/artwork/yD6NP5
+9. **Cube Forest** (2023, Environment)
+   - Role: 3D Environment Artist | Contribution: Concept, Modular Modeling & Lighting
+   - Summary: Minimalist modular cubic forest assets built in Blender.
+   - ArtStation: https://www.artstation.com/artwork/9EmvRv
+10. **Dwarf Sword** (2023, Props)
+    - Role: 3D Prop Artist | Contribution: Modeling, UV & PBR Texturing
+    - Summary: Stylized fantasy dwarf sword hero prop with forged PBR metal materials.
+    - ArtStation: https://www.artstation.com/artwork/qe9nLy
+    - Sketchfab 3D: https://sketchfab.com/3d-models/dwarf-sword-44ed15c0ead945d18be7c050d1876f30

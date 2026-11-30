@@ -1,0 +1,123 @@
+{
+  "order": 7,
+  "slug": "medieval-assets",
+  "category": "props",
+  "year": "2023",
+  "accent": "#B45309",
+  "coverImage": "/images/projects/medieval-assets-cover.jpg",
+  "gallery": [
+    "/images/projects/medieval-assets-cover.jpg",
+    "/images/projects/medieval-assets-well.jpg",
+    "/images/projects/medieval-assets-box.jpg",
+    "/images/projects/medieval-assets-tower.jpg",
+    "/images/projects/medieval-assets-bucket.jpg"
+  ],
+  "software": [
+    "Blender",
+    "Substance 3D Painter",
+    "Photoshop"
+  ],
+  "engine": "Low-Poly PBR / Animação",
+  "artstationUrl": "https://www.artstation.com/artwork/OGX4ne",
+  "techBadges": [
+    "Props Medievais",
+    "Low-Poly PBR",
+    "Trailer 3D"
+  ],
+  "pt": {
+    "title": "Medieval Assets",
+    "subtitle": "Kit de Props Medievais 3D • Produção de Trailer de Animação",
+    "role": "3D Prop & Environment Artist",
+    "contribution": "Modelagem + UV + Texturização PBR",
+    "summary": "Conjunto de props medievais low-poly criados para a produção de um trailer de animação, incluindo poço, torre de sino, caixas e balde com texturas PBR de madeira e pedra.",
+    "details": "Assets modelados no Blender e texturizados no Substance 3D Painter e Photoshop com foco em leitura clara de silhueta, desgaste realista de madeira/metal e otimização para cena de animação.",
+    "pipeline": [
+      "Modelagem low-poly de props arquitetônicos e utilitários medievais no Blender",
+      "Mapeamento UV limpo e preparação de mapas para pintura PBR",
+      "Texturização de madeira envelhecida, ferro e pedra no Substance 3D Painter e Photoshop",
+      "Apresentação em turntables e renders individuais dos assets"
+    ],
+    "specs": [
+      {
+        "label": "Uso",
+        "value": "Trailer de Animação 3D"
+      },
+      {
+        "label": "Assets",
+        "value": "Poço • Torre de Sino • Caixas • Balde"
+      },
+      {
+        "label": "Softwares",
+        "value": "Blender • Substance 3D Painter • Photoshop"
+      },
+      {
+        "label": "Tags",
+        "value": "Medieval • Low-Poly • Props • NoAI"
+      }
+    ]
+  },
+  "en": {
+    "title": "Medieval Assets",
+    "subtitle": "3D Medieval Props Pack • Animation Trailer Production",
+    "role": "3D Prop & Environment Artist",
+    "contribution": "Modeling, UV & PBR Texturing",
+    "summary": "Set of low-poly medieval props created for an animation trailer production, including a well, bell tower, wooden crates, and bucket with weathered PBR materials.",
+    "details": "Props modeled in Blender and textured in Substance 3D Painter and Photoshop with readable silhouettes, aged wood and metal wear, and clean geometry for animation.",
+    "pipeline": [
+      "Low-poly modeling of medieval architectural and utility props in Blender",
+      "Clean UV unwrapping and map preparation for PBR texturing",
+      "Weathered wood, stone, and metal texturing in Substance 3D Painter and Photoshop",
+      "Individual asset presentation renders"
+    ],
+    "specs": [
+      {
+        "label": "Purpose",
+        "value": "3D Animation Trailer"
+      },
+      {
+        "label": "Assets",
+        "value": "Well • Bell Tower • Crates • Bucket"
+      },
+      {
+        "label": "Software",
+        "value": "Blender • Substance 3D Painter • Photoshop"
+      },
+      {
+        "label": "Tags",
+        "value": "Medieval • Low-Poly • Props • NoAI"
+      }
+    ]
+  },
+  "zh": {
+    "title": "中世纪道具资产包 (Medieval Assets)",
+    "subtitle": "3D 中世纪低模道具套件 • 动画预告片制作",
+    "role": "3D 道具与场景美术师",
+    "contribution": "建模 + UV + PBR 贴图",
+    "summary": "为动画预告片制作的一套低模中世纪道具，包括水井、钟楼、木箱与木桶，采用做旧木纹与石材 PBR 材质。",
+    "details": "使用 Blender、Substance 3D Painter 与 Photoshop 完成低模建模、规范 UV 拆分与写实做旧贴图，兼顾画面质感与渲染效率。",
+    "pipeline": [
+      "在 Blender 中完成中世纪建筑与生活道具低模建模",
+      "规范 UV 展开与烘焙贴图准备",
+      "使用 Substance 3D Painter 与 Photoshop 绘制做旧木材、石材与金属质感",
+      "输出单品展示渲染图"
+    ],
+    "specs": [
+      {
+        "label": "用途",
+        "value": "3D 动画预告片"
+      },
+      {
+        "label": "包含资产",
+        "value": "水井 • 钟楼 • 木箱 • 木桶"
+      },
+      {
+        "label": "软件",
+        "value": "Blender • Substance 3D Painter • Photoshop"
+      },
+      {
+        "label": "标签",
+        "value": "中世纪 • Low-Poly • 道具 • NoAI"
+      }
+    ]
+  }
+}

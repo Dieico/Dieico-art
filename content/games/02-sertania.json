@@ -1,0 +1,52 @@
+{
+  "order": 2,
+  "slug": "sertania",
+  "title": "Sertania",
+  "year": "2024",
+  "engine": "Unity",
+  "accent": "#E85D3F",
+  "coverImage": "/images/games/sertania.jpg",
+  "gallery": [
+    "/images/games/sertania.jpg",
+    "/images/projects/sertania-canju.png",
+    "/images/projects/sertania-fran.png",
+    "/images/projects/sertania-anda-color.png"
+  ],
+  "videoUrl": "",
+  "externalUrl": "https://rebuild-studio.itch.io/sertania",
+  "status": {
+    "pt": "Protótipo Jogável",
+    "en": "Playable Prototype",
+    "zh": "可玩原型"
+  },
+  "role": {
+    "pt": "Generalista 3D, Character Artist & Direção Artística",
+    "en": "3D Generalist, Character Artist & Art Direction",
+    "zh": "3D 全能、角色美术与美术指导"
+  },
+  "summary": {
+    "pt": "Jogo de ação autoral inspirado na cultura nordestina brasileira e no cangaço. Modelagem e texturização PBR dos personagens icônicos (Andarilho, Jagunço, Francisca), props de caatinga e direção visual.",
+    "en": "Action adventure rooted in Brazilian Northeast culture. Led art direction, character modeling (Wanderer, Jagunço, Francisca), props and visual GDD.",
+    "zh": "源自巴西东北部文化的原创动作游戏。负责整体美术方向、核心角色 PBR 全流程制作、道具及视觉设计文档。"
+  },
+  "deliverables": {
+    "pt": [
+      "Personagens Low-Poly Rigados",
+      "Sculpt → Retopo → PBR",
+      "Texturas Estilo Xilogravura",
+      "Props Narrativos"
+    ],
+    "en": [
+      "Rigged Low-Poly Characters",
+      "Sculpt → Retopo → PBR",
+      "Woodcut-inspired Textures",
+      "Narrative Props"
+    ],
+    "zh": [
+      "低多边形绑定角色",
+      "雕刻 → 重拓扑 → PBR",
+      "木版画质感贴图",
+      "叙事道具"
+    ]
+  }
+}

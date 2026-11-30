@@ -1,0 +1,49 @@
+{
+  "order": 1,
+  "slug": "qg-queer-the-game",
+  "title": "QG Queer The Game",
+  "year": "2024",
+  "engine": "Unity",
+  "accent": "#EC4899",
+  "coverImage": "/images/games/qg-queer.png",
+  "gallery": [
+    "/images/games/qg-queer.png"
+  ],
+  "videoUrl": "",
+  "externalUrl": "https://rebuild-studio.itch.io/qgqueer",
+  "status": {
+    "pt": "Jogo Publicado",
+    "en": "Released",
+    "zh": "已发布"
+  },
+  "role": {
+    "pt": "Artista 3D (Cenários & Assets Retrô)",
+    "en": "3D Artist (Retro Environments & Assets)",
+    "zh": "3D 美术师（复古场景与资产）"
+  },
+  "summary": {
+    "pt": "Jogo de survival horror com estética 3D retrô ambientado em cenários inspirados na cidade de Fortaleza. Produção de kits modulares de interiores, iluminação dramática neon e props com rica narrativa ambiental.",
+    "en": "Retro 3D survival horror game set in environments inspired by Fortaleza, Brazil. Authored modular interior environments, dramatic neon lighting and rich narrative props.",
+    "zh": "以巴西福塔莱萨为灵感的复古 3D 生存恐怖游戏。制作了室内模块化场景、戏剧性霓虹光影及丰富环境叙事道具。"
+  },
+  "deliverables": {
+    "pt": [
+      "Cenários 3D Retrô",
+      "Props Urbanos Modulares",
+      "Iluminação Neon em Tempo Real",
+      "Otimização Unity"
+    ],
+    "en": [
+      "Retro 3D Environments",
+      "Modular Urban Props",
+      "Real-time Neon Lighting",
+      "Unity Optimization"
+    ],
+    "zh": [
+      "复古 3D 场景",
+      "模块化城市道具",
+      "实时霓虹关卡光影",
+      "Unity 性能优化"
+    ]
+  }
+}

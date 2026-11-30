@@ -1,0 +1,121 @@
+{
+  "order": 10,
+  "slug": "dwarf-sword",
+  "category": "props",
+  "year": "2023",
+  "accent": "#F59E0B",
+  "coverImage": "/images/projects/dwarf-sword-cover.jpg",
+  "gallery": [
+    "/images/projects/dwarf-sword-cover.jpg",
+    "/images/projects/dwarf-sword-2.jpg"
+  ],
+  "software": [
+    "Blender",
+    "Substance 3D Painter"
+  ],
+  "engine": "Sketchfab 3D (Game-Ready)",
+  "artstationUrl": "https://www.artstation.com/artwork/qe9nLy",
+  "sketchfabUrl": "https://sketchfab.com/3d-models/dwarf-sword-44ed15c0ead945d18be7c050d1876f30",
+  "sketchfabEmbedId": "44ed15c0ead945d18be7c050d1876f30",
+  "techBadges": [
+    "Hero Prop",
+    "Game-Ready PBR",
+    "Sketchfab 3D"
+  ],
+  "pt": {
+    "title": "Dwarf Sword",
+    "subtitle": "Arma Estilizada 3D (Hero Prop) • Estudo de Concept & PBR",
+    "role": "3D Prop Artist",
+    "contribution": "Modelagem + UV + Texturização PBR",
+    "summary": "Estudo de arma estilizada de fantasia (espada anã) modelada no Blender e texturizada no Substance 3D Painter, com visualização 3D interativa completa no Sketchfab.",
+    "details": "Hero prop de espada anã com proporções robustas, ornamentos metálicos, desgaste de lâmina e materiais PBR prontos para uso em engines de jogos em tempo real.",
+    "pipeline": [
+      "Modelagem 3D estilizada com foco em proporções fortes e leitura de silhueta",
+      "Abertura de UV otimizada para densidade de detalhes na lâmina e empunhadura",
+      "Texturização PBR de metal forjado, runas e desgaste no Substance 3D Painter",
+      "Publicação com visualizador 3D interativo no Sketchfab"
+    ],
+    "specs": [
+      {
+        "label": "Tipo",
+        "value": "Hero Prop • Arma de Fantasia"
+      },
+      {
+        "label": "Softwares",
+        "value": "Blender • Substance 3D Painter"
+      },
+      {
+        "label": "Visualizador",
+        "value": "Sketchfab 3D Interativo"
+      },
+      {
+        "label": "Tags",
+        "value": "Sword • Dwarf • Game Art • NoAI"
+      }
+    ]
+  },
+  "en": {
+    "title": "Dwarf Sword",
+    "subtitle": "Stylized 3D Weapon (Hero Prop) • Concept & PBR Study",
+    "role": "3D Prop Artist",
+    "contribution": "Modeling, UV & PBR Texturing",
+    "summary": "Stylized fantasy weapon study (dwarf sword) modeled in Blender and textured in Substance 3D Painter, with full interactive 3D inspection on Sketchfab.",
+    "details": "Hero prop dwarf sword featuring bold proportions, forged metallic ornaments, edge wear, and real-time PBR materials ready for game engines.",
+    "pipeline": [
+      "Stylized 3D modeling emphasizing chunky proportions and clear silhouette",
+      "Optimized UV layout prioritizing blade and hilt detail",
+      "Forged metal and wear PBR texturing in Substance 3D Painter",
+      "Interactive 3D viewer published on Sketchfab"
+    ],
+    "specs": [
+      {
+        "label": "Type",
+        "value": "Hero Prop • Fantasy Weapon"
+      },
+      {
+        "label": "Software",
+        "value": "Blender • Substance 3D Painter"
+      },
+      {
+        "label": "Viewer",
+        "value": "Interactive Sketchfab 3D"
+      },
+      {
+        "label": "Tags",
+        "value": "Sword • Dwarf • Game Art • NoAI"
+      }
+    ]
+  },
+  "zh": {
+    "title": "矮人巨剑 (Dwarf Sword)",
+    "subtitle": "风格化 3D 武器（核心道具）• 概念与 PBR 研究",
+    "role": "3D 道具美术师",
+    "contribution": "建模 + UV + PBR 贴图",
+    "summary": "使用 Blender 建模、Substance 3D Painter 绘制 PBR 金属磨损质感的奇幻风格矮人巨剑，支持 Sketchfab 实时 3D 检视。",
+    "details": "厚重剪影与锻造金属细节结合的游戏级武器道具，具备规范 UV 与实时 PBR 贴图，可直接用于主流游戏引擎。",
+    "pipeline": [
+      "注重厚重比例与清晰剪影的风格化武器建模",
+      "优先分配刀刃与剑柄纹素密度的 UV 布局",
+      "在 Substance 3D Painter 中制作锻造金属、符文与刃口磨损",
+      "发布至 Sketchfab 进行实时 3D 交互展示"
+    ],
+    "specs": [
+      {
+        "label": "类型",
+        "value": "核心道具 • 奇幻武器"
+      },
+      {
+        "label": "软件",
+        "value": "Blender • Substance 3D Painter"
+      },
+      {
+        "label": "预览",
+        "value": "Sketchfab 3D 实时交互"
+      },
+      {
+        "label": "标签",
+        "value": "武器 • 道具 • Game Art • NoAI"
+      }
+    ]
+  }
+}

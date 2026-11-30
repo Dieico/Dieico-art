@@ -1,6 +1,17 @@
-export type Locale = "pt" | "en";
+export type Locale = "pt" | "en" | "zh";
 
 export type ProjectCategory = "all" | "environments" | "characters" | "props";
+
+export interface ProjectLocalizedContent {
+  title: string;
+  subtitle: string;
+  role: string;
+  contribution?: string;
+  summary: string;
+  details: string;
+  pipeline: string[];
+  specs: { label: string; value: string }[];
+}
 
 export interface ProjectItem {
   id: string;
@@ -12,40 +23,53 @@ export interface ProjectItem {
   software: string[];
   engine: string;
   artstationUrl?: string;
-  pt: {
-    title: string;
-    subtitle: string;
-    role: string;
-    summary: string;
-    details: string;
-    pipeline: string[];
-    specs: { label: string; value: string }[];
-  };
-  en: {
-    title: string;
-    subtitle: string;
-    role: string;
-    summary: string;
-    details: string;
-    pipeline: string[];
-    specs: { label: string; value: string }[];
-  };
+  sketchfabUrl?: string;
+  sketchfabEmbedId?: string;
+  videoUrl?: string;
+  techBadges?: string[];
+  pt: ProjectLocalizedContent;
+  en: ProjectLocalizedContent;
+  zh?: ProjectLocalizedContent;
 }
 
 export interface ExperienceItem {
-  period: { pt: string; en: string };
+  period: { pt: string; en: string; zh: string };
   company: string;
   location: string;
-  role: { pt: string; en: string };
-  highlights: { pt: string[]; en: string[] };
+  role: { pt: string; en: string; zh: string };
+  highlights: { pt: string[]; en: string[]; zh: string[] };
 }
+
+export interface GameCreditItem {
+  id: string;
+  title: string;
+  studio?: string;
+  year: string;
+  platform?: string;
+  engine: string;
+  accent: string;
+  coverImage: string | null;
+  gallery?: string[];
+  videoUrl?: string;
+  projectSlug?: string;
+  externalUrl?: string;
+  status: { pt: string; en: string; zh: string };
+  role: { pt: string; en: string; zh: string };
+  summary: { pt: string; en: string; zh: string };
+  deliverables: { pt: string[]; en: string[]; zh: string[] };
+}
+
+export type GameItem = GameCreditItem;
 
 export const PROFILE = {
   name: "Diego Linhares",
   fullName: "Diego Linhares Cruz Tabosa Barroso",
   location: "Fortaleza, CE — Brazil",
-  email: "diegolimd3@gmail.com",
-  phone: "+55 (85) 99855-8385",
+  // Obfuscated char codes so static HTML scrapers cannot harvest the raw email for spam
+  emailCodes: [
+    100, 105, 101, 103, 111, 108, 105, 109, 100, 51, 64, 103, 109, 97, 105,
+    108, 46, 99, 111, 109,
+  ] as readonly number[],
   links: {
     artstation: "https://www.artstation.com/dieico",
     sketchfab: "https://sketchfab.com/Dieico",
@@ -59,17 +83,24 @@ export const PROFILE = {
   },
 };
 
+export function getProtectedEmail(): string {
+  return String.fromCharCode(...PROFILE.emailCodes);
+}
+
 export const UI_COPY = {
   pt: {
     nav: {
       work: "Projetos",
+      games: "Jogos",
+      studio: "Estúdio",
       about: "Sobre",
       experience: "Experiência",
       contact: "Contato",
       cv: "Currículo PDF",
     },
     hero: {
-      badge: "Disponível para projetos & vagas 3D",
+      badge: "Disponível • Remoto (BR & Exterior) • CLT / PJ / Freela",
+      availabilityMeta: "3D Environment & Character Artist (Stylized / Low-Poly) • Fuso UTC-3",
       eyebrow: "Artista 3D Generalista • Cenários & Personagens",
       headlineLine1: "Mundos estilizados,",
       headlineLine2: "assets prontos",
@@ -104,7 +135,20 @@ export const UI_COPY = {
       modalSpecs: "Ficha Técnica",
       modalSoftware: "Ferramentas",
       modalArtstation: "Ver no ArtStation",
+      modalSketchfab: "Abrir no Sketchfab",
+      tab3dViewer: "Visualizador 3D (Sketchfab)",
+      tabRenders: "Renders & Sculpt",
+      contributionLabel: "Minha atuação",
       wipBadge: "Render em produção",
+    },
+    games: {
+      eyebrow: "Créditos em Jogos",
+      title: "Jogos em que Trabalhei",
+      subtitle:
+        "Produções comerciais, projetos autorais e experiências em tempo real onde atuei na criação de cenários, personagens, texturas PBR e otimização para engine.",
+      roleLabel: "Atuação",
+      viewAssets: "Ver case / assets",
+      externalCta: "Ver projeto",
     },
     about: {
       eyebrow: "Sobre & Pipeline",
@@ -152,6 +196,10 @@ export const UI_COPY = {
       subtitle:
         "Aberto a vagas CLT/PJ, freelas de modelagem e texturização, e parcerias com estúdios de games no Brasil e no exterior.",
       emailCta: "Enviar e-mail",
+      copyEmail: "Copiar e-mail",
+      emailCopied: "E-mail copiado!",
+      whatsappCta: "WhatsApp",
+      linkedinCta: "LinkedIn",
       cvPt: "Currículo (PT)",
       cvEn: "Resume (EN)",
       rights: "Feito com Next.js + React Three Fiber.",
@@ -160,13 +208,16 @@ export const UI_COPY = {
   en: {
     nav: {
       work: "Work",
+      games: "Games",
+      studio: "Studio",
       about: "About",
       experience: "Experience",
       contact: "Contact",
       cv: "Resume PDF",
     },
     hero: {
-      badge: "Available for 3D roles & freelance",
+      badge: "Available • Remote (Worldwide) • Full-time / Contract",
+      availabilityMeta: "3D Environment & Character Artist (Stylized / Low-Poly) • UTC-3",
       eyebrow: "3D Generalist • Environments & Characters",
       headlineLine1: "Stylized worlds,",
       headlineLine2: "game-ready",
@@ -201,7 +252,20 @@ export const UI_COPY = {
       modalSpecs: "Technical Specs",
       modalSoftware: "Software",
       modalArtstation: "View on ArtStation",
+      modalSketchfab: "Open on Sketchfab",
+      tab3dViewer: "3D Viewer (Sketchfab)",
+      tabRenders: "Renders & Sculpt",
+      contributionLabel: "My role",
       wipBadge: "Render in progress",
+    },
+    games: {
+      eyebrow: "Game Credits",
+      title: "Games I Worked On",
+      subtitle:
+        "Commercial releases, authorial titles, and real-time game productions where I delivered environments, characters, stylized PBR textures, and engine-ready optimization.",
+      roleLabel: "Role",
+      viewAssets: "View case / assets",
+      externalCta: "View project",
     },
     about: {
       eyebrow: "About & Pipeline",
@@ -249,9 +313,130 @@ export const UI_COPY = {
       subtitle:
         "Open to full-time remote roles, contract work, and collaborations with game studios in Brazil and worldwide.",
       emailCta: "Send email",
+      copyEmail: "Copy email",
+      emailCopied: "Email copied!",
+      whatsappCta: "WhatsApp",
+      linkedinCta: "LinkedIn",
       cvPt: "Resume (PT)",
       cvEn: "Resume (EN)",
-      rights: "Built with Next.js + React Three Fiber.",
+      rights: "Built with Next.js + Tailwind CSS.",
+    },
+  },
+  zh: {
+    nav: {
+      work: "作品集",
+      games: "参与游戏",
+      studio: "工作室",
+      about: "关于",
+      experience: "履历",
+      contact: "联系",
+      cv: "简历 PDF",
+    },
+    hero: {
+      badge: "可接项目 • 远程合作（全球）• 全职 / 外包 / 项目制",
+      availabilityMeta: "3D 场景与角色美术师（风格化 / 低模）• 巴西时区 UTC-3",
+      eyebrow: "3D 全能美术师 • 场景与角色制作",
+      headlineLine1: "风格化世界，",
+      headlineLine2: "为引擎打造的",
+      headlineAccent: "游戏级 3D 资产。",
+      description:
+        "专注于风格化 3D 建模、模块化场景套件、低模游戏角色、骨骼绑定与 PBR 贴图绘制，适配 Unity、Unreal Engine 与 Roblox Studio 实时管线。",
+      ctaPrimary: "浏览作品集",
+      ctaSecondary: "下载简历",
+      viewportLabel: "交互式 3D 视口 — 移动鼠标查看",
+      pauseMotion: "暂停动画",
+      playMotion: "恢复动画",
+      shaderLit: "PBR",
+      shaderClay: "白模",
+      shaderWire: "线框",
+      avatarNote: "3D 工作室 • 支持实时模型展示",
+      scrollHint: "向下滚动探索",
+    },
+    work: {
+      eyebrow: "精选作品",
+      title: "3D 案例与制作解析",
+      subtitle:
+        "每个项目都兼顾清晰剪影、规范拓扑结构与统一的美术风格，专为实时游戏引擎优化。",
+      filters: {
+        all: "全部",
+        environments: "场景",
+        characters: "角色",
+        props: "道具与套件",
+      },
+      viewCase: "查看详情",
+      modalClose: "关闭",
+      modalPipeline: "制作流程",
+      modalSpecs: "技术参数",
+      modalSoftware: "使用软件",
+      modalArtstation: "在 ArtStation 查看",
+      modalSketchfab: "在 Sketchfab 打开",
+      tab3dViewer: "3D 交互预览 (Sketchfab)",
+      tabRenders: "渲染图与雕刻",
+      contributionLabel: "负责内容",
+      wipBadge: "渲染制作中",
+    },
+    games: {
+      eyebrow: "游戏项目经历",
+      title: "参与制作的游戏",
+      subtitle:
+        "涵盖商业上线项目、独立游戏原型与实时交互体验，负责场景资产、角色建模、PBR 贴图及引擎性能优化。",
+      roleLabel: "担任职位",
+      viewAssets: "查看案例 / 资产",
+      externalCta: "访问项目页面",
+    },
+    about: {
+      eyebrow: "关于与管线",
+      title: "从灰盒搭建到引擎落地，兼顾美术辨识度与运行性能。",
+      p1: "毕业于巴西塞阿拉联邦大学（UFC）数字媒体与系统专业，现担任 3D 全能美术师，擅长模块化风格化场景、道具资产以及面向实时游戏优化的角色制作。",
+      p2: "曾为独立游戏工作室、Roblox 商业体验（辉柏嘉 Color Heroes）、FlexSim 工业仿真以及原创项目《Sertania》交付完整 3D 资产——始终在视觉表现与低 Draw Call / 干净拓扑之间取得平衡。",
+      stats: [
+        { value: "4+", label: "年 3D 制作经验" },
+        { value: "5+", label: "主流引擎与工具" },
+        { value: "100%", label: "Game-Ready 管线" },
+      ],
+      skillsTitle: "技术栈",
+      skillGroups: [
+        {
+          name: "3D 建模与贴图",
+          items: ["Blender", "Substance 3D Painter", "Substance 3D Designer", "Krita"],
+        },
+        {
+          name: "实时引擎与平台",
+          items: ["Unity", "Unreal Engine", "Roblox Studio", "FlexSim"],
+        },
+        {
+          name: "核心专长",
+          items: [
+            "模块化场景套件",
+            "高低模制作",
+            "规范重拓扑",
+            "UV 拆分与烘焙",
+            "PBR 与手绘风格贴图",
+            "骨骼绑定与基础动画",
+          ],
+        },
+      ],
+    },
+    experience: {
+      eyebrow: "职业背景",
+      title: "工作经历",
+      educationLabel: "教育背景",
+      educationDegree: "数字媒体与系统学士学位 (SMD)",
+      educationSchool: "巴西塞阿拉联邦大学 (UFC) • 2017 – 2022",
+    },
+    contact: {
+      eyebrow: "联系合作",
+      title: "一起打造令人难忘的游戏世界？",
+      subtitle:
+        "开放远程全职、项目外包（3D 建模/贴图/角色）以及面向全球游戏工作室与品牌的长期合作。",
+      emailCta: "发送邮件",
+      copyEmail: "复制邮箱",
+      emailCopied: "邮箱已复制！",
+      whatsappCta: "WhatsApp",
+      linkedinCta: "LinkedIn",
+      cvPt: "简历 (葡语)",
+      cvEn: "简历 (英语)",
+      rights: "基于 Next.js + Tailwind CSS 构建。",
     },
   },
 } as const;
@@ -479,12 +664,13 @@ export const PROJECTS: ProjectItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    period: { pt: "2023 – Atual", en: "2023 – Present" },
+    period: { pt: "2023 – Atual", en: "2023 – Present", zh: "2023 – 至今" },
     company: "Freelancer",
     location: "Remoto / Fortaleza, CE",
     role: {
       pt: "Artista 3D Generalista",
       en: "Freelance 3D Generalist",
+      zh: "自由职业 3D 全能美术师",
     },
     highlights: {
       pt: [
@@ -495,15 +681,20 @@ export const EXPERIENCES: ExperienceItem[] = [
         "Low-poly modular environments, props, and characters for indie game studios.",
         "PBR and stylized texturing in Substance 3D Painter with real-time validation in Unity, Unreal, and Roblox.",
       ],
+      zh: [
+        "为独立游戏工作室制作低模模块化场景、道具及风格化角色资产。",
+        "使用 Substance 3D Painter 绘制 PBR 与风格化贴图，并在 Unity、Unreal 与 Roblox 中完成实时验证。",
+      ],
     },
   },
   {
-    period: { pt: "Jun 2026 – Ago 2026", en: "Jun 2026 – Aug 2026" },
+    period: { pt: "Jun 2026 – Ago 2026", en: "Jun 2026 – Aug 2026", zh: "2026年6月 – 2026年8月" },
     company: "Red Twig Game Studio",
     location: "Fortaleza, CE",
     role: {
       pt: "Artista 3D de Cenários (Modelagem & Textura)",
       en: "3D Environment Artist (Modeling & Texturing)",
+      zh: "3D 场景美术师（建模与贴图）",
     },
     highlights: {
       pt: [
@@ -514,15 +705,20 @@ export const EXPERIENCES: ExperienceItem[] = [
         "Built and textured low-poly modular environment kits for Roblox world-building.",
         "Optimized meshes and textures for smooth framerates on mobile devices.",
       ],
+      zh: [
+        "为 Roblox 生态制作并绘制低模模块化场景套件与关卡资产。",
+        "严格优化模型面数与贴图尺寸，保障移动端设备高帧率流畅运行。",
+      ],
     },
   },
   {
-    period: { pt: "2024", en: "2024" },
+    period: { pt: "2024", en: "2024", zh: "2024" },
     company: "ReBuild Studio",
     location: "Ceará, Brasil",
     role: {
       pt: "Generalista 3D & Produtor Criativo — Sertania",
       en: "3D Generalist & Creative Producer — Sertania",
+      zh: "3D 全能美术与创意制作 —《Sertania》",
     },
     highlights: {
       pt: [
@@ -533,15 +729,20 @@ export const EXPERIENCES: ExperienceItem[] = [
         "Art direction, environments, props, and full PBR pipeline for the indie game Sertania.",
         "Authored visual guidelines and Game Design Document rooted in Brazilian Northeast aesthetics.",
       ],
+      zh: [
+        "负责原创独立游戏《Sertania》的美术指导、角色与场景 PBR 全流程制作。",
+        "撰写融合巴西东北部文化美学的视觉规范与游戏设计文档（GDD）。",
+      ],
     },
   },
   {
-    period: { pt: "Out 2023 – Mar 2024", en: "Oct 2023 – Mar 2024" },
+    period: { pt: "Out 2023 – Mar 2024", en: "Oct 2023 – Mar 2024", zh: "2023年10月 – 2024年3月" },
     company: "LDI — Lab. de Desenvolvimento e Inovação",
     location: "Fortaleza, CE",
     role: {
       pt: "Generalista 3D & Modelador Técnico",
       en: "3D Generalist & Technical Modeler",
+      zh: "3D 全能与技术建模师",
     },
     highlights: {
       pt: [
@@ -550,15 +751,19 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: [
         "Technical 3D modeling, UV mapping, and equipment workflow animation for FlexSim industrial simulations.",
       ],
+      zh: [
+        "为 FlexSim 工业物流仿真平台完成工业设备技术建模、UV 拆分与流程动画。",
+      ],
     },
   },
   {
-    period: { pt: "Fev 2022 – Abr 2023", en: "Feb 2022 – Apr 2023" },
+    period: { pt: "Fev 2022 – Abr 2023", en: "Feb 2022 – Apr 2023", zh: "2022年2月 – 2023年4月" },
     company: "GamePlan.GG",
     location: "Fortaleza, CE",
     role: {
       pt: "Generalista 3D",
       en: "3D Generalist",
+      zh: "3D 全能美术师",
     },
     highlights: {
       pt: [
@@ -569,6 +774,148 @@ export const EXPERIENCES: ExperienceItem[] = [
         "End-to-end production of characters, environments, props, and rigging for Unity and Unreal Engine titles.",
         "Standardized the Blender-to-engine FBX/OBJ export pipeline.",
       ],
+      zh: [
+        "负责 Unity 与 Unreal Engine 项目的角色、场景、道具及绑定端到端资产制作。",
+        "制定 Blender 到引擎的 FBX/OBJ 标准化导出流程。",
+      ],
+    },
+  },
+];
+
+export const GAMES: GameCreditItem[] = [
+  {
+    id: "qg-queer-the-game",
+    title: "QG Queer The Game",
+    studio: "Rebuild! Studio",
+    year: "2025 – 2026",
+    platform: "PC (itch.io)",
+    engine: "3D Retrô • Survival Horror",
+    accent: "#EC4899",
+    coverImage: "/images/games/qg-queer.png",
+    externalUrl: "https://rebuild-studio.itch.io/qgqueer",
+    status: { pt: "Lançado", en: "Released", zh: "已发布" },
+    role: {
+      pt: "Artista 3D (Cenários & Assets Retrô)",
+      en: "3D Artist (Retro Environments & Assets)",
+      zh: "3D 美术师（复古场景与资产）",
+    },
+    summary: {
+      pt: "Jogo de survival horror com gráficos 3D retrô ambientado em cenários inspirados na cidade de Fortaleza, publicado pela Rebuild! Studio no itch.io.",
+      en: "Retro 3D survival horror game set in environments inspired by Fortaleza, Brazil, published by Rebuild! Studio on itch.io.",
+      zh: "以巴西福塔莱萨为灵感的复古 3D 生存恐怖游戏，由 Rebuild! Studio 在 itch.io 发行。",
+    },
+    deliverables: {
+      pt: ["Cenários 3D Retrô", "Props Urbanos", "Ambientação Fortaleza"],
+      en: ["Retro 3D Environments", "Urban Props", "Fortaleza Setting"],
+      zh: ["复古 3D 场景", "城市道具", "氛围搭建"],
+    },
+  },
+  {
+    id: "sertania",
+    title: "Sertania",
+    studio: "Rebuild! Studio",
+    year: "2024 – 2025",
+    platform: "PC (itch.io)",
+    engine: "Unity • Action",
+    accent: "#E85D3F",
+    coverImage: "/images/games/sertania.jpg",
+    externalUrl: "https://rebuild-studio.itch.io/sertania",
+    status: { pt: "Protótipo", en: "Prototype", zh: "独立原型" },
+    role: {
+      pt: "Generalista 3D, Character Artist & Direção Artística",
+      en: "3D Generalist, Character Artist & Art Direction",
+      zh: "3D 全能、角色美术与美术指导",
+    },
+    summary: {
+      pt: "Jogo de ação autoral inspirado na cultura nordestina brasileira. Atuei na direção visual, modelagem e texturização PBR dos personagens (Andarilho, Jagunço e Francisca), props e GDD.",
+      en: "Authorial action game rooted in Brazilian Northeast culture. Led art direction, PBR character production (Andarilho, Jagunço, Francisca), props, and visual GDD.",
+      zh: "源自巴西东北部文化的原创动作游戏。负责整体美术方向、核心角色 PBR 全流程制作、道具及视觉设计文档。",
+    },
+    deliverables: {
+      pt: ["Personagens Rigados", "Sculpt → Retopo → PBR", "Direção de Arte & GDD"],
+      en: ["Rigged Characters", "Sculpt → Retopo → PBR", "Art Direction & GDD"],
+      zh: ["骨骼绑定角色", "雕刻 → 重拓扑 → PBR", "美术指导与 GDD"],
+    },
+  },
+  {
+    id: "color-heroes-faber-castell",
+    title: "Color Heroes — Faber-Castell",
+    studio: "Red Twig Game Studio • Faber-Castell",
+    year: "2024 – 2025",
+    platform: "Roblox (PC & Mobile)",
+    engine: "Roblox Studio",
+    accent: "#2563EB",
+    coverImage: "/images/projects/arena-estilizada.png",
+    externalUrl: "https://www.artstation.com/artwork/AZlmyo",
+    status: { pt: "Lançado", en: "Shipped", zh: "已上线" },
+    role: {
+      pt: "Artista 3D de Cenários & Texturas",
+      en: "3D Environment & Texture Artist",
+      zh: "3D 场景与贴图美术师",
+    },
+    summary: {
+      pt: "Experiência oficial da Faber-Castell no Roblox. Produzi cenários modulares low-poly, arenas estilizadas e texturas vibrantes otimizadas para alta performance em celulares.",
+      en: "Official Faber-Castell experience on Roblox. Built low-poly modular environments, stylized arenas, and high-contrast textures optimized for smooth mobile performance.",
+      zh: "辉柏嘉（Faber-Castell）官方 Roblox 互动体验。负责模块化低模场景、风格化竞技场与移动端高对比度优化贴图。",
+    },
+    deliverables: {
+      pt: ["Kits Modulares Low-Poly", "Texturização Estilizada", "Otimização Mobile"],
+      en: ["Low-Poly Modular Kits", "Stylized Texturing", "Mobile Optimization"],
+      zh: ["低模模块化套件", "风格化贴图", "移动端性能优化"],
+    },
+  },
+  {
+    id: "gatos-de-rua",
+    title: "Gatos de Rua",
+    studio: "Rebuild! Studio",
+    year: "2024 – 2025",
+    platform: "PC / Web (itch.io)",
+    engine: "Visual Novel",
+    accent: "#F59E0B",
+    coverImage: "/images/games/gatos-de-rua.png",
+    externalUrl: "https://rebuild-studio.itch.io/gatos-de-rua",
+    status: { pt: "Protótipo", en: "Prototype", zh: "原型" },
+    role: {
+      pt: "Arte & Produção Criativa (Rebuild! Studio)",
+      en: "Art & Creative Production (Rebuild! Studio)",
+      zh: "美术与创意制作（Rebuild! Studio）",
+    },
+    summary: {
+      pt: "Protótipo de Visual Novel desenvolvido com a equipe da Rebuild! Studio e publicado no itch.io.",
+      en: "Visual Novel prototype created with the Rebuild! Studio team and published on itch.io.",
+      zh: "与 Rebuild! Studio 团队合作开发的视觉小说原型，已上线 itch.io。",
+    },
+    deliverables: {
+      pt: ["Produção de Arte", "Direção Visual", "Protótipo Jogável"],
+      en: ["Art Production", "Visual Direction", "Playable Prototype"],
+      zh: ["美术制作", "视觉方向", "可玩原型"],
+    },
+  },
+  {
+    id: "fortalstep",
+    title: "FortalStep",
+    studio: "Pedro Gustavo, Douglas Silva, Dieico & Matheus Serafim",
+    year: "2024",
+    platform: "PC / Web (itch.io)",
+    engine: "Rhythm Game",
+    accent: "#8B5CF6",
+    coverImage: "/images/games/fortalstep.png",
+    externalUrl: "https://pedro-gustavo-pgzim.itch.io/fortalstep",
+    status: { pt: "Protótipo", en: "Prototype", zh: "原型" },
+    role: {
+      pt: "Artista 3D / Visual (Dieico)",
+      en: "3D / Visual Artist (Dieico)",
+      zh: "3D / 视觉美术（Dieico）",
+    },
+    summary: {
+      pt: "Protótipo de jogo de ritmo ambientado em Fortaleza, desenvolvido em equipe colaborativa e disponível para jogar no itch.io.",
+      en: "Rhythm game prototype set in Fortaleza, developed collaboratively and playable on itch.io.",
+      zh: "以福塔莱萨为背景的节奏音乐游戏原型，团队协作开发并在 itch.io 开放试玩。",
+    },
+    deliverables: {
+      pt: ["Assets 3D", "Direção Visual", "Protótipo de Ritmo"],
+      en: ["3D Assets", "Visual Direction", "Rhythm Prototype"],
+      zh: ["3D 资产", "视觉设计", "节奏玩法原型"],
     },
   },
 ];

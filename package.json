@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:tina": "tinacms dev -c \"next dev -p 3030\"",
+    "cms": "tinacms dev -c \"next dev\"",
+    "dev:tina": "tinacms dev -c \"next dev\"",
     "pack:3d": "node scripts/pack-model.mjs",
     "build": "next build",
     "build:tina": "tinacms build --local && next build",

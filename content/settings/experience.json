@@ -1,0 +1,143 @@
+{
+  "experiences": [
+    {
+      "company": "Red Twig Game Studio",
+      "location": "Fortaleza, CE • Remoto",
+      "periodPt": "Jun 2024 — Ago 2024",
+      "periodEn": "Jun 2024 — Aug 2024",
+      "periodZh": "2024年6月 — 2024年8月",
+      "role": {
+        "pt": "Artista 3D de Cenários (Modelagem & Textura) — Color Heroes (Faber-Castell)",
+        "en": "3D Environment Artist (Modeling & Texturing) — Color Heroes (Faber-Castell)",
+        "zh": "3D 场景美术师（建模与贴图）—《Color Heroes》"
+      },
+      "highlights": {
+        "pt": [
+          "Criação e texturização PBR de kits modulares low-poly para composição de cenários no ecossistema Roblox para a Faber-Castell.",
+          "Otimização rigorosa de malhas poligonais e mapas de textura voltada para alta taxa de quadros (60fps) em dispositivos mobile e PC.",
+          "Entrega de assets game-ready integrados diretamente na engine do Roblox Studio."
+        ],
+        "en": [
+          "Authored and PBR-textured low-poly modular environment kits for Roblox world-building for Faber-Castell.",
+          "Strict optimization of polygon counts and texture memory budget targeting smooth 60fps on mobile and desktop.",
+          "Delivered game-ready assets directly integrated into the Roblox Studio engine."
+        ],
+        "zh": [
+          "为辉柏嘉（Faber-Castell）在 Roblox 生态制作并绘制低模模块化场景套件与关卡资产。",
+          "严格控制模型面数与贴图内存预算，保障移动端与 PC 端 60fps 流畅运行。",
+          "直接在 Roblox Studio 引擎中完成 Game-Ready 资产集成与调试。"
+        ]
+      }
+    },
+    {
+      "company": "ReBuild Studio",
+      "location": "Ceará, Brasil",
+      "periodPt": "2024",
+      "periodEn": "2024",
+      "periodZh": "2024",
+      "role": {
+        "pt": "Generalista 3D & Direção Artística — Sertania & QG Queer",
+        "en": "3D Generalist & Art Direction — Sertania & QG Queer",
+        "zh": "3D 全能美术与美术指导 —《Sertania》与《QG Queer》"
+      },
+      "highlights": {
+        "pt": [
+          "Direção artística, modelagem de personagens (Andarilho, Jagunço, Francisca), props e texturas PBR para o jogo autoral Sertania.",
+          "Criação de cenários retrô, iluminação dramática e props narrativos para o survival horror QG Queer no itch.io.",
+          "Elaboração de documentação visual e Game Design Document (GDD) enraizados na cultura nordestina brasileira."
+        ],
+        "en": [
+          "Art direction, character modeling (Wanderer, Jagunço, Francisca), props, and full PBR pipeline for the indie game Sertania.",
+          "Authored retro 3D environments, dramatic lighting, and narrative props for survival horror QG Queer on itch.io.",
+          "Authored visual guidelines and Game Design Document rooted in Brazilian Northeast aesthetic heritage."
+        ],
+        "zh": [
+          "负责原创独立游戏《Sertania》的美术指导、核心角色（Andarilho、Jagunço、Francisca）及场景 PBR 全流程制作。",
+          "为 itch.io 发布的生存恐怖游戏《QG Queer》制作复古 3D 场景、戏剧性关卡光影与叙事道具。",
+          "主笔融合巴西东北部文化美学的视觉规范与游戏设计文档（GDD）。"
+        ]
+      }
+    },
+    {
+      "company": "LDI — Laboratório de Desenvolvimento e Inovação",
+      "location": "Fortaleza, CE",
+      "periodPt": "Out 2023 — Mar 2024",
+      "periodEn": "Oct 2023 — Mar 2024",
+      "periodZh": "2023年10月 — 2024年3月",
+      "role": {
+        "pt": "Generalista 3D & Modelador Técnico",
+        "en": "3D Generalist & Technical Modeler",
+        "zh": "3D 全能与技术建模师"
+      },
+      "highlights": {
+        "pt": [
+          "Modelagem técnica precisa, abertura otimizada de UVs e animação de maquinários e equipamentos industriais para o simulador FlexSim.",
+          "Padronização de escalas reais e hierarquias de nós para simulações de logística e engenharia de produção."
+        ],
+        "en": [
+          "High-precision technical 3D modeling, optimized UV unwrap, and machine workflow animation for FlexSim industrial simulation.",
+          "Enforced real-world scale standards and node hierarchies for production logistics simulation."
+        ],
+        "zh": [
+          "为 FlexSim 工业物流仿真平台完成工业机械设备的技术建模、UV 拆分与工作流动作动画。",
+          "制定真实物理尺寸标准与节点层级，保障工程仿真准确性。"
+        ]
+      }
+    },
+    {
+      "company": "GamePlan.GG",
+      "location": "Fortaleza, CE",
+      "periodPt": "Fev 2022 — Abr 2023",
+      "periodEn": "Feb 2022 — Apr 2023",
+      "periodZh": "2022年2月 — 2023年4月",
+      "role": {
+        "pt": "Generalista 3D",
+        "en": "3D Generalist",
+        "zh": "3D 全能美术师"
+      },
+      "highlights": {
+        "pt": [
+          "Produção ponta a ponta de personagens estilizados, cenários, props modulares e rigging para jogos desenvolvidos em Unity e Unreal Engine.",
+          "Padronização do pipeline técnico de exportação FBX/OBJ entre Blender, Substance Painter e engines em tempo real."
+        ],
+        "en": [
+          "End-to-end production of stylized characters, modular environments, props, and rigging for Unity and Unreal Engine titles.",
+          "Standardized technical FBX/OBJ export pipeline between Blender, Substance 3D Painter, and real-time engines."
+        ],
+        "zh": [
+          "负责 Unity 与 Unreal Engine 项目的风格化角色、模块化场景、道具及骨骼绑定资产全流程制作。",
+          "制定 Blender、Substance 3D Painter 到实时引擎的 FBX/OBJ 标准化导出管线。"
+        ]
+      }
+    },
+    {
+      "company": "Freelance & Projetos Autorais",
+      "location": "Fortaleza, CE • Remoto",
+      "periodPt": "2021 — Presente",
+      "periodEn": "2021 — Present",
+      "periodZh": "2021年 — 至今",
+      "role": {
+        "pt": "Artista 3D • Cenários & Personagens",
+        "en": "3D Artist • Environments & Characters",
+        "zh": "3D 美术师 • 场景与角色"
+      },
+      "highlights": {
+        "pt": [
+          "Escultura digital, retopologia limpa, bake de mapas (Normal, Curvature, AO) e pintura de texturas PBR estilizadas.",
+          "Desenvolvimento de assets autorais e fanarts técnicas destacadas no ArtStation e Sketchfab (Monge Cogumelo, Espada Anã, Saswirl).",
+          "Atendimento a estúdios e criadores independentes para jogos mobile, PC e experiências virtuais interativas."
+        ],
+        "en": [
+          "Digital sculpting, clean retopology, map baking (Normal, Curvature, AO), and stylized PBR texturing.",
+          "Production of original 3D models and showcase fanarts featured on ArtStation and Sketchfab (Mushroom Monk, Dwarf Sword, Saswirl).",
+          "Collaboration with indie developers for PC, mobile, and interactive virtual productions."
+        ],
+        "zh": [
+          "数字雕刻、规范拓扑、贴图烘焙（法线、曲率、AO）及风格化 PBR 贴图绘制全流程。",
+          "独立完成 ArtStation 与 Sketchfab 推荐精选作品（蘑菇武僧、矮人战刃、Saswirl 黏土怪）。",
+          "为 PC、移动端及虚拟交互产品提供高效的 3D 资产解决方案。"
+        ]
+      }
+    }
+  ]
+}

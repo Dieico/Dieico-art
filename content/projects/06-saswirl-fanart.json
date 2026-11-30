@@ -1,0 +1,121 @@
+{
+  "order": 6,
+  "slug": "saswirl-fanart",
+  "category": "characters",
+  "year": "2024",
+  "accent": "#DC2626",
+  "coverImage": "/images/projects/saswirl-fanart.jpg",
+  "videoUrl": "/videos/saswirl-fanart.mp4",
+  "gallery": [
+    "/images/projects/saswirl-fanart.jpg"
+  ],
+  "software": [
+    "Blender",
+    "Substance 3D Painter",
+    "DaVinci Resolve"
+  ],
+  "engine": "Blender Cycles / Rig & Animação",
+  "artstationUrl": "https://www.artstation.com/artwork/vbJvAA",
+  "techBadges": [
+    "6.380 Tris",
+    "Rig + Animação",
+    "Monster Tamer",
+    "Vídeo HD"
+  ],
+  "pt": {
+    "title": "Saswirl Fanart",
+    "subtitle": "Personagem 3D Estilizado & Animação • Caçadores de Saci",
+    "role": "3D Character & Animation Artist (Fanart)",
+    "contribution": "Modelagem + Textura + Rig + Animação + Edição",
+    "summary": "Animação fanart 3D do personagem Saswirl correndo, inspirada no gênero Monster Tamer e no trabalho conceitual de @hataaoh.bsky.social para o RPG de mesa Caçadores de Saci.",
+    "details": "Produção completa do personagem em 3D no Blender e Substance 3D Painter, incluindo modelagem estilizada (6.380 triângulos), rigging, animação de corrida com efeito de redemoinho e composição/edição final no DaVinci Resolve.",
+    "pipeline": [
+      "Modelagem 3D estilizada baseada no concept de @hataaoh.bsky.social (Caçadores de Saci)",
+      "Texturização estilizada no Substance 3D Painter com destaque para o gorro e redemoinho",
+      "Rigging e animação de ciclo de corrida do personagem no Blender",
+      "Renderização e finalização de vídeo em 1080p no DaVinci Resolve"
+    ],
+    "specs": [
+      {
+        "label": "Inspiração",
+        "value": "Caçadores de Saci (Concept @hataaoh.bsky.social)"
+      },
+      {
+        "label": "Geometria",
+        "value": "6.380 Tris • Personagem Rigado"
+      },
+      {
+        "label": "Softwares",
+        "value": "Blender • Substance 3D Painter • DaVinci Resolve"
+      },
+      {
+        "label": "Tags",
+        "value": "Digital 3D • Monster Tamer • NoAI"
+      }
+    ]
+  },
+  "en": {
+    "title": "Saswirl Fanart",
+    "subtitle": "Stylized 3D Character & Animation • Caçadores de Saci",
+    "role": "3D Character & Animation Artist (Fanart)",
+    "contribution": "Modeling, Texturing, Rigging, Animation & Editing",
+    "summary": "3D fanart animation of Saswirl running, inspired by the Monster Tamer genre and concept art by @hataaoh.bsky.social for the tabletop RPG Caçadores de Saci.",
+    "details": "End-to-end 3D character production in Blender and Substance 3D Painter, covering stylized modeling (6,380 triangles), rigging, run-cycle animation with whirlwind motion, and final video editing in DaVinci Resolve.",
+    "pipeline": [
+      "Stylized 3D character modeling based on concept art by @hataaoh.bsky.social (Caçadores de Saci)",
+      "Stylized texturing in Substance 3D Painter highlighting the red cap and swirl base",
+      "Character rigging and run-cycle animation in Blender",
+      "1080p rendering and final edit in DaVinci Resolve"
+    ],
+    "specs": [
+      {
+        "label": "Inspiration",
+        "value": "Caçadores de Saci (Concept by @hataaoh.bsky.social)"
+      },
+      {
+        "label": "Polycount",
+        "value": "6,380 Tris • Rigged Character"
+      },
+      {
+        "label": "Software",
+        "value": "Blender • Substance 3D Painter • DaVinci Resolve"
+      },
+      {
+        "label": "Tags",
+        "value": "Digital 3D • Monster Tamer • NoAI"
+      }
+    ]
+  },
+  "zh": {
+    "title": "Saswirl 角色同人动画",
+    "subtitle": "风格化 3D 角色与奔跑动画 • Caçadores de Saci",
+    "role": "3D 角色与动画美术师（同人作品）",
+    "contribution": "建模 + 贴图 + 绑定 + 动画 + 剪辑",
+    "summary": "受怪物驯养（Monster Tamer）题材及 @hataaoh.bsky.social 桌游概念设计启发，创作的 Saswirl 角色 3D 旋风奔跑动画。",
+    "details": "在 Blender 与 Substance 3D Painter 中完成 6,380 三角面风格化建模、贴图、骨骼绑定与旋风奔跑动画，并在 DaVinci Resolve 完成 1080p 后期剪辑。",
+    "pipeline": [
+      "基于 @hataaoh.bsky.social 概念图的风格化 3D 角色建模",
+      "在 Substance 3D Painter 中绘制红帽与旋风底座风格化贴图",
+      "在 Blender 中完成角色骨骼绑定与循环奔跑动画",
+      "使用 DaVinci Resolve 进行 1080p 渲染合成与剪辑"
+    ],
+    "specs": [
+      {
+        "label": "灵感来源",
+        "value": "Caçadores de Saci（概念 @hataaoh.bsky.social）"
+      },
+      {
+        "label": "面数规格",
+        "value": "6,380 三角面 • 已绑定"
+      },
+      {
+        "label": "软件",
+        "value": "Blender • Substance 3D Painter • DaVinci Resolve"
+      },
+      {
+        "label": "标签",
+        "value": "Digital 3D • Monster Tamer • NoAI"
+      }
+    ]
+  }
+}

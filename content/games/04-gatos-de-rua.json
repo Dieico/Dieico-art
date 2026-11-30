@@ -1,0 +1,49 @@
+{
+  "order": 4,
+  "slug": "gatos-de-rua",
+  "title": "Gatos de Rua",
+  "year": "2023",
+  "engine": "Unity",
+  "accent": "#F59E0B",
+  "coverImage": "/images/games/gatos-de-rua.png",
+  "gallery": [
+    "/images/games/gatos-de-rua.png"
+  ],
+  "videoUrl": "",
+  "externalUrl": "https://dieico.itch.io",
+  "status": {
+    "pt": "Game Jam",
+    "en": "Game Jam",
+    "zh": "Game Jam"
+  },
+  "role": {
+    "pt": "Modelagem 3D & Props Urbanos",
+    "en": "3D Modeling & Urban Props",
+    "zh": "3D 建模与城市道具"
+  },
+  "summary": {
+    "pt": "Jogo de aventura lúdico e urbano. Modelagem de props urbanos estilizados, becos coloridos, lixeiras, fiações e texturas hand-painted pensadas para leitura rápida de câmera isométrica/top-down.",
+    "en": "Playful urban adventure game. Authored stylized urban props, colorful alleyways, trash cans, cables, and hand-painted textures optimized for top-down camera clarity.",
+    "zh": "充满童趣的城市漫游冒险游戏。制作了风格化城市街道道具、彩色小巷、电缆与专为俯视角阅读优化的手绘质感贴图。"
+  },
+  "deliverables": {
+    "pt": [
+      "Props Urbanos Estilizados",
+      "Texturização Hand-Painted",
+      "Iluminação Dinâmica",
+      "Assets Low-Poly"
+    ],
+    "en": [
+      "Stylized Urban Props",
+      "Hand-Painted Texturing",
+      "Dynamic Lighting",
+      "Low-Poly Assets"
+    ],
+    "zh": [
+      "风格化城市道具",
+      "手绘质感材质",
+      "动态关卡光照",
+      "低多边形资产"
+    ]
+  }
+}

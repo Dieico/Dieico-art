@@ -1,0 +1,49 @@
+{
+  "order": 3,
+  "slug": "color-heroes-faber-castell",
+  "title": "Color Heroes — Faber-Castell",
+  "year": "2024",
+  "engine": "Roblox Studio",
+  "accent": "#2563EB",
+  "coverImage": "/images/projects/arena-estilizada.png",
+  "gallery": [
+    "/images/projects/arena-estilizada.png"
+  ],
+  "videoUrl": "",
+  "externalUrl": "https://www.artstation.com/artwork/AZlmyo",
+  "status": {
+    "pt": "Jogo Lançado",
+    "en": "Shipped",
+    "zh": "已上线"
+  },
+  "role": {
+    "pt": "Artista 3D de Cenários & Texturas",
+    "en": "3D Environment & Texture Artist",
+    "zh": "3D 场景与贴图美术师"
+  },
+  "summary": {
+    "pt": "Experiência interativa oficial desenvolvida para a Faber-Castell no Roblox. Modelagem de arenas estilizadas, kits modulares vibrantes e otimização para rodar suave em smartphones e PCs.",
+    "en": "Official interactive experience built for Faber-Castell on Roblox. Modeled stylized arenas, vibrant modular kits and optimized assets for mobile and desktop.",
+    "zh": "为辉柏嘉在 Roblox 官方打造的互动体验。制作了高辨识度风格化竞技场、鲜艳模块化场景套件并严格控制移动端性能。"
+  },
+  "deliverables": {
+    "pt": [
+      "Arenas Modulares Estilizadas",
+      "Kits de Cenário Low-Poly",
+      "Texturas Otimizadas",
+      "Integração Roblox Studio"
+    ],
+    "en": [
+      "Stylized Modular Arenas",
+      "Low-Poly Environment Kits",
+      "Optimized Textures",
+      "Roblox Studio Integration"
+    ],
+    "zh": [
+      "风格化竞技场场景",
+      "低模环境套件",
+      "优化贴图材质",
+      "Roblox Studio 引擎集成"
+    ]
+  }
+}

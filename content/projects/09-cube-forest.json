@@ -1,0 +1,121 @@
+{
+  "order": 9,
+  "slug": "cube-forest",
+  "category": "environments",
+  "year": "2023",
+  "accent": "#16A34A",
+  "coverImage": "/images/projects/cube-forest-cover.jpg",
+  "videoUrl": "/videos/cube-forest.mp4",
+  "gallery": [
+    "/images/projects/cube-forest-cover.jpg",
+    "/images/projects/cube-forest-1.jpg",
+    "/images/projects/cube-forest-2.jpg",
+    "/images/projects/cube-forest-3.jpg"
+  ],
+  "software": [
+    "Blender"
+  ],
+  "engine": "Blender / Kit Modular Estilizado",
+  "artstationUrl": "https://www.artstation.com/artwork/9EmvRv",
+  "techBadges": [
+    "Cenário Modular",
+    "Minimalista",
+    "Vídeo HD"
+  ],
+  "pt": {
+    "title": "Cube Forest",
+    "subtitle": "Cenário Minimalista & Assets Modulares • Projeto Autoral",
+    "role": "3D Environment Artist (Projeto Pessoal)",
+    "contribution": "Concept + Modelagem Modular + Iluminação",
+    "summary": "Kit de assets estilizados e minimalistas de floresta cúbica desenvolvidos no Blender para um projeto pessoal de jogo, explorando paleta limpa e composição geométrica.",
+    "details": "Estudo de desenvolvimento visual e ambiente modular com árvores, rochas, vegetação e terreno em linguagem cúbica minimalista, apresentado em renders estáticos e animação de câmera.",
+    "pipeline": [
+      "Definição de linguagem visual geométrica e paleta minimalista no Blender",
+      "Criação de peças modulares reutilizáveis de vegetação, terreno e props",
+      "Montagem de composição de floresta com iluminação estilizada",
+      "Animação de apresentação e renders de múltiplos ângulos"
+    ],
+    "specs": [
+      {
+        "label": "Estilo",
+        "value": "Minimalista • Geométrico / Cúbico"
+      },
+      {
+        "label": "Pipeline",
+        "value": "Assets Modulares 100% Blender"
+      },
+      {
+        "label": "Mídia",
+        "value": "Vídeo de Apresentação + 3 Renders"
+      },
+      {
+        "label": "Tags",
+        "value": "Environment • Modular • Minimalist • NoAI"
+      }
+    ]
+  },
+  "en": {
+    "title": "Cube Forest",
+    "subtitle": "Minimalist Environment & Modular Assets • Personal Project",
+    "role": "3D Environment Artist (Personal Project)",
+    "contribution": "Concept, Modular Modeling & Lighting",
+    "summary": "Minimalist cubic forest assets created in Blender for a personal game project, exploring clean silhouettes, modular assembly, and vibrant color palettes.",
+    "details": "Visual development and modular environment study featuring stylized cubic trees, rocks, foliage, and terrain showcased through still renders and a camera showcase clip.",
+    "pipeline": [
+      "Geometric visual language and minimalist color palette in Blender",
+      "Reusable modular vegetation, terrain, and prop pieces",
+      "Forest composition and stylized lighting setup",
+      "Showcase animation clip and multi-angle renders"
+    ],
+    "specs": [
+      {
+        "label": "Style",
+        "value": "Minimalist • Geometric / Cubic"
+      },
+      {
+        "label": "Pipeline",
+        "value": "Modular Assets 100% Blender"
+      },
+      {
+        "label": "Media",
+        "value": "Showcase Video + 3 Renders"
+      },
+      {
+        "label": "Tags",
+        "value": "Environment • Modular • Minimalist • NoAI"
+      }
+    ]
+  },
+  "zh": {
+    "title": "方块森林 (Cube Forest)",
+    "subtitle": "极简风格化模块化森林场景 • 个人项目",
+    "role": "3D 场景美术师（个人项目）",
+    "contribution": "概念 + 模块化建模 + 灯光",
+    "summary": "为个人游戏项目在 Blender 中打造的极简方块风森林模块化资产套件，探索明快配色与几何化视觉语言。",
+    "details": "包含可复用的树木、岩石、草木与地形模块，通过静帧渲染与镜头动画展示风格化世界观构建。",
+    "pipeline": [
+      "在 Blender 中确立几何化视觉语言与明快色彩方案",
+      "制作可自由拼接的植被、地形与小道具模块",
+      "搭建森林孤岛构图与柔和风格化光照",
+      "输出多角度渲染与镜头展示动画"
+    ],
+    "specs": [
+      {
+        "label": "风格",
+        "value": "极简 • 几何方块风"
+      },
+      {
+        "label": "管线",
+        "value": "100% Blender 模块化资产"
+      },
+      {
+        "label": "媒体",
+        "value": "展示视频 + 3 张渲染图"
+      },
+      {
+        "label": "标签",
+        "value": "场景 • 模块化 • 极简 • NoAI"
+      }
+    ]
+  }
+}
