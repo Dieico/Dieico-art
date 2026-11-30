@@ -692,9 +692,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "Red Twig Game Studio",
     location: "Fortaleza, CE",
     role: {
-      pt: "Artista 3D de Cenários (Modelagem & Textura)",
-      en: "3D Environment Artist (Modeling & Texturing)",
-      zh: "3D 场景美术师（建模与贴图）",
+      pt: "Artista 3D de Cenários — Color Heroes (Faber-Castell)",
+      en: "3D Environment Artist — Color Heroes (Faber-Castell)",
+      zh: "3D 场景美术师 —《Color Heroes》",
     },
     highlights: {
       pt: [

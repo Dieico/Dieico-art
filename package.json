@@ -6,6 +6,7 @@
     "dev": "next dev",
     "cms": "tinacms dev -c \"next dev\"",
     "dev:tina": "tinacms dev -c \"next dev\"",
+    "deploy": "git add . && git commit -m \"update: conteudo atualizado pelo cms\" && git push",
     "pack:3d": "node scripts/pack-model.mjs",
     "build": "next build",
     "build:tina": "tinacms build --local && next build",

@@ -234,35 +234,14 @@ export function GamesPage({ games = GAMES }: GamesPageProps) {
                   {/* High-end gradient scrim */}
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-300 group-hover:from-black/90 group-hover:via-black/15" />
 
-                  {/* Top Badges */}
-                  <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-none bg-black/75 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md ring-1 ring-inset ring-white/15">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: game.accent }}
-                      />
-                      {game.status[locale]}
-                    </span>
-                    <span className="font-mono-tech rounded-none bg-black/75 px-2.5 py-1 text-[10px] font-semibold text-white/90 backdrop-blur-md ring-1 ring-inset ring-white/15">
-                      {game.year}
-                    </span>
-                  </div>
-
                   {/* Bottom Title Bar */}
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div>
-                        <h2 className="font-display text-lg font-bold tracking-tight text-white drop-shadow sm:text-xl">
-                          {game.title}
-                        </h2>
-                        <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#60a5fa]">
-                          {game.role[locale]}
-                        </p>
-                      </div>
-                      <span className="font-mono-tech rounded-none border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-medium text-white/90 backdrop-blur-sm">
-                        {game.engine}
-                      </span>
-                    </div>
+                    <h2 className="font-display text-lg font-bold tracking-tight text-white drop-shadow sm:text-xl">
+                      {game.title}
+                    </h2>
+                    <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#60a5fa]">
+                      {game.role[locale]}
+                    </p>
                   </div>
                 </div>
               </article>

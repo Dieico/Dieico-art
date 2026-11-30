@@ -709,10 +709,6 @@ function SplitCaseDetail({
                 <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-cobalt)]">
                   {content.role}
                 </span>
-                <span className="text-[var(--ink-secondary)] text-xs">•</span>
-                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
-                  {project.year} • {project.engine}
-                </span>
                 {content.contribution && (
                   <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink-primary)]">
                     {content.contribution}
@@ -735,75 +731,29 @@ function SplitCaseDetail({
               <p>{content.summary}</p>
             </div>
 
-            {/* Pipeline: Technical Flowchart Minigraph & Mermaid toggle */}
+            {/* Pipeline: Topicos um abaixo do outro */}
             {content.pipeline && content.pipeline.length > 0 && (
               <div className="space-y-2 border-t border-[var(--border-subtle)] pt-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: project.accent }} />
-                    <h2 className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-secondary)]">
-                      {t.modalPipeline} • Minigráfico Técnico
-                    </h2>
-                  </div>
-                  <span className="font-mono-tech text-[9px] uppercase tracking-wider text-[var(--accent-cobalt)]">
-                    Flowchart 3D
-                  </span>
+                <div className="flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: project.accent }} />
+                  <h2 className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-secondary)]">
+                    {t.modalPipeline}
+                  </h2>
                 </div>
 
-                {/* Minigraph Visual Pipeline Nodes */}
-                <div className="relative space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {content.pipeline.map((step, sIdx) => {
-                      const phaseLabels = ["01. BLOCKOUT & SCULPT", "02. RETOPOLOGY", "03. UV & PBR TEXTURE", "04. RIG & REAL-TIME"];
-                      const phaseTag = phaseLabels[sIdx] ?? `0${sIdx + 1}. PIPELINE STEP`;
-
-                      return (
-                        <div
-                          key={step}
-                          className="relative flex flex-col justify-between gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 transition-all hover:border-[var(--border-strong)]"
-                        >
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="font-mono-tech text-[9px] font-bold uppercase tracking-wider text-[var(--accent-cobalt)]">
-                              {phaseTag}
-                            </span>
-                            {sIdx < content.pipeline.length - 1 && (
-                              <span className="font-mono-tech text-[10px] text-[var(--ink-secondary)] opacity-60">
-                                ➔
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-[11px] leading-snug text-[var(--ink-body)]">
-                            {step}
-                          </p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Specs: Clean 2-column Grid */}
-            {content.specs && content.specs.length > 0 && (
-              <div className="space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5">
-                <h2 className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-secondary)]">
-                  {t.modalSpecs}
-                </h2>
-                <div className="grid grid-cols-2 gap-2">
-                  {content.specs.map((spec) => (
-                    <div
-                      key={spec.label}
-                      className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2"
+                <ul className="space-y-2 pt-1">
+                  {content.pipeline.map((step, sIdx) => (
+                    <li
+                      key={step}
+                      className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--ink-body)]"
                     >
-                      <p className="text-[10px] font-medium text-[var(--ink-secondary)]">
-                        {spec.label}
-                      </p>
-                      <p className="font-mono-tech text-xs font-semibold text-[var(--ink-primary)]">
-                        {spec.value}
-                      </p>
-                    </div>
+                      <span className="font-mono-tech mt-0.5 shrink-0 rounded bg-[var(--bg-muted)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-cobalt)]">
+                        0{sIdx + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             )}
           </div>
