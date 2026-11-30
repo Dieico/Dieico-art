@@ -1,18 +1,18 @@
 {
+  "videoUrl": "",
   "order": 2,
   "slug": "sertania",
   "title": "Sertania",
   "year": "2024",
   "engine": "Unity",
   "accent": "#E85D3F",
-  "coverImage": "/images/games/sertania.jpg",
+  "coverImage": "/images/games/Sertania1.webp",
   "gallery": [
-    "/images/games/sertania.jpg",
-    "/images/projects/sertania-canju.png",
     "/images/projects/sertania-fran.png",
-    "/images/projects/sertania-anda-color.png"
+    "/images/projects/sertania-anda-color.png",
+    "/images/games/Untitled.png",
+    "/images/games/Sertania1.webp"
   ],
-  "videoUrl": "",
   "externalUrl": "https://rebuild-studio.itch.io/sertania",
   "status": {
     "pt": "Protótipo Jogável",

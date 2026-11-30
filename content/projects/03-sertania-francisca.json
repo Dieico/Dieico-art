@@ -1,10 +1,43 @@
 {
+  "zh": {
+    "title": "Sertania — 角色 Francisca",
+    "subtitle": "风格化女性 3D 角色 • 独立游戏《Sertania》原型",
+    "role": "3D 角色美术师（Rebuild! Studio）",
+    "contribution": "建模 + 重拓扑 + 贴图",
+    "summary": "为《Sertania》打造的风格化女性角色，具备立体编发、丝巾、风格化布料褶皱与 PBR 贴图，支持 Sketchfab 实时 3D 审视。",
+    "details": "在 Blender 与 Substance 3D Painter 中完成角色造型雕刻、规范低模拓扑与色彩材质设计，兼顾游戏视角清晰度与角色个性。",
+    "pipeline": [
+      "风格化人体比例、发辫与服饰剪影雕刻",
+      "面向动画变形的干净低模重拓扑与 UV 拆分",
+      "Substance 3D Painter 贴图烘焙与风格化材质绘制",
+      "导出游戏级资产并发布 Sketchfab 3D 交互模型"
+    ],
+    "specs": [
+      {
+        "label": "项目",
+        "value": "Sertania（独立游戏原型）"
+      },
+      {
+        "label": "管线",
+        "value": "高模雕刻 → 重拓扑 → PBR 贴图"
+      },
+      {
+        "label": "预览",
+        "value": "Sketchfab 3D / ArtStation"
+      },
+      {
+        "label": "标签",
+        "value": "风格化角色 • NoAI"
+      }
+    ]
+  },
   "order": 3,
   "slug": "sertania-francisca",
   "category": "characters",
   "year": "2025",
   "accent": "#3B82F6",
   "coverImage": "/images/projects/sertania-fran.png",
+  "coverPosition": "top-center",
   "gallery": [
     "/images/projects/sertania-fran.png",
     "/images/projects/sertania-fran-high.png"
@@ -81,38 +114,6 @@
       {
         "label": "Software",
         "value": "Blender + Substance 3D Painter"
-      }
-    ]
-  },
-  "zh": {
-    "title": "Sertania — 角色 Francisca",
-    "subtitle": "风格化女性 3D 角色 • 独立游戏《Sertania》原型",
-    "role": "3D 角色美术师（Rebuild! Studio）",
-    "contribution": "建模 + 重拓扑 + 贴图",
-    "summary": "为《Sertania》打造的风格化女性角色，具备立体编发、丝巾、风格化布料褶皱与 PBR 贴图，支持 Sketchfab 实时 3D 审视。",
-    "details": "在 Blender 与 Substance 3D Painter 中完成角色造型雕刻、规范低模拓扑与色彩材质设计，兼顾游戏视角清晰度与角色个性。",
-    "pipeline": [
-      "风格化人体比例、发辫与服饰剪影雕刻",
-      "面向动画变形的干净低模重拓扑与 UV 拆分",
-      "Substance 3D Painter 贴图烘焙与风格化材质绘制",
-      "导出游戏级资产并发布 Sketchfab 3D 交互模型"
-    ],
-    "specs": [
-      {
-        "label": "项目",
-        "value": "Sertania（独立游戏原型）"
-      },
-      {
-        "label": "管线",
-        "value": "高模雕刻 → 重拓扑 → PBR 贴图"
-      },
-      {
-        "label": "预览",
-        "value": "Sketchfab 3D / ArtStation"
-      },
-      {
-        "label": "标签",
-        "value": "风格化角色 • NoAI"
       }
     ]
   }

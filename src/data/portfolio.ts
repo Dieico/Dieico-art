@@ -19,6 +19,7 @@ export interface ProjectItem {
   year: string;
   accent: string;
   coverImage: string | null;
+  coverPosition?: "center" | "top" | "top-center" | "bottom" | "contain" | null;
   gallery: string[];
   software: string[];
   engine: string;
@@ -49,6 +50,7 @@ export interface GameCreditItem {
   engine: string;
   accent: string;
   coverImage: string | null;
+  coverPosition?: "center" | "top" | "top-center" | "bottom" | "contain" | null;
   gallery?: string[];
   videoUrl?: string;
   projectSlug?: string;
@@ -154,20 +156,20 @@ export const UI_COPY = {
       eyebrow: "Sobre & Pipeline",
       title: "Do bloco cinza à engine, com foco em performance e identidade.",
       p1: "Sou graduado em Sistemas e Mídias Digitais pela Universidade Federal do Ceará (UFC) e atuo como Artista 3D Generalista, com foco especial em cenários modulares, props estilizados e personagens otimizados para jogos.",
-      p2: "Já produzi assets e direção visual para estúdios independentes, experiências no ecossistema Roblox, simuladores industriais no FlexSim e projetos autorais como Sertania — sempre equilibrando estética marcante com draw calls e malhas limpas.",
+      p2: "Já produzi assets e direção visual para estúdios independentes, experiências no ecossistema Roblox, Unity e Unreal, simuladores industriais no FlexSim e projetos autorais como Sertania.",
       stats: [
         { value: "4+", label: "Anos em produção 3D" },
-        { value: "5+", label: "Engines & simuladores" },
+        { value: "1+", label: "Simuladores" },
         { value: "100%", label: "Pipeline Game-Ready" },
       ],
       skillsTitle: "Stack Técnica",
       skillGroups: [
         {
           name: "3D & Texturização",
-          items: ["Blender", "Substance 3D Painter", "Substance 3D Designer", "Krita"],
+          items: ["Blender", "Substance 3D Painter", "Substance 3D Designer", "Krita", "Affinity", "Zbrush"],
         },
         {
-          name: "Engines & Tempo Real",
+          name: "Engines",
           items: ["Unity", "Unreal Engine", "Roblox Studio", "FlexSim"],
         },
         {

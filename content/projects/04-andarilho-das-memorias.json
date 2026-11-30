@@ -1,10 +1,43 @@
 {
+  "zh": {
+    "title": "记忆行者 (Andarilho das Memórias)",
+    "subtitle": "风格化 3D 主角 • 独立游戏《Sertania》原型",
+    "role": "3D 角色美术师（Rebuild! Studio）",
+    "contribution": "雕刻 + 重拓扑 + 绑定 + 贴图 + 待机动画",
+    "summary": "《Sertania》主角角色模型，具备层次感风格化发束、围巾与高辨识度剪影，已完成完整骨骼绑定与 Unity 待机动画。",
+    "details": "使用 Blender 与 Substance 3D Painter 完成端到端角色制作，包括造型雕刻、低模拓扑、UV、PBR 贴图、骨骼绑定及实时待机动画，并支持 Sketchfab 3D 预览。",
+    "pipeline": [
+      "角色造型、发束体块与披肩围巾风格化雕刻",
+      "干净的低模重拓扑、UV 布局与 PBR 贴图烘焙",
+      "骨骼绑定、权重绘制与 Unity 待机动画验证",
+      "发布 Sketchfab 3D 与 ArtStation 作品解析"
+    ],
+    "specs": [
+      {
+        "label": "项目",
+        "value": "Sertania（独立游戏原型）"
+      },
+      {
+        "label": "重点",
+        "value": "角色建模 • 绑定 • 实时待机动画"
+      },
+      {
+        "label": "预览",
+        "value": "Sketchfab 3D / ArtStation"
+      },
+      {
+        "label": "软件",
+        "value": "Blender • Substance 3D Painter • Unity"
+      }
+    ]
+  },
   "order": 4,
   "slug": "andarilho-das-memorias",
   "category": "characters",
   "year": "2025",
   "accent": "#F59E0B",
   "coverImage": "/images/projects/sertania-anda-color.png",
+  "coverPosition": "top",
   "gallery": [
     "/images/projects/sertania-anda-color.png",
     "/images/projects/sertania-andas-high.png"
@@ -81,38 +114,6 @@
       {
         "label": "Software",
         "value": "Blender + Substance 3D Painter"
-      }
-    ]
-  },
-  "zh": {
-    "title": "记忆行者 (Andarilho das Memórias)",
-    "subtitle": "风格化 3D 主角 • 独立游戏《Sertania》原型",
-    "role": "3D 角色美术师（Rebuild! Studio）",
-    "contribution": "雕刻 + 重拓扑 + 绑定 + 贴图 + 待机动画",
-    "summary": "《Sertania》主角角色模型，具备层次感风格化发束、围巾与高辨识度剪影，已完成完整骨骼绑定与 Unity 待机动画。",
-    "details": "使用 Blender 与 Substance 3D Painter 完成端到端角色制作，包括造型雕刻、低模拓扑、UV、PBR 贴图、骨骼绑定及实时待机动画，并支持 Sketchfab 3D 预览。",
-    "pipeline": [
-      "角色造型、发束体块与披肩围巾风格化雕刻",
-      "干净的低模重拓扑、UV 布局与 PBR 贴图烘焙",
-      "骨骼绑定、权重绘制与 Unity 待机动画验证",
-      "发布 Sketchfab 3D 与 ArtStation 作品解析"
-    ],
-    "specs": [
-      {
-        "label": "项目",
-        "value": "Sertania（独立游戏原型）"
-      },
-      {
-        "label": "重点",
-        "value": "角色建模 • 绑定 • 实时待机动画"
-      },
-      {
-        "label": "预览",
-        "value": "Sketchfab 3D / ArtStation"
-      },
-      {
-        "label": "软件",
-        "value": "Blender • Substance 3D Painter • Unity"
       }
     ]
   }

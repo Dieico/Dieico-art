@@ -202,13 +202,35 @@ export function GamesPage({ games = GAMES }: GamesPageProps) {
                 {/* Image Stage with smooth zoom & video preview support on hover */}
                 <div className="relative h-full w-full overflow-hidden bg-[#141720]">
                   {game.coverImage ? (
-                    <img
-                      src={game.coverImage}
-                      alt={game.title}
-                      className={`h-full w-full object-cover object-center transition-transform duration-700 ease-in-out ${
-                        isHovered ? "scale-105" : "scale-100"
-                      }`}
-                    />
+                    <>
+                      {game.coverPosition === "contain" && (
+                        <img
+                          src={game.coverImage}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 h-full w-full object-cover blur-2xl opacity-40 scale-125"
+                        />
+                      )}
+                      <img
+                        src={game.coverImage}
+                        alt={game.title}
+                        style={{
+                          objectPosition:
+                            game.coverPosition === "top"
+                              ? "50% 8%"
+                              : game.coverPosition === "top-center"
+                              ? "50% 22%"
+                              : game.coverPosition === "bottom"
+                              ? "50% 92%"
+                              : "50% 50%",
+                        }}
+                        className={`h-full w-full transition-transform duration-700 ease-in-out ${
+                          game.coverPosition === "contain"
+                            ? "relative object-contain p-3"
+                            : "object-cover"
+                        } ${isHovered ? "scale-105" : "scale-100"}`}
+                      />
+                    </>
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#141720] p-4 text-white/70">
                       <Gamepad2 className="h-8 w-8" style={{ color: game.accent }} />

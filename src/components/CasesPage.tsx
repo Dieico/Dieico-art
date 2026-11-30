@@ -116,6 +116,8 @@ interface CoverFraming {
   objectPosition: string;
   /** Optional subtle studio backdrop for transparent PNG character renders */
   backdrop?: string;
+  /** Whether to render full image without cropping with a soft backdrop */
+  isContain?: boolean;
 }
 
 const COVER_FRAMING_RULES: Array<{ match: string; framing: CoverFraming }> = [
@@ -191,6 +193,25 @@ const COVER_FRAMING_RULES: Array<{ match: string; framing: CoverFraming }> = [
 ];
 
 function getCoverFraming(project: ProjectItem): CoverFraming {
+  if (project.coverPosition) {
+    switch (project.coverPosition) {
+      case "top":
+        return { objectPosition: "50% 8%", preferSquareSlot: true };
+      case "top-center":
+        return { objectPosition: "50% 22%", preferSquareSlot: true };
+      case "bottom":
+        return { objectPosition: "50% 92%" };
+      case "contain":
+        return {
+          objectPosition: "center center",
+          isContain: true,
+          backdrop: "#0b0c10",
+        };
+      case "center":
+        return { objectPosition: "50% 50%" };
+    }
+  }
+
   const cover = (project.coverImage ?? "").toLowerCase();
   const found = COVER_FRAMING_RULES.find((r) => cover.includes(r.match));
   return found?.framing ?? { objectPosition: "50% 50%" };
@@ -318,12 +339,14 @@ function BentoCaseTile({
 
   const content = project[locale] ?? project.en;
   const framing = getCoverFraming(project);
-  const images =
-    project.gallery && project.gallery.length > 0
-      ? project.gallery
-      : project.coverImage
-        ? [project.coverImage]
-        : [];
+  // Capa sempre primeiro; depois a galeria (sem repetir a capa).
+  const images = Array.from(
+    new Set(
+      [project.coverImage, ...(project.gallery ?? [])].filter(
+        (src): src is string => Boolean(src)
+      )
+    )
+  );
   const hasMultipleImages = !project.videoUrl && images.length > 1;
 
   useEffect(() => {
@@ -382,19 +405,36 @@ function BentoCaseTile({
       >
         {images.length > 0 ? (
           <div className="relative h-full w-full">
-            {images.map((src, i) => (
-              <img
-                key={src}
-                src={src}
-                alt={i === 0 ? content.title : `${content.title} — ${i + 1}`}
-                style={{
-                  objectPosition: i === 0 ? framing.objectPosition : "50% 45%",
-                }}
-                className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-in-out group-hover:scale-[1.06] ${
-                  i === slideIdx ? "opacity-100" : "opacity-0"
-                }`}
-              />
-            ))}
+            {images.map((src, i) => {
+              const useContain = framing.isContain && i === 0;
+              return (
+                <div
+                  key={src}
+                  className={`absolute inset-0 h-full w-full transition-[opacity,transform] duration-700 ease-in-out group-hover:scale-[1.05] ${
+                    i === slideIdx ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  {useContain && (
+                    <img
+                      src={src}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 h-full w-full object-cover blur-2xl opacity-40 scale-125"
+                    />
+                  )}
+                  <img
+                    src={src}
+                    alt={i === 0 ? content.title : `${content.title} — ${i + 1}`}
+                    style={{
+                      objectPosition: i === 0 ? framing.objectPosition : "50% 45%",
+                    }}
+                    className={`relative h-full w-full ${
+                      useContain ? "object-contain p-2" : "object-cover"
+                    }`}
+                  />
+                </div>
+              );
+            })}
           </div>
         ) : (
           <div className="studio-grid-bg flex h-full w-full items-center justify-center bg-[#151821] text-white/80">
@@ -825,9 +865,7 @@ export function CasesPage({
   const [tileTransforms, setTileTransforms] = useState<
     Record<string, TilePartTransform>
   >({});
-  const [orderedProjects, setOrderedProjects] = useState<ProjectItem[]>(() =>
-    getOrGenerateAspectOrder(projects)
-  );
+  const [orderedProjects, setOrderedProjects] = useState<ProjectItem[]>(projects);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<Record<string, HTMLElement | null>>({});

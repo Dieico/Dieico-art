@@ -1,12 +1,45 @@
 {
+  "zh": {
+    "title": "Sertania — 侠客 Jagunço",
+    "subtitle": "风格化 3D 游戏角色 • 独立游戏《Sertania》原型",
+    "role": "3D 角色美术师（Rebuild! Studio）",
+    "contribution": "建模 + 重拓扑 + 贴图",
+    "summary": "为独立游戏原型《Sertania》创作的风格化角色，融合巴西东北部牛仔帽、骷髅面具、专属道具与手绘感 PBR 材质。",
+    "details": "在 Blender 与 Substance 3D Painter 中完成从高模白模雕刻到游戏级低模重拓扑、烘焙与贴图绘制的完整流程，并提供 Sketchfab 实时 3D 预览。",
+    "pipeline": [
+      "突出剪影辨识度的风格化高模雕刻",
+      "面向实时骨骼变形优化的规范低模重拓扑",
+      "UV 拆分、法线/AO 烘焙与 Substance 3D Painter 风格化贴图",
+      "导出 Game-Ready 模型并上线 Sketchfab 3D 预览"
+    ],
+    "specs": [
+      {
+        "label": "项目",
+        "value": "Sertania（独立游戏原型）"
+      },
+      {
+        "label": "管线",
+        "value": "高模雕刻 → 重拓扑 → Substance PBR"
+      },
+      {
+        "label": "预览",
+        "value": "Sketchfab 3D / ArtStation"
+      },
+      {
+        "label": "标签",
+        "value": "风格化角色 • NoAI"
+      }
+    ]
+  },
   "order": 2,
   "slug": "sertania-jagunco",
   "category": "characters",
   "year": "2025",
   "accent": "#E85D3F",
-  "coverImage": "/images/projects/sertania-canju.png",
+  "coverImage": "/images/games/Untitled.png",
+  "coverPosition": "top-center",
   "gallery": [
-    "/images/projects/sertania-canju.png",
+    "/images/Untitled.png",
     "/images/projects/sertania-anda-capa.png",
     "/images/projects/sertania-jacu-high.png"
   ],
@@ -84,38 +117,6 @@
       {
         "label": "Tags",
         "value": "Stylized Character • NoAI"
-      }
-    ]
-  },
-  "zh": {
-    "title": "Sertania — 侠客 Jagunço",
-    "subtitle": "风格化 3D 游戏角色 • 独立游戏《Sertania》原型",
-    "role": "3D 角色美术师（Rebuild! Studio）",
-    "contribution": "建模 + 重拓扑 + 贴图",
-    "summary": "为独立游戏原型《Sertania》创作的风格化角色，融合巴西东北部牛仔帽、骷髅面具、专属道具与手绘感 PBR 材质。",
-    "details": "在 Blender 与 Substance 3D Painter 中完成从高模白模雕刻到游戏级低模重拓扑、烘焙与贴图绘制的完整流程，并提供 Sketchfab 实时 3D 预览。",
-    "pipeline": [
-      "突出剪影辨识度的风格化高模雕刻",
-      "面向实时骨骼变形优化的规范低模重拓扑",
-      "UV 拆分、法线/AO 烘焙与 Substance 3D Painter 风格化贴图",
-      "导出 Game-Ready 模型并上线 Sketchfab 3D 预览"
-    ],
-    "specs": [
-      {
-        "label": "项目",
-        "value": "Sertania（独立游戏原型）"
-      },
-      {
-        "label": "管线",
-        "value": "高模雕刻 → 重拓扑 → Substance PBR"
-      },
-      {
-        "label": "预览",
-        "value": "Sketchfab 3D / ArtStation"
-      },
-      {
-        "label": "标签",
-        "value": "风格化角色 • NoAI"
       }
     ]
   }

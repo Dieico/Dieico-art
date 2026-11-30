@@ -128,6 +128,19 @@ export default defineConfig({
             label: "Imagem de Capa",
           },
           {
+            type: "string",
+            name: "coverPosition",
+            label: "📐 Enquadramento da Capa (Evitar Cortes)",
+            description: "Ajuste para não cortar a cabeça ou os pés do personagem",
+            options: [
+              { value: "center", label: "Centro (Padrão)" },
+              { value: "top", label: "Topo (Foco na cabeça / rosto)" },
+              { value: "top-center", label: "Topo Médio (Cabeça & Tronco)" },
+              { value: "bottom", label: "Base (Foco nos pés / chão)" },
+              { value: "contain", label: "Inteiro sem corte (com fundo suave)" },
+            ],
+          },
+          {
             type: "image",
             name: "gallery",
             label: "Galeria do Breakdown",
@@ -199,6 +212,19 @@ export default defineConfig({
           { type: "string", name: "engine", label: "Motor / Engine" },
           { type: "string", name: "accent", label: "Cor de Destaque", ui: { component: "color" } },
           { type: "image", name: "coverImage", label: "Capa do Jogo" },
+          {
+            type: "string",
+            name: "coverPosition",
+            label: "📐 Enquadramento da Capa (Evitar Cortes)",
+            description: "Ajuste para não cortar partes importantes da capa",
+            options: [
+              { value: "center", label: "Centro (Padrão)" },
+              { value: "top", label: "Topo (Foco no topo)" },
+              { value: "top-center", label: "Topo Médio" },
+              { value: "bottom", label: "Base" },
+              { value: "contain", label: "Inteiro sem corte (com fundo suave)" },
+            ],
+          },
           { type: "image", name: "gallery", label: "Galeria / Prints", list: true },
           { type: "string", name: "externalUrl", label: "Link Externo (Itch.io / Steam / Web)" },
           {

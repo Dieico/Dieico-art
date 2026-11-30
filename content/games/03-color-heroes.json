@@ -1,15 +1,12 @@
 {
+  "videoUrl": "",
   "order": 3,
   "slug": "color-heroes-faber-castell",
   "title": "Color Heroes — Faber-Castell",
   "year": "2024",
   "engine": "Roblox Studio",
   "accent": "#2563EB",
-  "coverImage": "/images/projects/arena-estilizada.png",
-  "gallery": [
-    "/images/projects/arena-estilizada.png"
-  ],
-  "videoUrl": "",
+  "coverImage": "/images/games/artstation-color-heroes.jpg",
   "externalUrl": "https://www.artstation.com/artwork/AZlmyo",
   "status": {
     "pt": "Jogo Lançado",
