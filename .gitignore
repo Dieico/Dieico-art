@@ -5,3 +5,6 @@ tina/__generated__/
 assets-private/
 .DS_Store
 *.log
+.env*
+.env.local
+.env.production
