@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { AboutPage } from "@/components/AboutPage";
-import { loadExperienceTimeline } from "@/lib/content";
+import { HubPage } from "@/components/HubPage";
+import {
+  loadExperienceTimeline,
+  loadGames,
+  loadPortfolioProjects,
+} from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Sobre & Pipeline 3D | Diego Linhares",
@@ -9,6 +13,16 @@ export const metadata: Metadata = {
 };
 
 export default function AboutRoute() {
+  const projects = loadPortfolioProjects();
+  const games = loadGames();
   const experiences = loadExperienceTimeline();
-  return <AboutPage customExperiences={experiences} />;
+
+  return (
+    <HubPage
+      initialSection="about"
+      projects={projects}
+      games={games}
+      experiences={experiences}
+    />
+  );
 }

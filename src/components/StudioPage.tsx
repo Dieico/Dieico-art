@@ -19,6 +19,11 @@ import {
 } from "@/data/portfolio";
 import { getStoredLocale, SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import {
+  getStoredColorScheme,
+  syncMetaColorScheme,
+  toggleColorScheme,
+} from "@/lib/theme";
 
 const STUDIO_COPY = {
   pt: {
@@ -281,29 +286,6 @@ const STUDIO_COPY = {
   },
 } as const;
 
-function getSystemPrefersDark(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function getStoredColorScheme(): "light" | "dark" | null {
-  try {
-    const val = localStorage.getItem("color-scheme");
-    return val === "light" || val === "dark" ? val : null;
-  } catch {
-    return null;
-  }
-}
-
-function syncMetaColorScheme(scheme: "light" | "dark" | null) {
-  const meta = document.querySelector<HTMLMetaElement>(
-    'meta[name="color-scheme"]'
-  );
-  if (meta) {
-    meta.content = scheme ?? "light dark";
-  }
-}
-
 export function StudioPage() {
   const [locale, setLocale] = useState<Locale>("pt");
   const [emailCopied, setEmailCopied] = useState(false);
@@ -312,23 +294,11 @@ export function StudioPage() {
 
   useEffect(() => {
     setLocale(getStoredLocale());
-    const stored = getStoredColorScheme();
-    syncMetaColorScheme(stored);
+    syncMetaColorScheme(getStoredColorScheme());
   }, []);
 
   const handleToggleTheme = () => {
-    const systemScheme: "light" | "dark" = getSystemPrefersDark() ? "dark" : "light";
-    const stored = getStoredColorScheme();
-    const rendered: "light" | "dark" = stored ?? systemScheme;
-    const target: "light" | "dark" = rendered === "dark" ? "light" : "dark";
-    const nextStored = target === systemScheme ? null : target;
-    try {
-      if (nextStored === null) localStorage.removeItem("color-scheme");
-      else localStorage.setItem("color-scheme", nextStored);
-    } catch {
-      // ignore storage restrictions
-    }
-    syncMetaColorScheme(nextStored);
+    toggleColorScheme();
   };
 
   const handleCopyEmail = async () => {

@@ -283,7 +283,7 @@ export const UI_COPY = {
       skillGroups: [
         {
           name: "3D & Texturing",
-          items: ["Blender", "Substance 3D Painter", "Substance 3D Designer", "Krita"],
+          items: ["Blender", "Substance 3D Painter", "Substance 3D Designer", "Krita", "Affinity", "ZBrush"],
         },
         {
           name: "Engines & Real-Time",
@@ -400,7 +400,7 @@ export const UI_COPY = {
       skillGroups: [
         {
           name: "3D 建模与贴图",
-          items: ["Blender", "Substance 3D Painter", "Substance 3D Designer", "Krita"],
+          items: ["Blender", "Substance 3D Painter", "Substance 3D Designer", "Krita", "Affinity", "ZBrush"],
         },
         {
           name: "实时引擎与平台",

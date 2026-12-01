@@ -1,147 +1,237 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Box, Compass, Gamepad2, Sparkles, User } from "lucide-react";
-import { UI_COPY, type Locale } from "@/data/portfolio";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Box,
+  Compass,
+  Download,
+  Gamepad2,
+  Menu,
+  Moon,
+  Sparkles,
+  Sun,
+  User,
+  X,
+} from "lucide-react";
+import {
+  EXPERIENCES,
+  GAMES,
+  PROFILE,
+  PROJECTS,
+  UI_COPY,
+  type ExperienceItem,
+  type GameItem,
+  type Locale,
+  type ProjectItem,
+} from "@/data/portfolio";
 import { getStoredLocale, saveLocale } from "./SiteHeader";
-import { DieicoLogo, DieicoMark } from "./DieicoLogo";
+import { DieicoMark } from "./DieicoLogo";
+import {
+  ArtStationIcon,
+  BehanceIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  SketchfabIcon,
+} from "./SocialIcons";
+import {
+  getStoredColorScheme,
+  syncMetaColorScheme,
+  toggleColorScheme,
+} from "@/lib/theme";
+import { CasesPage } from "./CasesPage";
+import { GamesPage } from "./GamesPage";
+import { AboutPage } from "./AboutPage";
+import { ContactPage } from "./ContactPage";
+import { StudioPage } from "./StudioPage";
 import siteSettings from "@/../content/settings/general.json";
 
-type GhostSide = "top" | "bottom" | "left" | "right";
-type TransitionPhase = "idle" | "unfolding" | "morphing";
+export type HubSection = "cases" | "games" | "about" | "contact" | "studio";
 
-interface GhostTransitionState {
-  side: GhostSide;
-  label: string;
+interface HubTileItem {
+  id: HubSection;
+  num: string;
   href: string;
+  label: string;
+  tagline: string;
+  accent: string;
+  image: string;
+  imagePosition?: string;
 }
 
-export function HubPage() {
-  const router = useRouter();
+interface HubPageProps {
+  initialSection?: HubSection | null;
+  projects?: ProjectItem[];
+  games?: GameItem[];
+  experiences?: ExperienceItem[];
+}
+
+const SECTION_TO_PATH: Record<HubSection, string> = {
+  cases: "/cases",
+  games: "/games",
+  about: "/about",
+  contact: "/contact",
+  studio: "/studio",
+};
+
+function pathToSection(pathname: string): HubSection | null {
+  if (pathname.startsWith("/cases")) return "cases";
+  if (pathname.startsWith("/games")) return "games";
+  if (pathname.startsWith("/about")) return "about";
+  if (pathname.startsWith("/contact")) return "contact";
+  if (pathname.startsWith("/studio")) return "studio";
+  return null;
+}
+
+export function HubPage({
+  initialSection = null,
+  projects = PROJECTS,
+  games = GAMES,
+  experiences = EXPERIENCES,
+}: HubPageProps) {
   const [locale, setLocale] = useState<Locale>("pt");
-  const [revealed, setRevealed] = useState(false);
-  const [ghost, setGhost] = useState<GhostTransitionState | null>(null);
-  const [phase, setPhase] = useState<TransitionPhase>("idle");
-  const [selectedHref, setSelectedHref] = useState<string | null>(null);
-  const [radius, setRadius] = useState(220);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [hoveredId, setHoveredId] = useState<HubSection | null>(null);
+  const [activeSection, setActiveSection] = useState<HubSection | null>(
+    initialSection
+  );
+  const [renderedSection, setRenderedSection] = useState<HubSection | null>(
+    initialSection
+  );
+  const [isSectionExpanded, setIsSectionExpanded] = useState<boolean>(
+    Boolean(initialSection)
+  );
 
-  const targetRef = useRef({ x: 0.5, y: 0.5 });
-  const currentRef = useRef({ x: 0.5, y: 0.5 });
-  const bgSpotlightRef = useRef<HTMLDivElement>(null);
-  const gridLayerRef = useRef<HTMLDivElement>(null);
-  const orbOneRef = useRef<HTMLDivElement>(null);
-  const orbTwoRef = useRef<HTMLDivElement>(null);
-  const centerCardRef = useRef<HTMLDivElement>(null);
-  const phaseRef = useRef<TransitionPhase>("idle");
-
-  useEffect(() => {
-    phaseRef.current = phase;
-  }, [phase]);
+  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     setLocale(getStoredLocale());
-    const updateRadius = () => {
-      setRadius(
-        window.innerWidth < 640
-          ? Math.max(128, Math.min(155, Math.floor(window.innerWidth / 2 - 52)))
-          : 225
-      );
+    syncMetaColorScheme(getStoredColorScheme());
+
+    return () => {
+      if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
     };
-    updateRadius();
-    window.addEventListener("resize", updateRadius);
-    return () => window.removeEventListener("resize", updateRadius);
   }, []);
 
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const onPointerMove = (e: PointerEvent) => {
-      targetRef.current.x = e.clientX / window.innerWidth;
-      targetRef.current.y = e.clientY / window.innerHeight;
-    };
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-
-    let rafId = 0;
-    const tick = () => {
-      const lerp = prefersReduced ? 1 : 0.08;
-      currentRef.current.x +=
-        (targetRef.current.x - currentRef.current.x) * lerp;
-      currentRef.current.y +=
-        (targetRef.current.y - currentRef.current.y) * lerp;
-
-      const xPct = currentRef.current.x * 100;
-      const yPct = currentRef.current.y * 100;
-      const nx = (currentRef.current.x - 0.5) * 2;
-      const ny = (currentRef.current.y - 0.5) * 2;
-
-      if (bgSpotlightRef.current) {
-        bgSpotlightRef.current.style.background = `radial-gradient(640px circle at ${xPct}% ${yPct}%, rgba(37, 99, 235, 0.26), rgba(232, 93, 63, 0.12) 42%, transparent 72%)`;
+  const openSection = useCallback(
+    (sectionId: HubSection, pushHistory = true) => {
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+        transitionTimerRef.current = null;
       }
-      if (gridLayerRef.current && !prefersReduced) {
-        gridLayerRef.current.style.transform = `translate3d(${-nx * 18}px, ${-ny * 18}px, 0)`;
-      }
-      if (orbOneRef.current && !prefersReduced) {
-        orbOneRef.current.style.transform = `translate3d(${nx * 46}px, ${ny * 34}px, 0)`;
-      }
-      if (orbTwoRef.current && !prefersReduced) {
-        orbTwoRef.current.style.transform = `translate3d(${-nx * 38}px, ${-ny * 42}px, 0)`;
-      }
-      // Pure 3D tilt only — centering is handled cleanly by flex wrapper so it never drifts!
-      if (centerCardRef.current && !prefersReduced) {
-        if (phaseRef.current === "idle") {
-          centerCardRef.current.style.transform = `perspective(900px) rotateX(${-ny * 8}deg) rotateY(${nx * 8}deg)`;
-        } else {
-          centerCardRef.current.style.transform = "";
+
+      if (sectionId === "cases") {
+        try {
+          sessionStorage.removeItem("dieico-cases-aspect-order");
+        } catch {
+          // ignore
         }
       }
 
-      rafId = requestAnimationFrame(tick);
-    };
+      setHoveredId(null);
+      setMobileDrawerOpen(false);
 
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("pointermove", onPointerMove);
-    };
-  }, []);
-
-  const navigateWithGhostUnfold = (
-    href: string,
-    label: string,
-    side: GhostSide
-  ) => {
-    if (phase !== "idle") return;
-
-    // Apply cases randomization BEFORE transition starts
-    if (href === "/cases") {
-      try {
-        sessionStorage.removeItem("dieico-cases-aspect-order");
-      } catch {
-        // ignore
+      if (pushHistory && typeof window !== "undefined") {
+        const targetPath = SECTION_TO_PATH[sectionId];
+        if (window.location.pathname !== targetPath) {
+          window.history.pushState({ section: sectionId }, "", targetPath);
+        }
       }
-    }
 
-    setSelectedHref(href);
-    const targetUrl = href === "/cases" ? `/cases?t=${Date.now()}` : href;
-    setGhost({ side, label, href: targetUrl });
+      // Already open on another section -> slide current prancheta DOWN, swap, then slide next UP!
+      if (renderedSection && renderedSection !== sectionId && isSectionExpanded) {
+        setActiveSection(sectionId);
+        setIsSectionExpanded(false);
 
-    requestAnimationFrame(() => {
+        transitionTimerRef.current = setTimeout(() => {
+          setRenderedSection(sectionId);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              setIsSectionExpanded(true);
+            });
+          });
+          transitionTimerRef.current = null;
+        }, 260);
+        return;
+      }
+
+      // Opening fresh from the Hub (or re-expanding same section)
+      setActiveSection(sectionId);
+      setRenderedSection(sectionId);
+      setIsSectionExpanded(false);
       requestAnimationFrame(() => {
-        setPhase("unfolding");
+        requestAnimationFrame(() => {
+          setIsSectionExpanded(true);
+        });
       });
-    });
+    },
+    [renderedSection, isSectionExpanded]
+  );
 
-    setTimeout(() => {
-      setPhase("morphing");
-    }, 380);
+  const closeToHub = useCallback(
+    (pushHistory = true) => {
+      if (!activeSection && !renderedSection) return;
 
-    setTimeout(() => {
-      router.push(href);
-    }, 1050);
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+        transitionTimerRef.current = null;
+      }
+
+      setMobileDrawerOpen(false);
+      setActiveSection(null);
+
+      if (pushHistory && typeof window !== "undefined") {
+        if (window.location.pathname !== "/") {
+          window.history.pushState({ section: null }, "", "/");
+        }
+      }
+
+      setIsSectionExpanded(false);
+
+      transitionTimerRef.current = setTimeout(() => {
+        setRenderedSection(null);
+        transitionTimerRef.current = null;
+      }, 300);
+    },
+    [activeSection, renderedSection]
+  );
+
+  // ESC always steps back: if a Case/Game popup is open, that popup handles ESC first;
+  // otherwise ESC collapses the active section right back to the Hub!
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (mobileDrawerOpen) {
+        setMobileDrawerOpen(false);
+        return;
+      }
+      if (document.querySelector('[role="dialog"]')) return;
+      if (activeSection && isSectionExpanded) {
+        e.preventDefault();
+        closeToHub(true);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeSection, isSectionExpanded, mobileDrawerOpen, closeToHub]);
+
+  // Sync with browser Back / Forward buttons
+  useEffect(() => {
+    const onPopState = () => {
+      const target = pathToSection(window.location.pathname);
+      if (target) {
+        openSection(target, false);
+      } else {
+        closeToHub(false);
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [openSection, closeToHub]);
+
+  const handleToggleTheme = () => {
+    toggleColorScheme();
   };
 
   const t = UI_COPY[locale];
@@ -149,389 +239,645 @@ export function HubPage() {
   const labels =
     locale === "zh"
       ? {
-          hint: "悬停或点击中心展开",
           role: "3D 场景与角色美术师",
+          cvLabel: "简历 PDF",
+          backToHub: "返回主页",
+          backdropHint: "点击空白边缘或按 ESC 返回主页",
+          toggleTheme: "切换浅色/深色主题",
           portfolio: "作品集",
+          portfolioTag: "3D 作品与流程拆解",
           games: t.nav.games,
+          gamesTag: "参与开发的游戏",
           about: t.nav.about,
+          aboutTag: "经历与 3D 管线",
           studio: t.nav.studio,
+          studioTag: "交互 3D 预览",
           contact: t.nav.contact,
+          contactTag: "合作咨询与社交",
         }
       : locale === "en"
         ? {
-            hint: "Hover or click the center",
             role: "3D Environment & Character Artist",
+            cvLabel: "Resume PDF",
+            backToHub: "Hub",
+            backdropHint: "Click the Hub edge or press ESC to return",
+            toggleTheme: "Toggle light/dark theme",
             portfolio: "Portfolio",
+            portfolioTag: "Renders & Breakdowns",
             games: t.nav.games,
+            gamesTag: "Published & Indie Games",
             about: t.nav.about,
+            aboutTag: "Bio & 3D Pipeline",
             studio: t.nav.studio,
+            studioTag: "Interactive 3D Lab",
             contact: t.nav.contact,
+            contactTag: "Inquiries & Socials",
           }
         : {
-            hint: "Passe o mouse ou clique no centro",
             role: "Artista 3D • Cenários & Personagens",
+            cvLabel: "CV PDF",
+            backToHub: "Hub",
+            backdropHint: "Clique na margem do Hub ou aperte ESC para voltar",
+            toggleTheme: "Alternar tema claro/escuro",
             portfolio: "Portfólio",
+            portfolioTag: "Renders & Breakdowns",
             games: t.nav.games,
+            gamesTag: "Jogos & Créditos",
             about: t.nav.about,
+            aboutTag: "Trajetória & Pipeline",
             studio: t.nav.studio,
+            studioTag: "Viewport 3D Interativo",
             contact: t.nav.contact,
+            contactTag: "Orçamentos & Redes",
           };
 
   const rawNavigation = siteSettings.navigation ?? [];
   const hiddenRoutes = new Set(
-    rawNavigation.filter((item: any) => item.hidden || item.enabled === false).map((item: any) => item.href)
+    rawNavigation
+      .filter(
+        (item: { hidden?: boolean; enabled?: boolean }) =>
+          item.hidden || item.enabled === false
+      )
+      .map((item: { href: string }) => item.href)
   );
 
-  const showStudio = !hiddenRoutes.has("/studio");
+  const COBALT = "#2563EB";
+  const TERRACOTTA = "#E85D3F";
 
-  // Exact diamond layout (4 items) when Studio is hidden:
-  //          Portfólio
-  //      Jogos   |   Sobre
-  //           Contato
-  // Falls back to 5-point pentagon if Studio is re-enabled in the CMS.
-  const allRadialMenuItems: {
-    href: string;
-    label: string;
-    side: GhostSide;
-    angleDeg: number;
-    icon: React.ReactNode;
-    accent: string;
-  }[] = showStudio
-    ? [
-        {
-          href: "/cases",
-          label: labels.portfolio,
-          side: "top",
-          angleDeg: -90, // Top
-          icon: <Box className="h-4 w-4 text-[#60a5fa]" />,
-          accent: "#60a5fa",
-        },
-        {
-          href: "/about",
-          label: labels.about,
-          side: "right",
-          angleDeg: -18, // Upper-right
-          icon: <User className="h-4 w-4 text-[#fb923c]" />,
-          accent: "#fb923c",
-        },
-        {
-          href: "/studio",
-          label: labels.studio,
-          side: "right",
-          angleDeg: 54, // Lower-right
-          icon: <Compass className="h-4 w-4 text-[#c084fc]" />,
-          accent: "#c084fc",
-        },
-        {
-          href: "/contact",
-          label: labels.contact,
-          side: "bottom",
-          angleDeg: 126, // Lower-left
-          icon: <Sparkles className="h-4 w-4 text-[#f472b6]" />,
-          accent: "#f472b6",
-        },
-        {
-          href: "/games",
-          label: labels.games,
-          side: "left",
-          angleDeg: 198, // Upper-left
-          icon: <Gamepad2 className="h-4 w-4 text-[#34d399]" />,
-          accent: "#34d399",
-        },
-      ]
-    : [
-        {
-          href: "/cases",
-          label: labels.portfolio,
-          side: "top",
-          angleDeg: -90, // Top
-          icon: <Box className="h-4 w-4 text-[#60a5fa]" />,
-          accent: "#60a5fa",
-        },
-        {
-          href: "/games",
-          label: labels.games,
-          side: "left",
-          angleDeg: 180, // Left
-          icon: <Gamepad2 className="h-4 w-4 text-[#34d399]" />,
-          accent: "#34d399",
-        },
-        {
-          href: "/about",
-          label: labels.about,
-          side: "right",
-          angleDeg: 0, // Right
-          icon: <User className="h-4 w-4 text-[#fb923c]" />,
-          accent: "#fb923c",
-        },
-        {
-          href: "/contact",
-          label: labels.contact,
-          side: "bottom",
-          angleDeg: 90, // Bottom
-          icon: <Sparkles className="h-4 w-4 text-[#f472b6]" />,
-          accent: "#f472b6",
-        },
-      ];
+  const allTiles: Omit<HubTileItem, "num">[] = [
+    {
+      id: "cases",
+      href: "/cases",
+      label: labels.portfolio,
+      tagline: labels.portfolioTag,
+      accent: COBALT,
+      image: "/images/projects/cube-forest-cover.jpg",
+      imagePosition: "50% 50%",
+    },
+    {
+      id: "games",
+      href: "/games",
+      label: labels.games,
+      tagline: labels.gamesTag,
+      accent: TERRACOTTA,
+      image: "/images/games/Sertania1.webp",
+      imagePosition: "50% 50%",
+    },
+    {
+      id: "about",
+      href: "/about",
+      label: labels.about,
+      tagline: labels.aboutTag,
+      accent: COBALT,
+      image: "/images/projects/sertania-jacu-high.png",
+      imagePosition: "50% 22%",
+    },
+    {
+      id: "studio",
+      href: "/studio",
+      label: labels.studio,
+      tagline: labels.studioTag,
+      accent: COBALT,
+      image: "/images/projects/medieval-assets-cover.jpg",
+      imagePosition: "50% 50%",
+    },
+    {
+      id: "contact",
+      href: "/contact",
+      label: labels.contact,
+      tagline: labels.contactTag,
+      accent: TERRACOTTA,
+      image: "/images/projects/pixel-living-room-cover.jpg",
+      imagePosition: "50% 50%",
+    },
+  ];
 
-  const radialMenuItems = allRadialMenuItems.filter((item) => !hiddenRoutes.has(item.href));
+  const tiles: HubTileItem[] = allTiles
+    .filter((item) => !hiddenRoutes.has(item.href))
+    .map((item, idx) => ({
+      ...item,
+      num: String(idx + 1).padStart(2, "0"),
+    }));
 
-  const isMorphing = phase === "morphing";
-  const isUnfoldingOrLater = phase === "unfolding" || phase === "morphing";
+  const hoveredTile = tiles.find((tile) => tile.id === hoveredId) ?? null;
+  const renderedTile = tiles.find((tile) => tile.id === renderedSection) ?? null;
+
+  const quickSocialLinks = [
+    { label: "ArtStation", href: PROFILE.links.artstation, icon: ArtStationIcon },
+    { label: "Sketchfab", href: PROFILE.links.sketchfab, icon: SketchfabIcon },
+    { label: "LinkedIn", href: PROFILE.links.linkedin, icon: LinkedInIcon },
+    { label: "Behance", href: PROFILE.links.behance, icon: BehanceIcon },
+    { label: "Instagram", href: PROFILE.links.instagram, icon: InstagramIcon },
+  ];
+
+  const cvHref = locale === "pt" ? PROFILE.cv.pt : PROFILE.cv.en;
+
+  const getCornerAlignClass = (idx: number, total: number) => {
+    if (total !== 4) {
+      return "items-start justify-end text-left";
+    }
+    switch (idx) {
+      case 0:
+        return "items-start justify-end sm:items-start sm:justify-start text-left";
+      case 1:
+        return "items-start justify-end sm:items-end sm:justify-start sm:text-right";
+      case 2:
+        return "items-start justify-end text-left";
+      case 3:
+        return "items-start justify-end sm:items-end sm:justify-end sm:text-right";
+      default:
+        return "items-start justify-end text-left";
+    }
+  };
 
   return (
-    <div
-      onMouseLeave={() => {
-        if (phase === "idle") setRevealed(false);
-      }}
-      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#0b0d12] text-white select-none"
-    >
-      {/* Interactive Mouse-Reactive Background Layers */}
-      <div
-        ref={gridLayerRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-12 opacity-35 will-change-transform"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-      <div
-        ref={orbOneRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[18%] left-[22%] h-72 w-72 rounded-full bg-[#2563EB]/20 blur-[110px] will-change-transform"
-      />
-      <div
-        ref={orbTwoRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[20%] bottom-[16%] h-80 w-80 rounded-full bg-[#E85D3F]/20 blur-[120px] will-change-transform"
-      />
-      <div
-        ref={bgSpotlightRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-      />
-
-      {/* CENTER STAGE WRAPPER — 100% mathematically centered */}
-      <div className="relative z-20 flex items-center justify-center">
-        {/* 5 Pentagon Orbital Buttons shooting outward from the exact center */}
-        {radialMenuItems.map((item, idx) => {
-          const rad = (item.angleDeg * Math.PI) / 180;
-          const x = Math.round(Math.cos(rad) * radius);
-          const y = Math.round(Math.sin(rad) * radius);
-          const isSelected = selectedHref === item.href;
-          const isNavigating = phase !== "idle";
-          const show = (revealed && phase === "idle") || (isNavigating && isSelected);
-
-          let transformStyle = "translate3d(0px, 0px, 0) scale(0.2)";
-          let opacityVal = 0;
-          let filterVal = "none";
-
-          if (isNavigating) {
-            if (isSelected) {
-              transformStyle = `translate3d(${Math.round(x * 1.15)}px, ${Math.round(y * 1.15)}px, 0) scale(1.08)`;
-              opacityVal = 1;
-              filterVal = "none";
-            } else {
-              transformStyle = `translate3d(${x}px, ${y}px, 0) scale(0.85)`;
-              opacityVal = 0;
-              filterVal = "blur(4px)";
-            }
-          } else if (revealed) {
-            transformStyle = `translate3d(${x}px, ${y}px, 0) scale(1)`;
-            opacityVal = 1;
-            filterVal = "none";
-          }
-
-          return (
-            <button
-              key={item.href}
-              type="button"
-              onClick={() =>
-                navigateWithGhostUnfold(item.href, item.label, item.side)
-              }
-              style={{
-                transform: transformStyle,
-                opacity: opacityVal,
-                filter: filterVal,
-                pointerEvents: show && !isNavigating ? "auto" : "none",
-                transitionDelay: show && !isNavigating ? `${idx * 45}ms` : "0ms",
-              }}
-              className={`absolute inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-5 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer ${
-                isSelected
-                  ? "border-white bg-[#2563EB] shadow-[0_0_40px_rgba(37,99,235,0.8)] scale-105"
-                  : "border-white/15 bg-white/10 hover:border-white/50 hover:bg-[#2563EB] hover:shadow-[0_0_30px_rgba(37,99,235,0.55)]"
-              }`}
-            >
-              {item.icon}
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
-
-        {/* Subtle orbital ring connecting the 5 points when revealed */}
-        <div
-          aria-hidden="true"
-          style={{
-            width: radius * 2,
-            height: radius * 2,
-            opacity: revealed && phase === "idle" ? 0.25 : 0,
-            transform: revealed && phase === "idle" ? "scale(1)" : "scale(0.45)",
-          }}
-          className="pointer-events-none absolute rounded-full border border-dashed border-white/30 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-        />
-      </div>
-
-      {/* UNFOLDING GHOST PAGE COPY ("cópia da página se desdobrando do lado clicado pro meio") */}
-      {ghost && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-30 overflow-hidden"
-          style={{ perspective: "1600px" }}
-        >
-          <div
-            className="relative h-full w-full overflow-hidden border border-white/20 bg-[var(--bg-canvas)] shadow-[0_30px_120px_rgba(37,99,235,0.45)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            style={{
-              transformOrigin:
-                ghost.side === "top"
-                  ? "center top"
-                  : ghost.side === "bottom"
-                    ? "center bottom"
-                    : ghost.side === "left"
-                      ? "left center"
-                      : "right center",
-              transform: isUnfoldingOrLater
-                ? isMorphing
-                  ? "translate(0%, 0%) rotateX(0deg) rotateY(0deg) scale(1)"
-                  : "translate(0%, 0%) rotateX(0deg) rotateY(0deg) scale(0.92)"
-                : ghost.side === "top"
-                  ? "translateY(-18%) rotateX(-64deg) scaleY(0.35) scaleX(0.88)"
-                  : ghost.side === "bottom"
-                    ? "translateY(18%) rotateX(64deg) scaleY(0.35) scaleX(0.88)"
-                    : ghost.side === "left"
-                      ? "translateX(-18%) rotateY(68deg) scaleX(0.35) scaleY(0.86)"
-                      : "translateX(18%) rotateY(-68deg) scaleX(0.35) scaleY(0.86)",
-              opacity: isUnfoldingOrLater ? (isMorphing ? 1 : 0.78) : 0.15,
-              borderRadius: isMorphing ? "0px" : "24px",
-              filter: isMorphing ? "blur(0px)" : "blur(1.5px)",
-            }}
-          >
-            <iframe
-              src={ghost.href}
-              title={`Preview ${ghost.label}`}
-              className="pointer-events-none h-full w-full border-0"
-            />
-            <div
-              className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-[#2563EB]/20 via-transparent to-[#E85D3F]/15 backdrop-blur-[2px] transition-opacity duration-500 ${
-                isMorphing ? "opacity-0" : "opacity-100"
-              }`}
-            />
+    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-300">
+      {/* Main Unified Stage: Mobile Brand Header + 2x2 Bento Hub underneath + Rising Prancheta Sheet */}
+      <div className="relative flex flex-1 min-h-0 flex-col overflow-hidden bg-[#0b0d12]">
+        {/* Mobile-Only Sharp Top Brand Bar (44px tall — stays peeking above expanded mobile sheets!) */}
+        <header className="flex h-11 shrink-0 items-center justify-between border-b border-white/10 bg-[var(--bg-surface)] px-3.5 sm:hidden">
+          <div className="flex items-center gap-2">
+            <DieicoMark size={22} className="text-[var(--ink-primary)]" />
+            <h1 className="font-display text-base font-bold leading-none tracking-[-0.04em] text-[var(--ink-primary)]">
+              Dieico<span className="text-[var(--accent-terracotta)]">.</span>
+            </h1>
           </div>
-        </div>
-      )}
+          <p className="font-mono-tech text-[9px] uppercase tracking-widest text-[var(--ink-secondary)]">
+            {labels.role}
+          </p>
+        </header>
 
-      {/* CENTER ORB WRAPPER -> DEAD CENTER WHEN IDLE, RISES & MORPHS INTO TOP NAVBAR ON CLICK */}
-      <div
-        className={`pointer-events-none fixed inset-0 z-40 flex justify-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isMorphing ? "items-start" : "items-center"
-        }`}
-      >
+        {/* 2x2 Full-Viewport Sharp Bento Hub */}
         <div
-          ref={centerCardRef}
-          onMouseEnter={() => {
-            if (phase === "idle") setRevealed(true);
-          }}
-          onClick={() => {
-            if (phase === "idle") setRevealed((prev) => !prev);
-          }}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (phase === "idle" && (e.key === "Enter" || e.key === " ")) {
-              e.preventDefault();
-              setRevealed((prev) => !prev);
-            }
-          }}
-          aria-expanded={revealed}
-          className={`pointer-events-auto flex items-center justify-center overflow-hidden border backdrop-blur-xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            isMorphing
-              ? "h-[61px] w-screen rounded-none border-x-0 border-t-0 border-b border-[var(--border-subtle)] bg-[var(--bg-header)] text-[var(--ink-primary)] shadow-sm"
-              : phase === "unfolding"
-                ? "h-24 w-24 -translate-y-16 rounded-full border-[#60a5fa]/70 bg-[#111318]/85 shadow-[0_0_80px_rgba(37,99,235,0.65)]"
-                : `h-52 w-52 flex-col rounded-full cursor-pointer sm:h-64 sm:w-64 ${
-                    revealed
-                      ? "scale-105 border-[#60a5fa]/60 bg-white/10 shadow-[0_0_90px_-10px_rgba(37,99,235,0.55)]"
-                      : "border-white/15 bg-white/5 shadow-[0_0_50px_-15px_rgba(37,99,235,0.3)] hover:border-white/35"
-                  }`
+          aria-hidden={isSectionExpanded}
+          className={`group/bento grid flex-1 min-h-0 w-full gap-0 select-none ${
+            tiles.length === 4
+              ? "grid-cols-1 grid-rows-4 sm:grid-cols-2 sm:grid-rows-2"
+              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
           }`}
         >
-          {isMorphing ? (
-            <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 px-5 sm:px-8">
-              <DieicoLogo size="md" />
+          {tiles.map((tile, idx) => {
+            const isHovered = hoveredId === tile.id;
+            const isRightAligned = tiles.length === 4 && (idx === 1 || idx === 3);
 
-              <div className="hidden items-center gap-7 text-sm font-medium text-[var(--ink-secondary)] md:flex">
-                {radialMenuItems.map((item) => (
-                  <span key={item.href}>{item.label}</span>
-                ))}
-              </div>
+            return (
+              <button
+                key={tile.id}
+                type="button"
+                onClick={() => openSection(tile.id)}
+                onMouseEnter={() => setHoveredId(tile.id)}
+                onMouseLeave={() =>
+                  setHoveredId((prev) => (prev === tile.id ? null : prev))
+                }
+                onFocus={() => setHoveredId(tile.id)}
+                onBlur={() =>
+                  setHoveredId((prev) => (prev === tile.id ? null : prev))
+                }
+                className="group relative flex h-full w-full overflow-hidden rounded-none bg-[#0e1016] text-white ring-1 ring-inset ring-white/10 transition-all duration-500 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#2563EB] sm:group-hover/bento:brightness-[0.52] sm:hover:!brightness-100"
+              >
+                {/* Background 3D Artwork */}
+                <img
+                  src={tile.image}
+                  alt=""
+                  aria-hidden="true"
+                  style={{ objectPosition: tile.imagePosition ?? "50% 50%" }}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 transition-all duration-700 ease-out group-hover:scale-[1.05] group-hover:opacity-90"
+                />
 
-              <div className="font-mono-tech rounded-full bg-[var(--btn-primary-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--btn-primary-ink)]">
-                {ghost?.label}
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center">
-              <DieicoMark size={phase === "idle" ? 54 : 44} className="text-white drop-shadow-[0_6px_24px_rgba(37,99,235,0.45)]" />
-              {phase === "idle" && (
-                <>
-                  <h1 className="font-display mt-3 text-center text-2xl font-bold tracking-[-0.04em] text-white sm:text-3xl">
-                    Dieico<span className="text-[#E85D3F]">.</span>
-                  </h1>
-                  <p className="mt-1 px-5 text-center font-mono-tech text-[10px] uppercase tracking-widest text-white/65">
-                    {labels.role}
-                  </p>
-                  <span
-                    className={`mt-3.5 rounded-full border border-white/15 bg-black/30 px-3 py-1 text-[10px] font-medium text-white/75 transition-opacity duration-300 ${
-                      revealed ? "opacity-40" : "opacity-100"
+                {/* Clean directional dark scrim */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                    tiles.length === 4 && idx < 2
+                      ? "bg-gradient-to-b from-black/80 via-black/35 to-black/55 group-hover:from-black/75 group-hover:via-black/15 group-hover:to-black/30"
+                      : "bg-gradient-to-t from-black/80 via-black/35 to-black/55 group-hover:from-black/75 group-hover:via-black/15 group-hover:to-black/30"
+                  }`}
+                />
+
+                {/* Sharp accent hairline on hover */}
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundColor: tile.accent }}
+                  className={`pointer-events-none absolute inset-x-0 h-[3px] transition-opacity duration-300 ${
+                    tiles.length === 4 && idx < 2 ? "top-0" : "bottom-0"
+                  } ${isHovered ? "opacity-100" : "opacity-0"}`}
+                />
+
+                {/* Quadrant Label */}
+                <div
+                  className={`relative z-10 flex h-full w-full flex-col p-5 sm:p-8 lg:p-10 ${getCornerAlignClass(
+                    idx,
+                    tiles.length
+                  )}`}
+                >
+                  <div
+                    className={`flex items-center gap-2 ${
+                      isRightAligned ? "sm:flex-row-reverse" : ""
                     }`}
                   >
-                    {labels.hint}
-                  </span>
-                </>
-              )}
-            </div>
-          )}
+                    <span
+                      className="h-1.5 w-1.5 rounded-none"
+                      style={{ backgroundColor: tile.accent }}
+                    />
+                    <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-white/70">
+                      {tile.num}
+                    </span>
+                  </div>
+
+                  <div
+                    className={`mt-1 flex items-center gap-2 ${
+                      isRightAligned ? "sm:flex-row-reverse" : ""
+                    }`}
+                  >
+                    <h2 className="font-display text-2xl font-bold tracking-tight text-white drop-shadow sm:text-3xl lg:text-4xl">
+                      {tile.label}
+                    </h2>
+                    <ArrowUpRight className="h-5 w-5 text-white/60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white sm:h-6 sm:w-6" />
+                  </div>
+
+                  <p className="font-mono-tech mt-1 text-[11px] uppercase tracking-wider text-white/65 transition-colors duration-300 group-hover:text-white/95">
+                    {tile.tagline}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
         </div>
-      </div>
-      {/* Bottom-Center Language Switcher (PT | EN | 中文) */}
-      {phase === "idle" && (
+
+        {/* CENTRAL SHARP BRAND BLOCK — dead-center on the 2x2 intersection */}
         <div
-          className="fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-white/8 p-1 backdrop-blur-md"
-          role="group"
-          aria-label="Language switcher"
+          aria-hidden={isSectionExpanded}
+          className={`pointer-events-none absolute inset-0 z-20 hidden items-center justify-center transition-all duration-300 sm:flex ${
+            isSectionExpanded ? "scale-95 opacity-0" : "scale-100 opacity-100"
+          }`}
         >
-          {(["pt", "en", "zh"] as const).map((code) => (
+          <div
+            style={
+              hoveredTile ? { borderColor: hoveredTile.accent } : undefined
+            }
+            className="flex flex-col items-center justify-center rounded-none border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 px-7 py-6 shadow-2xl backdrop-blur-md transition-colors duration-300"
+          >
+            <DieicoMark size={42} className="text-[var(--ink-primary)]" />
+            <h1 className="font-display mt-2.5 text-center text-2xl font-bold tracking-[-0.04em] text-[var(--ink-primary)] sm:text-3xl">
+              Dieico<span className="text-[var(--accent-terracotta)]">.</span>
+            </h1>
+            <p className="font-mono-tech mt-1 text-center text-[10px] uppercase tracking-widest text-[var(--ink-secondary)]">
+              {labels.role}
+            </p>
+          </div>
+        </div>
+
+        {/* CLICKABLE HUB PEEK BACKDROP — stays steady during sheet swaps, fades out on Hub return */}
+        {(activeSection || renderedSection) && (
+          <button
+            type="button"
+            onClick={() => closeToHub(true)}
+            aria-label={labels.backdropHint}
+            title={labels.backdropHint}
+            className={`absolute inset-0 z-[25] cursor-pointer bg-black/50 backdrop-blur-[2px] transition-opacity duration-300 hover:bg-black/30 ${
+              activeSection
+                ? "opacity-100"
+                : "pointer-events-none opacity-0"
+            }`}
+          />
+        )}
+
+        {/* RISING PRANCHETA / CLIPBOARD SHEET — slides down on swap, then next slides up */}
+        {renderedSection && (
+          <div
+            style={{
+              transform: isSectionExpanded
+                ? "translate3d(0, 0, 0)"
+                : "translate3d(0, 100%, 0)",
+              borderTopColor: renderedTile?.accent ?? "var(--accent-cobalt)",
+              transition: isSectionExpanded
+                ? "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)"
+                : "transform 260ms cubic-bezier(0.4, 0, 1, 1)",
+            }}
+            className="absolute inset-x-0 top-11 bottom-0 z-30 flex flex-col overflow-hidden rounded-none border-x border-t-2 border-x-[var(--border-strong)] bg-[var(--bg-canvas)] shadow-[0_-24px_60px_rgba(0,0,0,0.65)] will-change-transform sm:inset-x-5 sm:top-10 md:inset-x-8"
+          >
+            {/* Floating Sharp Back-to-Hub Arrow (reverses expansion animation) */}
             <button
-              key={code}
               type="button"
-              onClick={() => {
-                saveLocale(code);
-                setLocale(code);
-              }}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                code !== "zh" ? "font-mono-tech uppercase" : ""
-              } ${
-                locale === code
-                  ? "bg-white text-[#0b0d12]"
-                  : "text-white/70 hover:text-white"
+              onClick={() => closeToHub(true)}
+              aria-label={labels.backToHub}
+              title={`${labels.backToHub} (ESC)`}
+              className={`absolute top-2 left-3 z-40 inline-flex items-center gap-1.5 rounded-none border border-[var(--border-strong)] bg-[var(--bg-surface)]/92 px-2.5 py-1.5 text-[11px] font-semibold text-[var(--ink-primary)] shadow-md backdrop-blur-md transition-all duration-300 hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white cursor-pointer ${
+                isSectionExpanded
+                  ? "translate-x-0 opacity-100"
+                  : "pointer-events-none -translate-x-2 opacity-0"
               }`}
             >
-              {code === "zh" ? "中文" : code.toUpperCase()}
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span className="font-mono-tech uppercase tracking-wider">
+                {labels.backToHub}
+              </span>
             </button>
-          ))}
+
+            {/* Real Section Content */}
+            <div className="min-h-0 flex-1 overflow-hidden">
+              {renderedSection === "cases" && (
+                <CasesPage
+                  projects={projects}
+                  embedded
+                  localeOverride={locale}
+                />
+              )}
+              {renderedSection === "games" && (
+                <GamesPage games={games} embedded localeOverride={locale} />
+              )}
+              {renderedSection === "about" && (
+                <AboutPage
+                  customExperiences={experiences}
+                  embedded
+                  localeOverride={locale}
+                />
+              )}
+              {renderedSection === "contact" && (
+                <ContactPage embedded localeOverride={locale} />
+              )}
+              {renderedSection === "studio" && <StudioPage />}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* UNIFIED SHARP BOTTOM MENU BAR (Single-row app dock on mobile + full bar on desktop) */}
+      <nav
+        aria-label="Primary navigation"
+        className="relative z-40 shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+      >
+        {/* MOBILE UPWARD DRAWER (Socials, CV PDF, Theme, Language) */}
+        {mobileDrawerOpen && (
+          <div className="absolute inset-x-0 bottom-full z-50 space-y-3 border-t border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-2xl sm:hidden">
+            {/* Social Icons */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1">
+                {quickSocialLinks.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={social.label}
+                      title={social.label}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)]"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  );
+                })}
+              </div>
+
+              <a
+                href={cvHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none bg-[var(--btn-primary-bg)] px-3 font-mono-tech text-xs font-semibold text-[var(--btn-primary-ink)] transition-colors hover:bg-[#2563EB] hover:text-white"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>{labels.cvLabel}</span>
+              </a>
+            </div>
+
+            {/* Theme + Language */}
+            <div className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
+              <button
+                type="button"
+                onClick={handleToggleTheme}
+                className="inline-flex h-9 items-center gap-2 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs font-semibold text-[var(--ink-primary)] cursor-pointer"
+              >
+                <span className="theme-toggle__dark-option items-center justify-center">
+                  <Moon className="h-3.5 w-3.5" />
+                </span>
+                <span className="theme-toggle__light-option items-center justify-center">
+                  <Sun className="h-3.5 w-3.5" />
+                </span>
+                <span>{labels.toggleTheme}</span>
+              </button>
+
+              <div
+                className="inline-flex items-center border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5"
+                role="group"
+                aria-label="Language switcher"
+              >
+                {(["pt", "en", "zh"] as const).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => {
+                      saveLocale(code);
+                      setLocale(code);
+                    }}
+                    className={`rounded-none px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      code !== "zh" ? "font-mono-tech uppercase" : ""
+                    } ${
+                      locale === code
+                        ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]"
+                        : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    {code === "zh" ? "中文" : code.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* MOBILE 1-ROW THUMB DOCK (< sm) */}
+        <div className="flex h-12 items-stretch sm:hidden">
+          {tiles.map((tile) => {
+            const isActive = activeSection === tile.id;
+            const SectionIcon =
+              tile.id === "cases"
+                ? Box
+                : tile.id === "games"
+                  ? Gamepad2
+                  : tile.id === "about"
+                    ? User
+                    : tile.id === "studio"
+                      ? Compass
+                      : Sparkles;
+            return (
+              <button
+                key={tile.id}
+                type="button"
+                onClick={() => {
+                  if (isActive) closeToHub(true);
+                  else openSection(tile.id);
+                }}
+                style={
+                  isActive
+                    ? { borderTopColor: tile.accent }
+                    : undefined
+                }
+                className={`relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-none border-r border-[var(--border-subtle)] px-1 text-[10px] font-semibold transition-all duration-300 ease-out cursor-pointer ${
+                  isActive
+                    ? "z-10 -translate-y-1.5 border-t-2 border-x border-x-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] shadow-[0_-4px_14px_rgba(0,0,0,0.35)]"
+                    : "text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                <SectionIcon className="h-3.5 w-3.5" />
+                <span className="truncate">{tile.label}</span>
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => setMobileDrawerOpen((prev) => !prev)}
+            aria-label={mobileDrawerOpen ? "Fechar menu" : "Mais opções"}
+            aria-expanded={mobileDrawerOpen}
+            className={`inline-flex w-12 shrink-0 items-center justify-center rounded-none transition-colors cursor-pointer ${
+              mobileDrawerOpen
+                ? "bg-[#2563EB] text-white"
+                : "text-[var(--ink-primary)] hover:bg-[var(--bg-muted)]"
+            }`}
+          >
+            {mobileDrawerOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
+          </button>
         </div>
-      )}
+
+        {/* DESKTOP FULL BOTTOM BAR (>= sm) */}
+        <div className="hidden items-center justify-between gap-2 px-5 py-2 sm:flex">
+          {/* Left: Back/Brand + Section Navigation */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (activeSection) closeToHub(true);
+              }}
+              aria-label="Dieico Hub"
+              className={`inline-flex items-center gap-1.5 rounded-none px-1.5 py-1 text-left transition-colors ${
+                activeSection
+                  ? "cursor-pointer hover:bg-[var(--bg-muted)]"
+                  : "cursor-default"
+              }`}
+            >
+              {activeSection && (
+                <ArrowLeft className="h-3.5 w-3.5 text-[var(--accent-cobalt)]" />
+              )}
+              <DieicoMark size={20} className="text-[var(--ink-primary)]" />
+              <span className="font-display text-sm font-bold tracking-[-0.04em] text-[var(--ink-primary)]">
+                Dieico<span className="text-[var(--accent-terracotta)]">.</span>
+              </span>
+            </button>
+
+            <span
+              aria-hidden="true"
+              className="h-4 w-px bg-[var(--border-subtle)]"
+            />
+
+            <div className="flex flex-wrap items-center gap-1">
+              {tiles.map((tile) => {
+                const isActive = activeSection === tile.id;
+                return (
+                  <button
+                    key={tile.id}
+                    type="button"
+                    onClick={() => {
+                      if (isActive) closeToHub(true);
+                      else openSection(tile.id);
+                    }}
+                    style={
+                      isActive
+                        ? { borderTopColor: tile.accent }
+                        : undefined
+                    }
+                    className={`relative rounded-none px-3 py-1.5 text-xs font-semibold transition-all duration-300 ease-out cursor-pointer ${
+                      isActive
+                        ? "z-10 -translate-y-2 border-t-2 border-x border-b border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] shadow-[0_-6px_18px_rgba(0,0,0,0.4)]"
+                        : "text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    {tile.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: Quick Recruiter Links (Socials + CV PDF) + Theme + Language */}
+          <div className="flex items-center gap-1.5">
+            <div className="hidden items-center gap-0.5 md:flex">
+              {quickSocialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.label}
+                    title={social.label}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-none text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)]"
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                  </a>
+                );
+              })}
+            </div>
+
+            <a
+              href={cvHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-none border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[var(--ink-primary)] transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white"
+            >
+              <Download className="h-3 w-3" />
+              <span>{labels.cvLabel}</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleToggleTheme}
+              title={labels.toggleTheme}
+              aria-label={labels.toggleTheme}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
+            >
+              <span className="theme-toggle__dark-option items-center justify-center">
+                <Moon className="h-3.5 w-3.5" />
+              </span>
+              <span className="theme-toggle__light-option items-center justify-center">
+                <Sun className="h-3.5 w-3.5" />
+              </span>
+            </button>
+
+            <div
+              className="inline-flex items-center border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5"
+              role="group"
+              aria-label="Language switcher"
+            >
+              {(["pt", "en", "zh"] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => {
+                    saveLocale(code);
+                    setLocale(code);
+                  }}
+                  className={`rounded-none px-2 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+                    code !== "zh" ? "font-mono-tech uppercase" : ""
+                  } ${
+                    locale === code
+                      ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  {code === "zh" ? "中文" : code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </nav>
     </div>
   );
 }

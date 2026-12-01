@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { ContactPage } from "@/components/ContactPage";
+import { HubPage } from "@/components/HubPage";
+import {
+  loadExperienceTimeline,
+  loadGames,
+  loadPortfolioProjects,
+} from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contato & Orçamentos | Diego Linhares 3D",
@@ -8,5 +13,16 @@ export const metadata: Metadata = {
 };
 
 export default function ContactRoute() {
-  return <ContactPage />;
+  const projects = loadPortfolioProjects();
+  const games = loadGames();
+  const experiences = loadExperienceTimeline();
+
+  return (
+    <HubPage
+      initialSection="contact"
+      projects={projects}
+      games={games}
+      experiences={experiences}
+    />
+  );
 }

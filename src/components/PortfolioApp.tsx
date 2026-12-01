@@ -5,6 +5,11 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Lenis from "lenis";
 import {
+  getStoredColorScheme,
+  syncMetaColorScheme,
+  toggleColorScheme,
+} from "@/lib/theme";
+import {
   ArrowDown,
   ArrowUpRight,
   Box,
@@ -58,29 +63,6 @@ const SECTION_ORDER: PortfolioSection[] = [
   "about",
   "experience",
 ];
-
-function getSystemPrefersDark(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function getStoredColorScheme(): "light" | "dark" | null {
-  try {
-    const val = localStorage.getItem("color-scheme");
-    return val === "light" || val === "dark" ? val : null;
-  } catch {
-    return null;
-  }
-}
-
-function syncMetaColorScheme(scheme: "light" | "dark" | null) {
-  const meta = document.querySelector<HTMLMetaElement>(
-    'meta[name="color-scheme"]'
-  );
-  if (meta) {
-    meta.content = scheme ?? "light dark";
-  }
-}
 
 export function PortfolioApp({
   projects = PROJECTS,
@@ -155,14 +137,12 @@ export function PortfolioApp({
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Sync dark mode state with stored override, cross-tab storage events, and OS preference changes
+  // Sync dark mode state with stored override and cross-tab storage events (dark by default)
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
     const updateResolvedTheme = () => {
       const stored = getStoredColorScheme();
       syncMetaColorScheme(stored);
-      setIsDarkTheme(stored ? stored === "dark" : mediaQuery.matches);
+      setIsDarkTheme((stored ?? "dark") === "dark");
     };
 
     const handleStorage = (event: StorageEvent) => {
@@ -172,43 +152,16 @@ export function PortfolioApp({
     };
 
     updateResolvedTheme();
-    mediaQuery.addEventListener("change", updateResolvedTheme);
     window.addEventListener("storage", handleStorage);
 
     return () => {
-      mediaQuery.removeEventListener("change", updateResolvedTheme);
       window.removeEventListener("storage", handleStorage);
     };
   }, []);
 
-  // Two-state toggle: switches to opposite of currently rendered scheme;
-  // reverts to system default (removes stored override) when target matches OS preference.
   const handleToggleTheme = () => {
-    const systemDark = getSystemPrefersDark();
-    const systemScheme: "light" | "dark" = systemDark ? "dark" : "light";
-    const stored = getStoredColorScheme();
-    const rendered: "light" | "dark" = stored ?? systemScheme;
-    const target: "light" | "dark" = rendered === "dark" ? "light" : "dark";
-
-    let nextStored: "light" | "dark" | null;
-    if (target === systemScheme) {
-      nextStored = null;
-      try {
-        localStorage.removeItem("color-scheme");
-      } catch {
-        // Still apply theme even if storage is blocked
-      }
-    } else {
-      nextStored = target;
-      try {
-        localStorage.setItem("color-scheme", target);
-      } catch {
-        // Still apply theme even if storage is blocked
-      }
-    }
-
-    syncMetaColorScheme(nextStored);
-    setIsDarkTheme(target === "dark");
+    const next = toggleColorScheme();
+    setIsDarkTheme(next === "dark");
   };
 
   // Track scroll progress & active section so the floating 3D character reacts as you scroll

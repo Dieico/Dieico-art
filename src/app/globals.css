@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
@@ -52,43 +52,43 @@
   --scrollbar-thumb-light: #8c909c;
   --scrollbar-thumb-dark: #4b5563;
 
-  /* Default (light) + prefers-color-scheme fallback for browsers without light-dark() */
-  --bg-canvas: var(--bg-canvas-light);
-  --bg-surface: var(--bg-surface-light);
-  --bg-muted: var(--bg-muted-light);
-  --bg-header: var(--bg-header-light);
-  --bg-pill: var(--bg-pill-light);
-  --ink-primary: var(--ink-primary-light);
-  --ink-secondary: var(--ink-secondary-light);
-  --ink-body: var(--ink-body-light);
-  --btn-primary-bg: var(--btn-primary-bg-light);
-  --btn-primary-ink: var(--btn-primary-ink-light);
-  --accent-cobalt: var(--accent-cobalt-light);
-  --accent-terracotta: var(--accent-terracotta-light);
-  --border-subtle: var(--border-subtle-light);
-  --border-strong: var(--border-strong-light);
-  --grid-line: var(--grid-line-light);
-  --scrollbar-track: var(--scrollbar-track-light);
-  --scrollbar-thumb: var(--scrollbar-thumb-light);
+  /* Default (dark) fallback for browsers without light-dark() */
+  --bg-canvas: var(--bg-canvas-dark);
+  --bg-surface: var(--bg-surface-dark);
+  --bg-muted: var(--bg-muted-dark);
+  --bg-header: var(--bg-header-dark);
+  --bg-pill: var(--bg-pill-dark);
+  --ink-primary: var(--ink-primary-dark);
+  --ink-secondary: var(--ink-secondary-dark);
+  --ink-body: var(--ink-body-dark);
+  --btn-primary-bg: var(--btn-primary-bg-dark);
+  --btn-primary-ink: var(--btn-primary-ink-dark);
+  --accent-cobalt: var(--accent-cobalt-dark);
+  --accent-terracotta: var(--accent-terracotta-dark);
+  --border-subtle: var(--border-subtle-dark);
+  --border-strong: var(--border-strong-dark);
+  --grid-line: var(--grid-line-dark);
+  --scrollbar-track: var(--scrollbar-track-dark);
+  --scrollbar-thumb: var(--scrollbar-thumb-dark);
 
-  @media (prefers-color-scheme: dark) {
-    --bg-canvas: var(--bg-canvas-dark);
-    --bg-surface: var(--bg-surface-dark);
-    --bg-muted: var(--bg-muted-dark);
-    --bg-header: var(--bg-header-dark);
-    --bg-pill: var(--bg-pill-dark);
-    --ink-primary: var(--ink-primary-dark);
-    --ink-secondary: var(--ink-secondary-dark);
-    --ink-body: var(--ink-body-dark);
-    --btn-primary-bg: var(--btn-primary-bg-dark);
-    --btn-primary-ink: var(--btn-primary-ink-dark);
-    --accent-cobalt: var(--accent-cobalt-dark);
-    --accent-terracotta: var(--accent-terracotta-dark);
-    --border-subtle: var(--border-subtle-dark);
-    --border-strong: var(--border-strong-dark);
-    --grid-line: var(--grid-line-dark);
-    --scrollbar-track: var(--scrollbar-track-dark);
-    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    --bg-canvas: var(--bg-canvas-light);
+    --bg-surface: var(--bg-surface-light);
+    --bg-muted: var(--bg-muted-light);
+    --bg-header: var(--bg-header-light);
+    --bg-pill: var(--bg-pill-light);
+    --ink-primary: var(--ink-primary-light);
+    --ink-secondary: var(--ink-secondary-light);
+    --ink-body: var(--ink-body-light);
+    --btn-primary-bg: var(--btn-primary-bg-light);
+    --btn-primary-ink: var(--btn-primary-ink-light);
+    --accent-cobalt: var(--accent-cobalt-light);
+    --accent-terracotta: var(--accent-terracotta-light);
+    --border-subtle: var(--border-subtle-light);
+    --border-strong: var(--border-strong-light);
+    --grid-line: var(--grid-line-light);
+    --scrollbar-track: var(--scrollbar-track-light);
+    --scrollbar-thumb: var(--scrollbar-thumb-light);
   }
 
   /* Modern light-dark() tokens that automatically track color-scheme overrides */
@@ -137,28 +137,19 @@ html {
   font-family: var(--font-mono), ui-monospace, monospace;
 }
 
-/* CSS-driven toggle icon branching (accurate even before JS hydration) */
+/* CSS-driven toggle icon branching (dark mode by default) */
 .theme-toggle__dark-option {
-  display: inline-flex;
+  display: none;
 }
 .theme-toggle__light-option {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__dark-option {
-    display: none;
-  }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__light-option {
-    display: inline-flex;
-  }
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__dark-option {
-  display: none;
-}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__light-option {
   display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle__dark-option {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle__light-option {
+  display: none;
 }
 
 /* Subtle architectural grid background for studio feel */

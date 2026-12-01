@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 const THEME_INIT_SCRIPT = `
 try {
   var m = document.querySelector('meta[name="color-scheme"]');
-  if (m) m.content = localStorage.getItem("color-scheme") ?? "light dark";
+  if (m) m.content = localStorage.getItem("color-scheme") || "dark";
 } catch (e) {}
 `;
 
@@ -89,7 +89,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="color-scheme" content="light dark" />
+        <meta name="color-scheme" content="dark" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="antialiased selection:bg-[#2563EB] selection:text-white">

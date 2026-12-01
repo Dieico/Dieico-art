@@ -283,7 +283,7 @@ export function ProjectDialog({ project, locale, onClose }: ProjectDialogProps) 
                     loop
                     muted
                     playsInline
-                    controls
+                    disablePictureInPicture
                     className="max-h-[460px] w-full object-contain"
                   />
                 </div>

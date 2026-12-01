@@ -2,15 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft,
   ArrowUpRight,
   Box,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Image as ImageIcon,
   Layers,
   Play,
+  X,
 } from "lucide-react";
 import {
   PROJECTS,
@@ -20,29 +19,11 @@ import {
   type ProjectItem,
 } from "@/data/portfolio";
 import { getStoredLocale, SiteHeader } from "./SiteHeader";
-
-function getSystemPrefersDark(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function getStoredColorScheme(): "light" | "dark" | null {
-  try {
-    const val = localStorage.getItem("color-scheme");
-    return val === "light" || val === "dark" ? val : null;
-  } catch {
-    return null;
-  }
-}
-
-function syncMetaColorScheme(scheme: "light" | "dark" | null) {
-  const meta = document.querySelector<HTMLMetaElement>(
-    'meta[name="color-scheme"]'
-  );
-  if (meta) {
-    meta.content = scheme ?? "light dark";
-  }
-}
+import {
+  getStoredColorScheme,
+  syncMetaColorScheme,
+  toggleColorScheme,
+} from "@/lib/theme";
 
 /**
  * Exact row count so all tiles fit 100% of the viewport height on desktop (zero scroll)
@@ -551,306 +532,305 @@ function SplitCaseDetail({
   const activeImage =
     project.gallery[activeImageIndex] ?? project.coverImage ?? null;
 
-  const clipClosed = `inset(${originInset.top}px ${originInset.right}px ${originInset.bottom}px ${originInset.left}px round 14px)`;
-  const clipOpen = "inset(0px 0px 0px 0px round 0px)";
+  const closeLabel =
+    locale === "pt" ? "Fechar" : locale === "zh" ? "关闭" : "Close";
 
   return (
-    <section
+    <div
+      role="dialog"
+      aria-modal="true"
       aria-label={content.title}
-      style={{
-        clipPath: isExpanded ? clipOpen : clipClosed,
-        opacity: isExpanded ? 1 : 0.25,
-        transition:
-          "clip-path 540ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease",
-      }}
-      className="absolute inset-0 z-20 flex h-full w-full flex-col overflow-hidden bg-[var(--bg-canvas)] shadow-2xl"
+      onClick={onBack}
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-2 backdrop-blur-sm transition-opacity duration-250 sm:p-6 md:p-8 ${
+        isExpanded ? "opacity-100" : "pointer-events-none opacity-0"
+      }`}
     >
-      {/* Compact Top Navigation Bar */}
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 sm:px-6">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-ink)] cursor-pointer"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>{backLabel}</span>
-        </button>
-
-        <div className="flex items-center gap-2">
-          <span className="font-mono-tech text-xs text-[var(--ink-secondary)]">
-            {String(currentIndex + 1).padStart(2, "0")} /{" "}
-            {String(totalCount).padStart(2, "0")}
-          </span>
-          <button
-            type="button"
-            onClick={onPrev}
-            aria-label="Previous case"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={onNext}
-            aria-label="Next case"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] cursor-pointer"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Zero-Page-Scroll Split Content: Left = Media, Right = Breakdown */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-12 lg:overflow-hidden">
-        {/* LEFT COLUMN: Full-Height Media Stage */}
-        <div
-          style={{
-            transform: isExpanded ? "translateX(0)" : "translateX(-18px)",
-            opacity: isExpanded ? 1 : 0,
-            transition:
-              "transform 540ms cubic-bezier(0.22, 1, 0.36, 1) 80ms, opacity 400ms ease 80ms",
-          }}
-          className="flex min-h-[340px] flex-col justify-between bg-[#0e1015] p-4 sm:p-5 lg:col-span-7 lg:h-full lg:min-h-0"
-        >
-          {/* Media Mode Switcher (3D / Video / Renders) */}
-          {(project.sketchfabEmbedId ||
-            (project.videoUrl && project.gallery.length > 1)) && (
-            <div className="mb-3 inline-flex w-fit shrink-0 flex-wrap rounded-full border border-white/15 bg-white/5 p-1">
-              {project.sketchfabEmbedId && (
-                <button
-                  type="button"
-                  onClick={() => setMediaTab("3d")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                    mediaTab === "3d"
-                      ? "bg-[#2563EB] text-white"
-                      : "text-white/70 hover:text-white"
-                  }`}
-                >
-                  <Box className="h-3.5 w-3.5" />
-                  <span>{t.tab3dViewer}</span>
-                </button>
-              )}
-              {project.videoUrl && (
-                <button
-                  type="button"
-                  onClick={() => setMediaTab("video")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                    mediaTab === "video"
-                      ? "bg-[#DC2626] text-white"
-                      : "text-white/70 hover:text-white"
-                  }`}
-                >
-                  <Play className="h-3.5 w-3.5 fill-current" />
-                  <span>
-                    {locale === "pt"
-                      ? "Vídeo / Animação"
-                      : locale === "zh"
-                        ? "视频 / 动画"
-                        : "Video / Animation"}
-                  </span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setMediaTab("renders")}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                  mediaTab === "renders"
-                    ? "bg-white text-[#111318]"
-                    : "text-white/70 hover:text-white"
-                }`}
-              >
-                <ImageIcon className="h-3.5 w-3.5" />
-                <span>{t.tabRenders}</span>
-              </button>
-            </div>
-          )}
-
-          {/* Primary Media Viewport */}
-          <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#141720]">
-            {project.sketchfabEmbedId && mediaTab === "3d" ? (
-              <iframe
-                title={`${content.title} — Sketchfab 3D Viewer`}
-                src={`https://sketchfab.com/models/${project.sketchfabEmbedId}/embed?autostart=1&ui_theme=dark&ui_hint=2&dnt=1`}
-                className="h-full w-full min-h-[300px]"
-                allow="autoplay; fullscreen; xr-spatial-tracking"
-                allowFullScreen
-                loading="lazy"
-              />
-            ) : project.videoUrl && mediaTab === "video" ? (
-              <video
-                src={project.videoUrl}
-                poster={project.coverImage ?? undefined}
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls
-                className="max-h-full max-w-full object-contain"
-              />
-            ) : activeImage ? (
-              <img
-                src={activeImage}
-                alt={`${content.title} — render ${activeImageIndex + 1}`}
-                className="max-h-full max-w-full object-contain transition-opacity duration-500"
-              />
-            ) : (
-              <div className="flex h-full flex-col items-center justify-center gap-3 text-white/75">
-                <Layers className="h-9 w-9" style={{ color: project.accent }} />
-                <span className="font-mono-tech text-xs uppercase tracking-widest">
-                  {t.wipBadge}
-                </span>
-              </div>
-            )}
+      <section
+        onClick={(e) => e.stopPropagation()}
+        className={`flex max-h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-none border border-[var(--border-strong)] bg-[var(--bg-canvas)] shadow-2xl transition-all duration-250 ease-out sm:max-h-[90dvh] lg:h-[min(80dvh,700px)] ${
+          isExpanded ? "scale-100 opacity-100" : "scale-95 opacity-0"
+        }`}
+      >
+        {/* Sharp-Cornered Compact Top Bar */}
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 sm:px-4">
+          <div className="flex items-center gap-1.5">
+            <span className="font-mono-tech mr-1 text-[11px] text-[var(--ink-secondary)]">
+              {String(currentIndex + 1).padStart(2, "0")} /{" "}
+              {String(totalCount).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={onPrev}
+              aria-label="Previous case"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] cursor-pointer sm:h-7 sm:w-7"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onNext}
+              aria-label="Next case"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] cursor-pointer sm:h-7 sm:w-7"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
           </div>
 
-          {/* Compact Thumbnail Strip */}
-          {mediaTab === "renders" && project.gallery.length > 1 && (
-            <div className="mt-3 flex shrink-0 gap-2 overflow-x-auto pb-0.5">
-              {project.gallery.map((src, idx) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setActiveImageIndex(idx)}
-                  className={`h-12 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all cursor-pointer ${
-                    idx === activeImageIndex
-                      ? "border-[#2563EB] opacity-100"
-                      : "border-transparent opacity-55 hover:opacity-100"
-                  }`}
-                >
-                  <img
-                    src={src}
-                    alt={`${content.title} thumbnail ${idx + 1}`}
-                    className="h-full w-full object-cover"
-                  />
-                </button>
-              ))}
-            </div>
-          )}
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label={closeLabel}
+            className="inline-flex items-center gap-1.5 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[11px] font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-ink)] cursor-pointer sm:px-2.5 sm:py-1"
+          >
+            <X className="h-3.5 w-3.5" />
+            <span>{closeLabel}</span>
+          </button>
         </div>
 
-        {/* RIGHT COLUMN: Breakdown Content (clean, executive & direct) */}
-        <div
-          style={{
-            transform: isExpanded ? "translateX(0)" : "translateX(24px)",
-            opacity: isExpanded ? 1 : 0,
-            transition:
-              "transform 540ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, opacity 400ms ease 120ms",
-          }}
-          className="flex flex-col justify-between gap-3.5 bg-[var(--bg-canvas)] p-4 sm:p-6 lg:col-span-5 lg:h-full lg:min-h-0 lg:overflow-y-auto"
-        >
-          <div className="space-y-3.5">
-            {/* Title & Meta Header */}
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: project.accent }}
-                />
-                <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-cobalt)]">
-                  {content.role}
-                </span>
-                {content.contribution && (
-                  <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink-primary)]">
-                    {content.contribution}
-                  </span>
-                )}
-              </div>
-
-              <h1 className="font-display text-xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-2xl">
-                {content.title}
-              </h1>
-              {content.subtitle && (
-                <p className="text-xs text-[var(--ink-secondary)] sm:text-sm">
-                  {content.subtitle}
-                </p>
-              )}
-            </div>
-
-            {/* Direct Summary */}
-            <div className="text-xs leading-relaxed text-[var(--ink-body)] sm:text-sm">
-              <p>{content.summary}</p>
-            </div>
-
-            {/* Pipeline: Topicos um abaixo do outro */}
-            {content.pipeline && content.pipeline.length > 0 && (
-              <div className="space-y-2 border-t border-[var(--border-subtle)] pt-2.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: project.accent }} />
-                  <h2 className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-secondary)]">
-                    {t.modalPipeline}
-                  </h2>
-                </div>
-
-                <ul className="space-y-2 pt-1">
-                  {content.pipeline.map((step, sIdx) => (
-                    <li
-                      key={step}
-                      className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--ink-body)]"
-                    >
-                      <span className="font-mono-tech mt-0.5 shrink-0 rounded bg-[var(--bg-muted)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-cobalt)]">
-                        0{sIdx + 1}
-                      </span>
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          {/* Software & Action Links */}
-          <div className="space-y-2.5 border-t border-[var(--border-subtle)] pt-3">
-            {project.software && project.software.length > 0 && (
-              <div className="flex flex-wrap gap-1">
-                {project.software.map((sw) => (
-                  <span
-                    key={sw}
-                    className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink-primary)]"
+        {/* Popup Split Content: Wide Media Left + Compact Text Right */}
+        <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_320px] lg:overflow-hidden xl:grid-cols-[minmax(0,1fr)_340px]">
+          {/* LEFT COLUMN: Wide Media Stage */}
+          <div className="flex min-h-[300px] flex-col justify-between bg-[#0b0d12] p-3 sm:p-4 lg:h-full lg:min-h-0">
+            {/* Media Mode Switcher (3D / Video / Renders) */}
+            {(project.sketchfabEmbedId ||
+              (project.videoUrl && project.gallery.length > 1)) && (
+              <div className="mb-2.5 inline-flex w-fit shrink-0 flex-wrap rounded-none border border-white/15 bg-white/5 p-0.5">
+                {project.sketchfabEmbedId && (
+                  <button
+                    type="button"
+                    onClick={() => setMediaTab("3d")}
+                    className={`inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                      mediaTab === "3d"
+                        ? "bg-[#2563EB] text-white"
+                        : "text-white/70 hover:text-white"
+                    }`}
                   >
-                    {sw}
+                    <Box className="h-3.5 w-3.5" />
+                    <span>{t.tab3dViewer}</span>
+                  </button>
+                )}
+                {project.videoUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setMediaTab("video")}
+                    className={`inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                      mediaTab === "video"
+                        ? "bg-[#DC2626] text-white"
+                        : "text-white/70 hover:text-white"
+                    }`}
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    <span>
+                      {locale === "pt"
+                        ? "Vídeo / Animação"
+                        : locale === "zh"
+                          ? "视频 / 动画"
+                          : "Video / Animation"}
+                    </span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setMediaTab("renders")}
+                  className={`inline-flex items-center gap-1.5 rounded-none px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                    mediaTab === "renders"
+                      ? "bg-white text-[#111318]"
+                      : "text-white/70 hover:text-white"
+                  }`}
+                >
+                  <ImageIcon className="h-3.5 w-3.5" />
+                  <span>{t.tabRenders}</span>
+                </button>
+              </div>
+            )}
+
+            {/* Primary Media Viewport */}
+            <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-none border border-white/10 bg-[#11141c]">
+              {project.sketchfabEmbedId && mediaTab === "3d" ? (
+                <iframe
+                  title={`${content.title} — Sketchfab 3D Viewer`}
+                  src={`https://sketchfab.com/models/${project.sketchfabEmbedId}/embed?autostart=1&ui_theme=dark&ui_hint=2&dnt=1`}
+                  className="h-full w-full min-h-[280px]"
+                  allow="autoplay; fullscreen; xr-spatial-tracking"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              ) : project.videoUrl && mediaTab === "video" ? (
+                <video
+                  src={project.videoUrl}
+                  poster={project.coverImage ?? undefined}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  disablePictureInPicture
+                  className="max-h-full max-w-full object-contain"
+                />
+              ) : activeImage ? (
+                <img
+                  src={activeImage}
+                  alt={`${content.title} — render ${activeImageIndex + 1}`}
+                  className="max-h-full max-w-full object-contain transition-opacity duration-500"
+                />
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center gap-3 text-white/75">
+                  <Layers className="h-9 w-9" style={{ color: project.accent }} />
+                  <span className="font-mono-tech text-xs uppercase tracking-widest">
+                    {t.wipBadge}
                   </span>
+                </div>
+              )}
+            </div>
+
+            {/* Compact Sharp Thumbnail Strip */}
+            {mediaTab === "renders" && project.gallery.length > 1 && (
+              <div className="mt-2.5 flex shrink-0 gap-1.5 overflow-x-auto pb-0.5">
+                {project.gallery.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setActiveImageIndex(idx)}
+                    className={`h-11 w-18 shrink-0 overflow-hidden rounded-none border-2 transition-all cursor-pointer ${
+                      idx === activeImageIndex
+                        ? "border-[#2563EB] opacity-100"
+                        : "border-transparent opacity-55 hover:opacity-100"
+                    }`}
+                  >
+                    <img
+                      src={src}
+                      alt={`${content.title} thumbnail ${idx + 1}`}
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
                 ))}
               </div>
             )}
+          </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {project.sketchfabUrl && (
-                <a
-                  href={project.sketchfabUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)]"
-                >
-                  <Box className="h-3.5 w-3.5 text-[var(--accent-cobalt)]" />
-                  <span>{t.modalSketchfab}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+          {/* RIGHT COLUMN: Compact Breakdown Text */}
+          <div className="flex flex-col justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
+            <div className="space-y-2.5">
+              {/* Title & Meta Header */}
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-none"
+                    style={{ backgroundColor: project.accent }}
+                  />
+                  <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[var(--accent-cobalt)]">
+                    {content.role}
+                  </span>
+                  {content.contribution && (
+                    <span className="rounded-none border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono-tech text-[9px] font-medium text-[var(--ink-primary)]">
+                      {content.contribution}
+                    </span>
+                  )}
+                </div>
+
+                <h1 className="font-display text-lg font-bold leading-snug tracking-tight text-[var(--ink-primary)] sm:text-xl">
+                  {content.title}
+                </h1>
+                {content.subtitle && (
+                  <p className="text-[11px] leading-snug text-[var(--ink-secondary)]">
+                    {content.subtitle}
+                  </p>
+                )}
+              </div>
+
+              {/* Direct Compact Summary */}
+              <p className="text-xs leading-relaxed text-[var(--ink-body)]">
+                {content.summary}
+              </p>
+
+              {/* Pipeline: Compact vertical topics */}
+              {content.pipeline && content.pipeline.length > 0 && (
+                <div className="space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5">
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className="h-1.5 w-1.5 rounded-none"
+                      style={{ backgroundColor: project.accent }}
+                    />
+                    <h2 className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-secondary)]">
+                      {t.modalPipeline}
+                    </h2>
+                  </div>
+
+                  <ul className="space-y-1.5">
+                    {content.pipeline.map((step, sIdx) => (
+                      <li
+                        key={step}
+                        className="flex items-start gap-2 text-[11px] leading-snug text-[var(--ink-body)]"
+                      >
+                        <span className="font-mono-tech mt-0.5 shrink-0 rounded-none bg-[var(--bg-muted)] px-1 py-0.5 text-[9px] font-semibold text-[var(--accent-cobalt)]">
+                          0{sIdx + 1}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
-              {project.artstationUrl && (
-                <a
-                  href={project.artstationUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--btn-primary-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--btn-primary-ink)] transition-colors hover:bg-[#2563EB] hover:text-white"
-                >
-                  <span>{t.modalArtstation}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+            </div>
+
+            {/* Software & Action Links */}
+            <div className="space-y-2 border-t border-[var(--border-subtle)] pt-2.5">
+              {project.software && project.software.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {project.software.map((sw) => (
+                    <span
+                      key={sw}
+                      className="rounded-none border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--ink-primary)]"
+                    >
+                      {sw}
+                    </span>
+                  ))}
+                </div>
               )}
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                {project.sketchfabUrl && (
+                  <a
+                    href={project.sketchfabUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-none border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-[11px] font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)]"
+                  >
+                    <Box className="h-3.5 w-3.5 text-[var(--accent-cobalt)]" />
+                    <span>{t.modalSketchfab}</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                )}
+                {project.artstationUrl && (
+                  <a
+                    href={project.artstationUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-none bg-[var(--btn-primary-bg)] px-3 py-1.5 text-[11px] font-semibold text-[var(--btn-primary-ink)] transition-colors hover:bg-[#2563EB] hover:text-white"
+                  >
+                    <span>{t.modalArtstation}</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
 export function CasesPage({
   projects = PROJECTS,
+  embedded = false,
+  localeOverride,
 }: {
   projects?: ProjectItem[];
+  embedded?: boolean;
+  localeOverride?: Locale;
 }) {
-  const [locale, setLocale] = useState<Locale>("pt");
+  const [internalLocale, setInternalLocale] = useState<Locale>("pt");
+  const locale = localeOverride ?? internalLocale;
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null
@@ -872,30 +852,19 @@ export function CasesPage({
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setLocale(getStoredLocale());
+    if (!localeOverride) {
+      setInternalLocale(getStoredLocale());
+    }
     syncMetaColorScheme(getStoredColorScheme());
     setOrderedProjects(getOrGenerateAspectOrder(projects));
 
     return () => {
       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     };
-  }, [projects]);
+  }, [projects, localeOverride]);
 
   const handleToggleTheme = () => {
-    const systemScheme: "light" | "dark" = getSystemPrefersDark()
-      ? "dark"
-      : "light";
-    const stored = getStoredColorScheme();
-    const rendered: "light" | "dark" = stored ?? systemScheme;
-    const target: "light" | "dark" = rendered === "dark" ? "light" : "dark";
-    const nextStored = target === systemScheme ? null : target;
-    try {
-      if (nextStored === null) localStorage.removeItem("color-scheme");
-      else localStorage.setItem("color-scheme", nextStored);
-    } catch {
-      // ignore storage errors
-    }
-    syncMetaColorScheme(nextStored);
+    toggleColorScheme();
   };
 
   const t = UI_COPY[locale];
@@ -1003,7 +972,7 @@ export function CasesPage({
       setSelectedProjectId(null);
       setTileTransforms({});
       closeTimerRef.current = null;
-    }, 520);
+    }, 260);
   }, []);
 
   const handleSelectCategory = (cat: ProjectCategory) => {
@@ -1016,20 +985,26 @@ export function CasesPage({
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-300 lg:h-dvh lg:overflow-hidden">
-      <SiteHeader
-        locale={locale}
-        onLocaleChange={setLocale}
-        onToggleTheme={handleToggleTheme}
-        activePage="cases"
-      />
+    <div
+      className={
+        embedded
+          ? "flex h-full w-full flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-300"
+          : "flex min-h-dvh flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-300 lg:h-dvh lg:overflow-hidden"
+      }
+    >
+      {!embedded && (
+        <SiteHeader
+          locale={locale}
+          onLocaleChange={setInternalLocale}
+          onToggleTheme={handleToggleTheme}
+          activePage="cases"
+        />
+      )}
 
-      {/* Compact category filter bar (smoothly fades when a case is open) */}
+      {/* Compact category filter bar — single scrollable row on mobile, centered on desktop */}
       <div
-        className={`flex shrink-0 flex-wrap items-center justify-center gap-1.5 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 transition-all duration-300 ${
-          isSplitExpanded
-            ? "pointer-events-none max-h-0 overflow-hidden border-b-0 py-0 opacity-0"
-            : "max-h-20 py-2 opacity-100"
+        className={`flex shrink-0 flex-nowrap items-center gap-1 overflow-x-auto border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-2 sm:flex-wrap sm:justify-center sm:gap-1.5 ${
+          embedded ? "pl-20 pr-3 sm:pl-24 sm:pr-4" : "px-4"
         }`}
       >
         {categories.map((cat) => (
@@ -1037,7 +1012,7 @@ export function CasesPage({
             key={cat}
             type="button"
             onClick={() => handleSelectCategory(cat)}
-            className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap rounded-none px-3 py-1 text-xs font-semibold transition-colors cursor-pointer sm:px-3.5 ${
               activeCategory === cat
                 ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)]"
                 : "text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)]"
@@ -1048,10 +1023,10 @@ export function CasesPage({
         ))}
       </div>
 
-      {/* Zero-Scroll Full-Viewport Stage: Bento Grid + Parting Split-Screen Overlay */}
+      {/* Zero-Scroll Full-Viewport Stage: 2-col square mobile grid + seamless desktop Bento Grid */}
       <main
         ref={stageRef}
-        className="relative flex-1 overflow-hidden bg-[#0e1015] lg:min-h-0"
+        className="relative flex-1 overflow-y-auto bg-[#0e1015] lg:min-h-0 lg:overflow-hidden"
       >
         {/* Seamless Full-Viewport Bento Grid */}
         <section
@@ -1060,7 +1035,7 @@ export function CasesPage({
           aria-hidden={isSplitExpanded}
         >
           <div
-            className={`group/bento grid h-full w-full grid-cols-1 auto-rows-[240px] gap-0 sm:grid-cols-2 sm:auto-rows-[260px] lg:auto-rows-auto ${getBentoGridColsClass(
+            className={`group/bento grid h-full w-full grid-cols-2 auto-rows-[185px] gap-0 sm:grid-cols-2 sm:auto-rows-[250px] lg:auto-rows-auto ${getBentoGridColsClass(
               filteredProjects.length
             )} ${getBentoGridRowsClass(filteredProjects.length)}`}
           >
@@ -1071,8 +1046,7 @@ export function CasesPage({
                 locale={locale}
                 spanClass={getBentoSpanClass(index, filteredProjects.length)}
                 viewCaseLabel={t.work.viewCase}
-                partTransform={tileTransforms[project.id]}
-                isParted={isSplitExpanded}
+                isParted={false}
                 registerRef={(el) => {
                   tileRefs.current[project.id] = el;
                 }}

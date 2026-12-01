@@ -1,9 +1,15 @@
 import { HubPage } from "@/components/HubPage";
 import { EXPERIENCES, PROFILE } from "@/data/portfolio";
-import { loadPortfolioProjects } from "@/lib/content";
+import {
+  loadExperienceTimeline,
+  loadGames,
+  loadPortfolioProjects,
+} from "@/lib/content";
 
 export default function Home() {
   const projects = loadPortfolioProjects();
+  const games = loadGames();
+  const experiences = loadExperienceTimeline();
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -91,7 +97,11 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HubPage />
+      <HubPage
+        projects={projects}
+        games={games}
+        experiences={experiences}
+      />
     </>
   );
 }

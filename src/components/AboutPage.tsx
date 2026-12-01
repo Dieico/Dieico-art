@@ -11,72 +11,63 @@ import {
 } from "@/data/portfolio";
 import { getStoredLocale, SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
-
-function getSystemPrefersDark(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function getStoredColorScheme(): "light" | "dark" | null {
-  try {
-    const val = localStorage.getItem("color-scheme");
-    return val === "light" || val === "dark" ? val : null;
-  } catch {
-    return null;
-  }
-}
-
-function syncMetaColorScheme(scheme: "light" | "dark" | null) {
-  const meta = document.querySelector<HTMLMetaElement>(
-    'meta[name="color-scheme"]'
-  );
-  if (meta) {
-    meta.content = scheme ?? "light dark";
-  }
-}
+import { SoftwareIcon } from "./SoftwareIcons";
+import {
+  getStoredColorScheme,
+  syncMetaColorScheme,
+  toggleColorScheme,
+} from "@/lib/theme";
 
 interface AboutPageProps {
   customExperiences?: ExperienceItem[];
+  embedded?: boolean;
+  localeOverride?: Locale;
 }
 
-export function AboutPage({ customExperiences }: AboutPageProps) {
-  const [locale, setLocale] = useState<Locale>("pt");
+export function AboutPage({
+  customExperiences,
+  embedded = false,
+  localeOverride,
+}: AboutPageProps) {
+  const [internalLocale, setInternalLocale] = useState<Locale>("pt");
+  const locale = localeOverride ?? internalLocale;
 
   useEffect(() => {
-    setLocale(getStoredLocale());
+    if (!localeOverride) {
+      setInternalLocale(getStoredLocale());
+    }
     syncMetaColorScheme(getStoredColorScheme());
-  }, []);
+  }, [localeOverride]);
 
   const handleToggleTheme = () => {
-    const systemScheme: "light" | "dark" = getSystemPrefersDark()
-      ? "dark"
-      : "light";
-    const stored = getStoredColorScheme();
-    const rendered: "light" | "dark" = stored ?? systemScheme;
-    const target: "light" | "dark" = rendered === "dark" ? "light" : "dark";
-    const nextStored = target === systemScheme ? null : target;
-    try {
-      if (nextStored === null) localStorage.removeItem("color-scheme");
-      else localStorage.setItem("color-scheme", nextStored);
-    } catch {
-      // ignore storage errors
-    }
-    syncMetaColorScheme(nextStored);
+    toggleColorScheme();
   };
 
   const t = UI_COPY[locale];
   const experiences = customExperiences && customExperiences.length > 0 ? customExperiences : EXPERIENCES;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-300">
-      <SiteHeader
-        locale={locale}
-        onLocaleChange={setLocale}
-        onToggleTheme={handleToggleTheme}
-        activePage="about"
-      />
+    <div
+      className={
+        embedded
+          ? "h-full w-full overflow-y-auto bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-300"
+          : "min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-300"
+      }
+    >
+      {!embedded && (
+        <SiteHeader
+          locale={locale}
+          onLocaleChange={setInternalLocale}
+          onToggleTheme={handleToggleTheme}
+          activePage="about"
+        />
+      )}
 
-      <main className="mx-auto max-w-4xl space-y-10 px-5 py-10 sm:px-8 sm:py-14">
+      <main
+        className={`mx-auto max-w-4xl space-y-10 px-5 sm:px-8 ${
+          embedded ? "pt-14 pb-12 sm:py-12" : "py-10 sm:py-14"
+        }`}
+      >
         {/* ABOUT & TECHNICAL PIPELINE */}
         <section className="space-y-7 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
           <div className="space-y-3.5">
@@ -123,14 +114,18 @@ export function AboutPage({ customExperiences }: AboutPageProps) {
                     {group.name}
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-md bg-[var(--bg-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-body)]"
-                      >
-                        {item}
-                      </span>
-                    ))}
+                    {group.items.map((item) => {
+                      const icon = SoftwareIcon({ name: item });
+                      return (
+                        <span
+                          key={item}
+                          className="inline-flex items-center gap-1.5 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-muted)] px-2 py-1 text-[11px] font-medium text-[var(--ink-body)]"
+                        >
+                          {icon}
+                          <span>{item}</span>
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
               ))}
@@ -248,7 +243,7 @@ export function AboutPage({ customExperiences }: AboutPageProps) {
         </section>
       </main>
 
-      <SiteFooter locale={locale} />
+      {!embedded && <SiteFooter locale={locale} />}
     </div>
   );
 }
