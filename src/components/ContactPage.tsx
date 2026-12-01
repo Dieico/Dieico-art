@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -54,6 +54,10 @@ const CONTACT_PAGE_COPY = {
     sendAnother: "Enviar outra mensagem",
     errorBody:
       "Não foi possível enviar automaticamente agora. Você pode tentar novamente ou abrir direto no seu app de e-mail.",
+    cooldownNotice: (secs: number) =>
+      `Aguarde ${secs}s antes de enviar outra mensagem.`,
+    tooManyLinksNotice:
+      "Por segurança anti-spam, limite sua mensagem a no máximo 2 links.",
     fallbackMailCta: "Abrir no app de e-mail",
     profilesTitle: "Portfólios & Redes",
     resumesTitle: "Currículos em PDF",
@@ -81,6 +85,10 @@ const CONTACT_PAGE_COPY = {
     sendAnother: "Send another message",
     errorBody:
       "Could not deliver automatically right now. You can retry or send via your email app.",
+    cooldownNotice: (secs: number) =>
+      `Please wait ${secs}s before sending another message.`,
+    tooManyLinksNotice:
+      "For anti-spam protection, please include at most 2 links in your message.",
     fallbackMailCta: "Open email app",
     profilesTitle: "Portfolios & Socials",
     resumesTitle: "PDF Resumes",
@@ -105,11 +113,26 @@ const CONTACT_PAGE_COPY = {
     successBody: "您的留言已直达我的邮箱，我将尽快回复。",
     sendAnother: "再发一条消息",
     errorBody: "自动发送失败，您可以重试或使用本地邮件客户端发送。",
+    cooldownNotice: (secs: number) => `请等待 ${secs} 秒后再发送下一条消息。`,
+    tooManyLinksNotice: "为防止垃圾信息，消息中最多只能包含 2 个链接。",
     fallbackMailCta: "打开邮件应用",
     profilesTitle: "作品平台与社交主页",
     resumesTitle: "PDF 简历下载",
   },
 } as const;
+
+// Anonymous FormSubmit hash so the raw Gmail address never appears in HTML or network requests
+const FORMSUBMIT_ENDPOINT =
+  "https://formsubmit.co/ajax/019c43ab5015cc8b918162aa24aaaa37";
+const COOLDOWN_STORAGE_KEY = "dieico-contact-last-sent";
+const COOLDOWN_MS = 60_000;
+const MIN_HUMAN_FILL_MS = 3_000;
+const MAX_ALLOWED_LINKS = 2;
+
+function countLinks(text: string): number {
+  const matches = text.match(/(?:https?:\/\/|www\.)\S+/gi);
+  return matches ? matches.length : 0;
+}
 
 type SubmitStatus = "idle" | "sending" | "success" | "error";
 
@@ -129,8 +152,12 @@ export function ContactPage({
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [validationNotice, setValidationNotice] = useState<string | null>(null);
+
+  const mountedAtRef = useRef<number>(Date.now());
 
   useEffect(() => {
+    mountedAtRef.current = Date.now();
     if (!localeOverride) {
       setInternalLocale(getStoredLocale());
     }
@@ -147,43 +174,71 @@ export function ContactPage({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
+    setValidationNotice(null);
 
-    // Silent drop for spam bots that fill hidden honeypot field
-    if (honeypot.trim().length > 0) {
+    // 1. Silent drop for spam bots that fill hidden honeypot field or submit impossibly fast (< 3s)
+    if (
+      honeypot.trim().length > 0 ||
+      Date.now() - mountedAtRef.current < MIN_HUMAN_FILL_MS
+    ) {
       setStatus("success");
+      return;
+    }
+
+    // 2. Cooldown guard (1 submission per 60s per browser)
+    try {
+      const lastSentRaw = localStorage.getItem(COOLDOWN_STORAGE_KEY);
+      if (lastSentRaw) {
+        const elapsed = Date.now() - Number(lastSentRaw);
+        if (elapsed >= 0 && elapsed < COOLDOWN_MS) {
+          const remainingSecs = Math.ceil((COOLDOWN_MS - elapsed) / 1000);
+          setValidationNotice(c.cooldownNotice(remainingSecs));
+          return;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    // 3. Excessive-link spam filter (allows up to 2 links for studio/job URLs)
+    if (countLinks(`${subject} ${message}`) > MAX_ALLOWED_LINKS) {
+      setValidationNotice(c.tooManyLinksNotice);
       return;
     }
 
     setStatus("sending");
     try {
-      const targetEmail = getProtectedEmail();
       const resolvedSubject = subject.trim()
         ? `[Portfólio Dieico] ${subject.trim()}`
         : `[Portfólio Dieico] Nova mensagem de ${name.trim()}`;
 
-      const res = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            subject: subject.trim() || "Contato via Portfólio",
-            message: message.trim(),
-            _subject: resolvedSubject,
-            _replyto: email.trim(),
-            _template: "table",
-            _captcha: "false",
-          }),
-        }
-      );
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          subject: subject.trim() || "Contato via Portfólio",
+          message: message.trim(),
+          _subject: resolvedSubject,
+          _replyto: email.trim(),
+          _honey: honeypot,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
 
       if (!res.ok) {
         throw new Error(`FormSubmit returned ${res.status}`);
+      }
+
+      try {
+        localStorage.setItem(COOLDOWN_STORAGE_KEY, String(Date.now()));
+      } catch {
+        // ignore storage errors
       }
 
       setStatus("success");
@@ -320,6 +375,7 @@ export function ContactPage({
                       type="text"
                       name="name"
                       required
+                      maxLength={120}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={c.namePlaceholder}
@@ -335,6 +391,7 @@ export function ContactPage({
                       type="email"
                       name="email"
                       required
+                      maxLength={180}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={c.emailPlaceholder}
@@ -350,6 +407,7 @@ export function ContactPage({
                   <input
                     type="text"
                     name="subject"
+                    maxLength={180}
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder={c.subjectPlaceholder}
@@ -365,12 +423,20 @@ export function ContactPage({
                     name="message"
                     required
                     rows={4}
+                    maxLength={3000}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={c.messagePlaceholder}
                     className="w-full resize-y rounded-none border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)] outline-none transition-colors placeholder:text-[var(--ink-secondary)]/60 focus:border-[#2563EB]"
                   />
                 </label>
+
+                {validationNotice && (
+                  <div className="flex items-center gap-2 border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-300">
+                    <AlertCircle className="h-4 w-4 shrink-0" />
+                    <span>{validationNotice}</span>
+                  </div>
+                )}
 
                 {status === "error" && (
                   <div className="flex flex-wrap items-center justify-between gap-2 border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300">
