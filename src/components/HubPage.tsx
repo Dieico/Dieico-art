@@ -8,7 +8,7 @@ import { getStoredLocale, saveLocale } from "./SiteHeader";
 import { DieicoLogo, DieicoMark } from "./DieicoLogo";
 import siteSettings from "@/../content/settings/general.json";
 
-type GhostSide = "top" | "left" | "right";
+type GhostSide = "top" | "bottom" | "left" | "right";
 type TransitionPhase = "idle" | "unfolding" | "morphing";
 
 interface GhostTransitionState {
@@ -42,7 +42,11 @@ export function HubPage() {
   useEffect(() => {
     setLocale(getStoredLocale());
     const updateRadius = () => {
-      setRadius(window.innerWidth < 640 ? 155 : 225);
+      setRadius(
+        window.innerWidth < 640
+          ? Math.max(128, Math.min(155, Math.floor(window.innerWidth / 2 - 52)))
+          : 225
+      );
     };
     updateRadius();
     window.addEventListener("resize", updateRadius);
@@ -178,10 +182,13 @@ export function HubPage() {
     rawNavigation.filter((item: any) => item.hidden || item.enabled === false).map((item: any) => item.href)
   );
 
-  // Exact pentagon layout requested:
-  //        Portfólio
-  //    Sobre   |   Estúdio
-  //    Jogos   |   Contato
+  const showStudio = !hiddenRoutes.has("/studio");
+
+  // Exact diamond layout (4 items) when Studio is hidden:
+  //          Portfólio
+  //      Jogos   |   Sobre
+  //           Contato
+  // Falls back to 5-point pentagon if Studio is re-enabled in the CMS.
   const allRadialMenuItems: {
     href: string;
     label: string;
@@ -189,48 +196,83 @@ export function HubPage() {
     angleDeg: number;
     icon: React.ReactNode;
     accent: string;
-  }[] = [
-    {
-      href: "/cases",
-      label: labels.portfolio,
-      side: "top",
-      angleDeg: -90, // Top
-      icon: <Box className="h-4 w-4 text-[#60a5fa]" />,
-      accent: "#60a5fa",
-    },
-    {
-      href: "/studio",
-      label: labels.studio,
-      side: "right",
-      angleDeg: -18, // Upper-right
-      icon: <Compass className="h-4 w-4 text-[#c084fc]" />,
-      accent: "#c084fc",
-    },
-    {
-      href: "/contact",
-      label: labels.contact,
-      side: "right",
-      angleDeg: 54, // Lower-right
-      icon: <Sparkles className="h-4 w-4 text-[#f472b6]" />,
-      accent: "#f472b6",
-    },
-    {
-      href: "/games",
-      label: labels.games,
-      side: "left",
-      angleDeg: 126, // Lower-left
-      icon: <Gamepad2 className="h-4 w-4 text-[#34d399]" />,
-      accent: "#34d399",
-    },
-    {
-      href: "/about",
-      label: labels.about,
-      side: "left",
-      angleDeg: 198, // Upper-left
-      icon: <User className="h-4 w-4 text-[#fb923c]" />,
-      accent: "#fb923c",
-    },
-  ];
+  }[] = showStudio
+    ? [
+        {
+          href: "/cases",
+          label: labels.portfolio,
+          side: "top",
+          angleDeg: -90, // Top
+          icon: <Box className="h-4 w-4 text-[#60a5fa]" />,
+          accent: "#60a5fa",
+        },
+        {
+          href: "/about",
+          label: labels.about,
+          side: "right",
+          angleDeg: -18, // Upper-right
+          icon: <User className="h-4 w-4 text-[#fb923c]" />,
+          accent: "#fb923c",
+        },
+        {
+          href: "/studio",
+          label: labels.studio,
+          side: "right",
+          angleDeg: 54, // Lower-right
+          icon: <Compass className="h-4 w-4 text-[#c084fc]" />,
+          accent: "#c084fc",
+        },
+        {
+          href: "/contact",
+          label: labels.contact,
+          side: "bottom",
+          angleDeg: 126, // Lower-left
+          icon: <Sparkles className="h-4 w-4 text-[#f472b6]" />,
+          accent: "#f472b6",
+        },
+        {
+          href: "/games",
+          label: labels.games,
+          side: "left",
+          angleDeg: 198, // Upper-left
+          icon: <Gamepad2 className="h-4 w-4 text-[#34d399]" />,
+          accent: "#34d399",
+        },
+      ]
+    : [
+        {
+          href: "/cases",
+          label: labels.portfolio,
+          side: "top",
+          angleDeg: -90, // Top
+          icon: <Box className="h-4 w-4 text-[#60a5fa]" />,
+          accent: "#60a5fa",
+        },
+        {
+          href: "/games",
+          label: labels.games,
+          side: "left",
+          angleDeg: 180, // Left
+          icon: <Gamepad2 className="h-4 w-4 text-[#34d399]" />,
+          accent: "#34d399",
+        },
+        {
+          href: "/about",
+          label: labels.about,
+          side: "right",
+          angleDeg: 0, // Right
+          icon: <User className="h-4 w-4 text-[#fb923c]" />,
+          accent: "#fb923c",
+        },
+        {
+          href: "/contact",
+          label: labels.contact,
+          side: "bottom",
+          angleDeg: 90, // Bottom
+          icon: <Sparkles className="h-4 w-4 text-[#f472b6]" />,
+          accent: "#f472b6",
+        },
+      ];
 
   const radialMenuItems = allRadialMenuItems.filter((item) => !hiddenRoutes.has(item.href));
 
@@ -354,18 +396,22 @@ export function HubPage() {
               transformOrigin:
                 ghost.side === "top"
                   ? "center top"
-                  : ghost.side === "left"
-                    ? "left center"
-                    : "right center",
+                  : ghost.side === "bottom"
+                    ? "center bottom"
+                    : ghost.side === "left"
+                      ? "left center"
+                      : "right center",
               transform: isUnfoldingOrLater
                 ? isMorphing
                   ? "translate(0%, 0%) rotateX(0deg) rotateY(0deg) scale(1)"
                   : "translate(0%, 0%) rotateX(0deg) rotateY(0deg) scale(0.92)"
                 : ghost.side === "top"
                   ? "translateY(-18%) rotateX(-64deg) scaleY(0.35) scaleX(0.88)"
-                  : ghost.side === "left"
-                    ? "translateX(-18%) rotateY(68deg) scaleX(0.35) scaleY(0.86)"
-                    : "translateX(18%) rotateY(-68deg) scaleX(0.35) scaleY(0.86)",
+                  : ghost.side === "bottom"
+                    ? "translateY(18%) rotateX(64deg) scaleY(0.35) scaleX(0.88)"
+                    : ghost.side === "left"
+                      ? "translateX(-18%) rotateY(68deg) scaleX(0.35) scaleY(0.86)"
+                      : "translateX(18%) rotateY(-68deg) scaleX(0.35) scaleY(0.86)",
               opacity: isUnfoldingOrLater ? (isMorphing ? 1 : 0.78) : 0.15,
               borderRadius: isMorphing ? "0px" : "24px",
               filter: isMorphing ? "blur(0px)" : "blur(1.5px)",
@@ -425,11 +471,9 @@ export function HubPage() {
               <DieicoLogo size="md" />
 
               <div className="hidden items-center gap-7 text-sm font-medium text-[var(--ink-secondary)] md:flex">
-                <span>{labels.portfolio}</span>
-                <span>{labels.games}</span>
-                <span>{labels.about}</span>
-                <span>{labels.studio}</span>
-                <span>{labels.contact}</span>
+                {radialMenuItems.map((item) => (
+                  <span key={item.href}>{item.label}</span>
+                ))}
               </div>
 
               <div className="font-mono-tech rounded-full bg-[var(--btn-primary-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--btn-primary-ink)]">

@@ -1,23 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Clock,
-  Copy,
-  Download,
-  Mail,
-  MapPin,
-} from "lucide-react";
-import {
-  getProtectedEmail,
-  PROFILE,
-  UI_COPY,
-  type Locale,
-} from "@/data/portfolio";
+import { ArrowUpRight, Download } from "lucide-react";
+import { PROFILE, UI_COPY, type Locale } from "@/data/portfolio";
 import { getStoredLocale, SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import {
+  ArtStationIcon,
+  BehanceIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  SketchfabIcon,
+} from "./SocialIcons";
 
 const CONTACT_PAGE_COPY = {
   pt: {
@@ -74,7 +68,6 @@ function syncMetaColorScheme(scheme: "light" | "dark" | null) {
 
 export function ContactPage() {
   const [locale, setLocale] = useState<Locale>("pt");
-  const [emailCopied, setEmailCopied] = useState(false);
 
   useEffect(() => {
     setLocale(getStoredLocale());
@@ -101,20 +94,33 @@ export function ContactPage() {
   const t = UI_COPY[locale];
   const c = CONTACT_PAGE_COPY[locale];
 
-  const handleCopyEmail = async () => {
-    const email = getProtectedEmail();
-    try {
-      await navigator.clipboard.writeText(email);
-      setEmailCopied(true);
-      setTimeout(() => setEmailCopied(false), 2000);
-    } catch {
-      window.location.href = `mailto:${email}`;
-    }
-  };
-
-  const handleOpenMailto = () => {
-    window.location.href = `mailto:${getProtectedEmail()}`;
-  };
+  const socialProfiles = [
+    {
+      label: "LinkedIn",
+      href: PROFILE.links.linkedin,
+      icon: LinkedInIcon,
+    },
+    {
+      label: "ArtStation",
+      href: PROFILE.links.artstation,
+      icon: ArtStationIcon,
+    },
+    {
+      label: "Sketchfab",
+      href: PROFILE.links.sketchfab,
+      icon: SketchfabIcon,
+    },
+    {
+      label: "Behance",
+      href: PROFILE.links.behance,
+      icon: BehanceIcon,
+    },
+    {
+      label: "Instagram",
+      href: PROFILE.links.instagram,
+      icon: InstagramIcon,
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-300">
@@ -146,24 +152,22 @@ export function ContactPage() {
               {c.profilesTitle}
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
-              {[
-                { label: "LinkedIn", href: PROFILE.links.linkedin },
-                { label: "ArtStation", href: PROFILE.links.artstation },
-                { label: "Sketchfab", href: PROFILE.links.sketchfab },
-                { label: "Behance", href: PROFILE.links.behance },
-                { label: "Instagram", href: PROFILE.links.instagram },
-              ].map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--accent-cobalt)]"
-                >
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              ))}
+              {socialProfiles.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--accent-cobalt)]"
+                  >
+                    <Icon className="h-4 w-4 shrink-0 opacity-85 transition-opacity group-hover:opacity-100" />
+                    <span>{item.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-opacity group-hover:opacity-100" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 

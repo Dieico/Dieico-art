@@ -10,6 +10,13 @@ import {
 } from "@/data/portfolio";
 import { DieicoLogo } from "./DieicoLogo";
 import siteSettings from "@/../content/settings/general.json";
+import {
+  ArtStationIcon,
+  BehanceIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  SketchfabIcon,
+} from "./SocialIcons";
 
 interface SiteFooterProps {
   locale: Locale;
@@ -101,23 +108,27 @@ export function SiteFooter({ locale }: SiteFooterProps) {
             </p>
             <div className="flex flex-wrap gap-2">
               {[
-                { label: "ArtStation", href: PROFILE.links.artstation },
-                { label: "Sketchfab", href: PROFILE.links.sketchfab },
-                { label: "LinkedIn", href: PROFILE.links.linkedin },
-                { label: "Behance", href: PROFILE.links.behance },
-                { label: "Instagram", href: PROFILE.links.instagram },
-              ].map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)]"
-                >
-                  <span>{link.label}</span>
-                  <ArrowUpRight className="h-3 w-3 opacity-70" />
-                </a>
-              ))}
+                { label: "ArtStation", href: PROFILE.links.artstation, icon: ArtStationIcon },
+                { label: "Sketchfab", href: PROFILE.links.sketchfab, icon: SketchfabIcon },
+                { label: "LinkedIn", href: PROFILE.links.linkedin, icon: LinkedInIcon },
+                { label: "Behance", href: PROFILE.links.behance, icon: BehanceIcon },
+                { label: "Instagram", href: PROFILE.links.instagram, icon: InstagramIcon },
+              ].map((link) => {
+                const Icon = link.icon;
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--accent-cobalt)]"
+                  >
+                    <Icon className="h-3.5 w-3.5 shrink-0 opacity-85" />
+                    <span>{link.label}</span>
+                    <ArrowUpRight className="h-3 w-3 opacity-70" />
+                  </a>
+                );
+              })}
             </div>
             <div className="pt-1">
               <button

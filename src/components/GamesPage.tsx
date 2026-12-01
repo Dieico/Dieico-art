@@ -253,11 +253,11 @@ export function GamesPage({ games = GAMES }: GamesPageProps) {
                     />
                   )}
 
-                  {/* High-end gradient scrim */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-300 group-hover:from-black/90 group-hover:via-black/15" />
+                  {/* High-end gradient scrim — appears only on hover */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-                  {/* Bottom Title Bar */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                  {/* Bottom Title Bar — appears only on hover */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 p-4 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 sm:p-5">
                     <h2 className="font-display text-lg font-bold tracking-tight text-white drop-shadow sm:text-xl">
                       {game.title}
                     </h2>
